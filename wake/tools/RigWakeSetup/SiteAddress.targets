@@ -1,0 +1,60 @@
+<Project>
+  <!--
+    The site's address, read when Setup is built. It has one place: wake\site-address.txt, a file
+    git does not keep (wake\site-address.example.txt shows its form). The screen helper's installed
+    build reads the same file, so the site Setup shows as a QR code is the one the helper asks.
+
+    The file holds one line: https://, a host name, at most one line end, and nothing else. No path,
+    no query, no user, no port, no number address. Anything else stops the build with one line.
+
+    With no such file only the Debug build is made (the tests and development), with a stand-in at
+    a name no one can hold. Every other build stops and names the file to make. A file that holds
+    the stand-in, or still holds the example's address, stops every build: both are no one's site.
+
+    Setup's project keeps every name set here as its own (TreatAsLocalProperty), so no setting
+    from the command line or the environment stands in for one of them. And every one is set as
+    the read starts, inside its target, so no file a build reads in after this one sets it first.
+
+    One thing the build tool does on its own: it reads a file as text, past a byte order mark.
+    The screen helper and the fence read the bytes and refuse the mark. The address is the same
+    either way, and the helper's build stops, so save the file without a mark.
+  -->
+  <Target Name="ReadSiteAddress" BeforeTargets="CoreCompile">
+    <!-- Set anew at every build, so nothing is left from the project's own reading, from a file
+         read in later, or from a build before. -->
+    <PropertyGroup>
+      <SiteAddressFile>$(MSBuildThisFileDirectory)..\..\site-address.txt</SiteAddressFile>
+      <SiteAddressStandIn>https://rigwake.invalid</SiteAddressStandIn>
+      <SiteAddressExample>https://your-site.example</SiteAddressExample>
+      <SiteAddressForm>\Ahttps://(?=[a-z0-9.-]{1,253}(?:\r?\n)?\z)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\r?\n)?\z</SiteAddressForm>
+      <SiteAddressThere>False</SiteAddressThere>
+      <SiteAddressThere Condition="Exists('$(SiteAddressFile)')">True</SiteAddressThere>
+      <SiteAddress></SiteAddress>
+    </PropertyGroup>
+    <Error Condition="'$(SiteAddressThere)' != 'True' And '$(Configuration)' != 'Debug'"
+           Text="The site's address is missing. Make wake\site-address.txt as wake\site-address.example.txt shows, then build again." />
+    <!-- The file is read once and its text is handed to the form whole. It is kept in no setting:
+         only what the form took is, without its line end, and that is nothing when it took none. -->
+    <PropertyGroup Condition="'$(SiteAddressThere)' == 'True'">
+      <SiteAddress>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText($(SiteAddressFile))), $(SiteAddressForm)).Value.Trim())</SiteAddress>
+    </PropertyGroup>
+    <Error Condition="'$(SiteAddressThere)' == 'True' And '$(SiteAddress)' == ''"
+           Text="wake\site-address.txt must hold one line like https://your-site.example and nothing else." />
+    <Error Condition="'$(SiteAddressThere)' == 'True' And '$(SiteAddress)' == '$(SiteAddressStandIn)'"
+           Text="wake\site-address.txt holds the stand-in, which is no one's site. Write your own site's address there." />
+    <Error Condition="'$(SiteAddressThere)' == 'True' And '$(SiteAddress)' == '$(SiteAddressExample)'"
+           Text="wake\site-address.txt still holds the example's address, which is no one's site. Write your own site's address there." />
+    <PropertyGroup>
+      <SiteAddress Condition="'$(SiteAddressThere)' != 'True'">$(SiteAddressStandIn)</SiteAddress>
+    </PropertyGroup>
+    <!-- The other half of AppAddress, written beside the build's own files. The form lets through
+         small letters, digits, dots and hyphens alone, so the address is safe inside the quotes. -->
+    <WriteLinesToFile File="$(IntermediateOutputPath)SiteAddress.g.cs"
+                      Lines="namespace RigWake.Setup%3B;internal static partial class AppAddress;{;private const string Site = &quot;$(SiteAddress)&quot;%3B;}"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)SiteAddress.g.cs" />
+      <FileWrites Include="$(IntermediateOutputPath)SiteAddress.g.cs" />
+    </ItemGroup>
+  </Target>
+</Project>

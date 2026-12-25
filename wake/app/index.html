@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-state="loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0f0d0a">
+  <title>RigWake</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="preload" href="fonts/doto.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="view-link.js"></script>
+</head>
+<body>
+  <div class="glow" aria-hidden="true">
+    <span class="g g-on"></span>
+    <span class="g g-amber"></span>
+    <span class="g g-moon"></span>
+    <span class="g g-ember"></span>
+    <span class="g g-red"></span>
+  </div>
+
+  <main id="main" class="screen main" hidden>
+    <header class="top">
+      <button id="brand" class="brand" type="button" aria-haspopup="dialog">RigWake</button>
+      <button id="refresh" class="refresh" type="button" aria-disabled="true">
+        <svg class="refresh-glyph" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"></path>
+          <path d="M19.5 4v4h-4"></path>
+        </svg>
+        <span id="refreshLabel">Check now</span>
+      </button>
+    </header>
+
+    <div class="status">
+      <h1 id="title" class="title">Checking…</h1>
+      <p id="detail" class="detail"></p>
+      <p id="banner" class="banner" hidden></p>
+    </div>
+
+    <div class="stage">
+      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="track" cx="50" cy="50" r="47" pathLength="100"></circle>
+        <g class="spin">
+          <circle class="tail" cx="50" cy="50" r="47" pathLength="100"></circle>
+          <circle class="head" cx="50" cy="50" r="47" pathLength="100"></circle>
+        </g>
+        <circle class="close" cx="50" cy="50" r="47" pathLength="100"></circle>
+      </svg>
+      <span id="ripple" class="ripple" aria-hidden="true"></span>
+      <button id="power" class="power" type="button" aria-label="Turn on">
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3.5v8"></path>
+          <path d="M6.6 7a7.5 7.5 0 1 0 10.8 0"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="force">
+      <div class="ways">
+        <a id="viewScreen" class="view-screen" href="screen.html">
+          <svg class="view-glyph" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.25" y="4.75" width="17.5" height="11.5" rx="1.75"></rect>
+            <path d="M12 16.25v3.5"></path>
+            <path d="M8.5 19.75h7"></path>
+          </svg>
+          <span>View screen</span>
+        </a>
+        <button id="timer" class="view-screen timer-pill" type="button" aria-haspopup="dialog" hidden>
+          <svg class="view-glyph g-clock" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.25"></circle>
+            <path d="M12 7.5V12l3 2"></path>
+          </svg>
+          <svg class="view-glyph g-moon-glyph" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19.6 14.3A7.9 7.9 0 0 1 9.7 4.4a7.9 7.9 0 1 0 9.9 9.9z"></path>
+          </svg>
+          <svg class="view-glyph g-wake-glyph" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.5v8"></path>
+            <path d="M6.6 7a7.5 7.5 0 1 0 10.8 0"></path>
+          </svg>
+          <span id="timerLabel">Timer</span>
+        </button>
+      </div>
+      <button id="hold" class="hold" type="button" aria-label="Force off. Press and hold for 2 seconds." aria-describedby="holdHint">
+        <span class="fill" aria-hidden="true"></span>
+        <span id="holdLabel" class="hold-label" aria-hidden="true">Hold to force off</span>
+      </button>
+      <p id="holdHint" class="hint"></p>
+    </div>
+
+    <p id="announce" class="sr" aria-live="polite"></p>
+  </main>
+
+  <section id="pair" class="screen pair" hidden>
+    <p class="brand">RigWake</p>
+    <h1 class="title">Pair</h1>
+    <p class="lead">Pair with your wake box.</p>
+    <ol class="steps">
+      <li><span>On the PC, open RigWake Setup.</span></li>
+      <li><span>In <b>3. Phone</b>, press <b>Pair phone…</b></span></li>
+      <li><span>Scan the code it shows.</span></li>
+    </ol>
+    <div class="actions">
+      <button id="scanButton" class="cta" type="button">Scan code</button>
+      <button id="pairBack" class="ghost" type="button" hidden>Back</button>
+    </div>
+    <p id="pairMsg" class="detail" role="alert"></p>
+  </section>
+
+  <section id="scanner" class="screen scanner" hidden>
+    <video id="video" class="video" playsinline muted></video>
+    <div class="frame" aria-hidden="true"></div>
+    <p id="scanMsg" class="scan-msg" aria-live="polite"></p>
+    <button id="scanCancel" class="ghost" type="button">Cancel</button>
+  </section>
+
+  <dialog id="info" class="sheet" aria-labelledby="infoTitle">
+    <h2 id="infoTitle" class="brand">RigWake</h2>
+    <dl class="facts">
+      <div><dt>Sent today</dt><dd id="infoSent"></dd></div>
+      <div><dt>Version</dt><dd id="infoVersion"></dd></div>
+    </dl>
+    <div class="actions">
+      <button id="infoClose" class="cta" type="button">Close</button>
+      <button id="pairAgain" class="ghost" type="button">Pair again</button>
+    </div>
+  </dialog>
+
+  <dialog id="timerSheet" class="sheet timer-sheet" aria-labelledby="timerTitle">
+    <header class="t-head">
+      <h2 id="timerTitle" class="brand t-title">Timer</h2>
+      <span id="timerSync" class="sr" role="status"></span>
+      <button id="timerDone" class="t-done" type="button">Done</button>
+    </header>
+    <div id="timerNote" class="t-note" data-empty>
+      <p id="timerNoteText" role="status"></p>
+      <button id="timerAct" class="t-act" type="button" hidden>Try again</button>
+    </div>
+
+    <section id="onceBlock" class="t-block" data-kind="sleep">
+      <h3 id="onceLabel" class="t-label">Sleep in</h3>
+      <div id="onceChips" class="chips">
+        <button class="chip" type="button" data-min="30" aria-label="Sleep in 30 minutes">30 min</button>
+        <button class="chip" type="button" data-min="60" aria-label="Sleep in 1 hour">1 h</button>
+        <button class="chip" type="button" data-min="120" aria-label="Sleep in 2 hours">2 h</button>
+      </div>
+      <div id="onceRun" class="t-run" hidden>
+        <button id="onceTime" class="t-time" type="button"><span>00</span><span class="t-c">:</span><span>00</span></button>
+        <div class="t-run-actions">
+          <button id="oncePlus" class="chip" type="button" aria-label="15 minutes later">+15 min</button>
+          <button id="onceCancel" class="chip chip-x" type="button" aria-label="Cancel this sleep">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="ruleSleep" class="t-block" data-kind="sleep">
+      <div class="t-rule-row">
+        <div>
+          <h3 class="t-label">Sleep at</h3>
+          <button id="sleepTime" class="t-time" type="button"><span>23</span><span class="t-c">:</span><span>30</span></button>
+        </div>
+        <button id="sleepSwitch" class="switch" type="button" role="switch" aria-checked="false" aria-label="Sleep at this time"></button>
+      </div>
+      <div id="sleepDays" class="days" role="group" aria-label="Days to sleep on">
+        <button class="day" type="button" aria-pressed="true" aria-label="Monday">M</button>
+        <button class="day" type="button" aria-pressed="true" aria-label="Tuesday">T</button>
+        <button class="day" type="button" aria-pressed="true" aria-label="Wednesday">W</button>
+        <button class="day" type="button" aria-pressed="true" aria-label="Thursday">T</button>
+        <button class="day" type="button" aria-pressed="true" aria-label="Friday">F</button>
+        <button class="day" type="button" aria-pressed="true" aria-label="Saturday">S</button>
+        <button class="day" type="button" aria-pressed="true" aria-label="Sunday">S</button>
+      </div>
+    </section>
+
+    <section id="ruleWake" class="t-block" data-kind="wake">
+      <div class="t-rule-row">
+        <div>
+          <h3 class="t-label">Wake at</h3>
+          <button id="wakeTime" class="t-time" type="button"><span>08</span><span class="t-c">:</span><span>00</span></button>
+        </div>
+        <button id="wakeSwitch" class="switch" type="button" role="switch" aria-checked="false" aria-label="Wake at this time"></button>
+      </div>
+      <div id="wakeDays" class="days" role="group" aria-label="Days to wake on">
+        <button class="day" type="button" aria-pressed="true" aria-label="Monday">M</button>
+        <button class="day" type="button" aria-pressed="true" aria-label="Tuesday">T</button>
+        <button class="day" type="button" aria-pressed="true" aria-label="Wednesday">W</button>
+        <button class="day" type="button" aria-pressed="true" aria-label="Thursday">T</button>
+        <button class="day" type="button" aria-pressed="true" aria-label="Friday">F</button>
+        <button class="day" type="button" aria-pressed="true" aria-label="Saturday">S</button>
+        <button class="day" type="button" aria-pressed="true" aria-label="Sunday">S</button>
+      </div>
+    </section>
+
+    <input id="timerClock" class="t-clock" type="time" tabindex="-1" aria-label="Pick a time">
+  </dialog>
+</body>
+</html>

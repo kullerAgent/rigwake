@@ -1,0 +1,23 @@
+// The installed program's name and version, as Windows shows them in the file's details.
+// Its numbers are Cargo.toml's version. Nothing else is in this file.
+1 VERSIONINFO
+FILEVERSION 0,7,0,0
+PRODUCTVERSION 0,7,0,0
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "FileDescription", "RigWake Screen"
+      VALUE "FileVersion", "0.7.0"
+      VALUE "ProductName", "RigWake Screen"
+      VALUE "ProductVersion", "0.7.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

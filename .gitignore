@@ -1,0 +1,29 @@
+# The builder's own site address, read when Setup and the screen helper are built.
+# wake/site-address.example.txt shows its form. A spare copy of the file is no less private.
+wake/site-address.txt
+wake/site-address*
+!wake/site-address.example.txt
+!wake/site-address-vectors.json
+# A build tool's own log holds what the build read, the site's address with it.
+*.binlog
+*.log
+# A copy of the box's memory holds your Wi-Fi password and the wake key.
+*.bin
+# Keys of any kind.
+*.pem
+*.key
+*.pfx
+# What the hosting tool writes beside the app: the ids of your own project.
+.vercel/
+.env*
+
+# Build output
+bin/
+obj/
+target/
+wake/screen/out/
+wake/screen/proofs/system-proof/out/
+TestResults/
+node_modules/
+.vs/
+*.user

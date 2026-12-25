@@ -1,0 +1,62 @@
+[package]
+name = "rigwake-screen"
+version = "0.7.0"
+edition = "2024"
+rust-version = "1.89"
+description = "RigWake screen helper: sends this PC's screen to the paired phone."
+publish = false
+
+[features]
+# The development build: the test pattern, loopback only, the proofs' modes.
+# None of it is compiled into the installed build.
+dev = []
+# The real sink (stage 2): only these parts of the windows library give the input
+# call, the stop hotkey and the lock call, so no other build can name them. The installed
+# build has it from build step 5 (screen.ps1's $InstalledFeatures). Never with dev, and
+# never in a test program: lib.rs and main.rs stop both builds. Full access, build step 2
+# adds the system part's four, in this build alone (its plan, "Read for this plan"): the
+# service calls, the job calls, the user's environment for a part's start, and an object's
+# access list and its text form. Its security review added the compositor's part, for the
+# ask window's read of whether a window above it is cloaked.
+inject = [
+    "windows/Win32_UI_Input_KeyboardAndMouse",
+    "windows/Win32_System_Shutdown",
+    "windows/Win32_System_Services",
+    "windows/Win32_System_JobObjects",
+    "windows/Win32_System_Environment",
+    "windows/Win32_Security_Authorization",
+    "windows/Win32_Graphics_Dwm",
+]
+
+[dependencies]
+# Raw DEFLATE for the sealed start messages (the envelope).
+miniz_oxide = "0.8"
+serde_json = "1"
+str0m = { version = "0.26", default-features = false, features = ["wincrypto"] }
+windows = { version = "0.101", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct2D",
+    "Win32_Graphics_Direct2D_Common",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_DirectWrite",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_Networking_WinHttp",
+    "Win32_Networking_WinSock",
+    "Win32_Security",
+    "Win32_Security_Cryptography",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Performance",
+    "Win32_System_Power",
+    "Win32_System_RemoteDesktop",
+    "Win32_System_StationsAndDesktops",
+    "Win32_System_Threading",
+    "Win32_System_Time",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }

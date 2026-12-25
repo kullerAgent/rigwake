@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\wake\tools\RigWakeSetup\RigWakeSetup.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\wake\test-vectors.json" Link="test-vectors.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The site's address: the shared table of good and bad texts, and Setup's own two build files, read as text. -->
+    <None Include="..\..\..\wake\site-address-vectors.json" Link="site-address-vectors.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\..\wake\tools\RigWakeSetup\SiteAddress.targets" Link="SiteAddress.targets" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\..\wake\tools\RigWakeSetup\RigWakeSetup.csproj" Link="RigWakeSetup.csproj.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

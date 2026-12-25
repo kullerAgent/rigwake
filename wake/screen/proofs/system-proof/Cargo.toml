@@ -1,0 +1,32 @@
+[package]
+name = "rigwake-system-proof"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "RigWake Screen's Proof S: a service that starts a probe at the PC's screen as the system, and logs numbers and yes or no only."
+publish = false
+
+[dependencies]
+# The helper's library as it is, with no feature: the capture, the encoder and the four stop forms.
+# The input desktop's name is read by the proof itself, in src/win.rs.
+rigwake-screen = { path = "../.." }
+# The same version as the helper's. Each part, and the plan line that needs it
+# (docs/superpowers/plans/2026-12-19-rigwake-screen-full-access-proof-s.md, "What the program does"):
+windows = { version = "0.101", features = [
+    # Handles, error numbers, and closing a handle: every line.
+    "Win32_Foundation",
+    # "copies its own token, sets that session in the copy", and "logs its account".
+    "Win32_Security",
+    # "tells Windows it runs", "tells Windows it stopped".
+    "Win32_System_Services",
+    # "starts, each with that token", "Waits for each", "logs each exit code".
+    "Win32_System_Threading",
+    # "asks for the session at the PC's screen".
+    "Win32_System_RemoteDesktop",
+    # "opens the secure desktop by name, moves there", and the capture thread's move.
+    "Win32_System_StationsAndDesktops",
+    # "registers the four forms with no window".
+    "Win32_UI_Input_KeyboardAndMouse",
+    # "A stop key heard": the thread's own messages, read with no window.
+    "Win32_UI_WindowsAndMessaging",
+] }

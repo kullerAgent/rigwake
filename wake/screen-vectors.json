@@ -1,0 +1,2501 @@
+{
+  "about": "Shared test vectors for the RigWake Screen envelope (rws1) and pairing code. Every key here is a test key. Key A ('key') is the bytes 00..1f, and 'keys' are its direction keys: HKDF-SHA256 with the all-zero salt and the info 'rws1 up' or 'rws1 down'. Every sealed and badSealed body is under key A's key for its 'way', except where a badSealed 'why' says otherwise ('another pairing key' is key B, the bytes 1f..00). 'sealed' entries are tagged by maker: 'js' were sealed by wake/app/screen-logic.js, 'rust' by the helper's envelope.rs (its ignored test print_sealed_vectors). Compressed bytes differ between makers, so sealing is checked by round trip: each side opens every entry, whoever made it. badSealed entries are made with node:crypto and node:zlib, with fixed nonces. Pairing vector 1 is key A with channel names made from the bytes 40..4f (u) and 50..5f (d); vector 2 is key B with names from e0..ef and f0..ff; vector 3 is vector 1 with spaces and its fields in another order. 'dev' is the development pairing: public by design, and accepted only by a development build. 'dev.bond' is the development bond, public by design too: its secret 'b', its two channel names, and the keys made from 'b' as from a pairing's 'k'. The SDP texts are made up, with loopback addresses and made-up fingerprints. wake/tools/screen-vectors.mjs checks this file (--check) and prints a new one (--make).",
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "keys": {
+    "up": "0a6ed2b2cdc00d38b68cd9e862a44224a837409be4b0f3fbc13d935256f0b1c2",
+    "down": "12cb1e0ba9a8cb25e860f6bf3e62884cacb244b9dbffb358bb24b85995434e3c"
+  },
+  "pairing": [
+    {
+      "code": "rigwake-screen:eyJ2IjoxLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOCIsInUiOiJyd3MtUUVGQ1EwUkZSa2RJU1VwTFRFMU9UdyIsImQiOiJyd3MtVUZGU1UxUlZWbGRZV1ZwYlhGMWVYdyJ9",
+      "k": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "u": "rws-QEFCQ0RFRkdISUpLTE1OTw",
+      "d": "rws-UFFSU1RVVldYWVpbXF1eXw"
+    },
+    {
+      "code": "rigwake-screen:eyJ2IjoxLCJrIjoiSHg0ZEhCc2FHUmdYRmhVVUV4SVJFQThPRFF3TENna0lCd1lGQkFNQ0FRQSIsInUiOiJyd3MtNE9IaTQtVGw1dWZvNmVycjdPM3U3dyIsImQiOiJyd3MtOFBIeThfVDE5dmY0LWZyN19QMy1fdyJ9",
+      "k": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "u": "rws-4OHi4-Tl5ufo6err7O3u7w",
+      "d": "rws-8PHy8_T19vf4-fr7_P3-_w"
+    },
+    {
+      "code": "rigwake-screen:eyAiZCI6ICJyd3MtVUZGU1UxUlZWbGRZV1ZwYlhGMWVYdyIsICJ1IjogInJ3cy1RRUZDUTBSRlJrZElTVXBMVEUxT1R3IiwgImsiOiAiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOCIsICJ2IjogMSB9",
+      "k": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "u": "rws-QEFCQ0RFRkdISUpLTE1OTw",
+      "d": "rws-UFFSU1RVVldYWVpbXF1eXw"
+    }
+  ],
+  "badPairing": [
+    {
+      "why": "the wake app's prefix",
+      "code": "rigwake:eyJ2IjoxLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOCIsInUiOiJyd3MtUUVGQ1EwUkZSa2RJU1VwTFRFMU9UdyIsImQiOiJyd3MtVUZGU1UxUlZWbGRZV1ZwYlhGMWVYdyJ9"
+    },
+    {
+      "why": "no prefix",
+      "code": "eyJ2IjoxLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOCIsInUiOiJyd3MtUUVGQ1EwUkZSa2RJU1VwTFRFMU9UdyIsImQiOiJyd3MtVUZGU1UxUlZWbGRZV1ZwYlhGMWVYdyJ9"
+    },
+    {
+      "why": "the prefix in capitals",
+      "code": "RIGWAKE-SCREEN:eyJ2IjoxLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOCIsInUiOiJyd3MtUUVGQ1EwUkZSa2RJU1VwTFRFMU9UdyIsImQiOiJyd3MtVUZGU1UxUlZWbGRZV1ZwYlhGMWVYdyJ9"
+    },
+    {
+      "why": "a space before",
+      "code": " rigwake-screen:eyJ2IjoxLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOCIsInUiOiJyd3MtUUVGQ1EwUkZSa2RJU1VwTFRFMU9UdyIsImQiOiJyd3MtVUZGU1UxUlZWbGRZV1ZwYlhGMWVYdyJ9"
+    },
+    {
+      "why": "a trailing newline",
+      "code": "rigwake-screen:eyJ2IjoxLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOCIsInUiOiJyd3MtUUVGQ1EwUkZSa2RJU1VwTFRFMU9UdyIsImQiOiJyd3MtVUZGU1UxUlZWbGRZV1ZwYlhGMWVYdyJ9\n"
+    },
+    {
+      "why": "nothing after the prefix",
+      "code": "rigwake-screen:"
+    },
+    {
+      "why": "not base64url",
+      "code": "rigwake-screen:***"
+    },
+    {
+      "why": "padding",
+      "code": "rigwake-screen:eyJ2IjoxLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOCIsInUiOiJyd3MtUUVGQ1EwUkZSa2RJU1VwTFRFMU9UdyIsImQiOiJyd3MtVUZGU1UxUlZWbGRZV1ZwYlhGMWVYdyJ9="
+    },
+    {
+      "why": "one character over a whole group",
+      "code": "rigwake-screen:eyJ2IjoxLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOCIsInUiOiJyd3MtUUVGQ1EwUkZSa2RJU1VwTFRFMU9UdyIsImQiOiJyd3MtVUZGU1UxUlZWbGRZV1ZwYlhGMWVYd"
+    },
+    {
+      "why": "not UTF-8",
+      "code": "rigwake-screen:eyJ2IjoxLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOCIsInUiOiJyd3Mt_3h4eHh4eHh4eHh4eHh4eHh4eHh4eCIsImQiOiJyd3MtVUZGU1UxUlZWbGRZV1ZwYlhGMWVYdyJ9"
+    },
+    {
+      "why": "not JSON",
+      "code": "rigwake-screen:bm90IGpzb24"
+    },
+    {
+      "why": "a JSON list",
+      "code": "rigwake-screen:WzEsMiwzLDRd"
+    },
+    {
+      "why": "JSON null",
+      "code": "rigwake-screen:bnVsbA"
+    },
+    {
+      "why": "v is 2",
+      "code": "rigwake-screen:eyJ2IjoyLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOCIsInUiOiJyd3MtUUVGQ1EwUkZSa2RJU1VwTFRFMU9UdyIsImQiOiJyd3MtVUZGU1UxUlZWbGRZV1ZwYlhGMWVYdyJ9"
+    },
+    {
+      "why": "v is a string",
+      "code": "rigwake-screen:eyJ2IjoiMSIsImsiOiJBQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJFaE1VRlJZWEdCa2FHeHdkSGg4IiwidSI6InJ3cy1RRUZDUTBSRlJrZElTVXBMVEUxT1R3IiwiZCI6InJ3cy1VRkZTVTFSVlZsZFlXVnBiWEYxZVh3In0"
+    },
+    {
+      "why": "v is true",
+      "code": "rigwake-screen:eyJ2Ijp0cnVlLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOCIsInUiOiJyd3MtUUVGQ1EwUkZSa2RJU1VwTFRFMU9UdyIsImQiOiJyd3MtVUZGU1UxUlZWbGRZV1ZwYlhGMWVYdyJ9"
+    },
+    {
+      "why": "the key is 31 bytes",
+      "code": "rigwake-screen:eyJ2IjoxLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhnIiwidSI6InJ3cy1RRUZDUTBSRlJrZElTVXBMVEUxT1R3IiwiZCI6InJ3cy1VRkZTVTFSVlZsZFlXVnBiWEYxZVh3In0"
+    },
+    {
+      "why": "the key is 33 bytes",
+      "code": "rigwake-screen:eyJ2IjoxLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOGciLCJ1IjoicndzLVFFRkNRMFJGUmtkSVNVcExURTFPVHciLCJkIjoicndzLVVGRlNVMVJWVmxkWVdWcGJYRjFlWHcifQ"
+    },
+    {
+      "why": "the key has padding",
+      "code": "rigwake-screen:eyJ2IjoxLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOD0iLCJ1IjoicndzLVFFRkNRMFJGUmtkSVNVcExURTFPVHciLCJkIjoicndzLVVGRlNVMVJWVmxkWVdWcGJYRjFlWHcifQ"
+    },
+    {
+      "why": "the key in the standard alphabet",
+      "code": "rigwake-screen:eyJ2IjoxLCJrIjoiKy92NysvdjcrL3Y3Ky92NysvdjcrL3Y3Ky92NysvdjcrL3Y3Ky92NysvcyIsInUiOiJyd3MtUUVGQ1EwUkZSa2RJU1VwTFRFMU9UdyIsImQiOiJyd3MtVUZGU1UxUlZWbGRZV1ZwYlhGMWVYdyJ9"
+    },
+    {
+      "why": "the key is a number",
+      "code": "rigwake-screen:eyJ2IjoxLCJrIjoxMiwidSI6InJ3cy1RRUZDUTBSRlJrZElTVXBMVEUxT1R3IiwiZCI6InJ3cy1VRkZTVTFSVlZsZFlXVnBiWEYxZVh3In0"
+    },
+    {
+      "why": "u is too short",
+      "code": "rigwake-screen:eyJ2IjoxLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOCIsInUiOiJyd3Mtc2hvcnQiLCJkIjoicndzLVVGRlNVMVJWVmxkWVdWcGJYRjFlWHcifQ"
+    },
+    {
+      "why": "u is too long",
+      "code": "rigwake-screen:eyJ2IjoxLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOCIsInUiOiJyd3MtUUVGQ1EwUkZSa2RJU1VwTFRFMU9Ud0EiLCJkIjoicndzLVVGRlNVMVJWVmxkWVdWcGJYRjFlWHcifQ"
+    },
+    {
+      "why": "u has the wake channel's prefix",
+      "code": "rigwake-screen:eyJ2IjoxLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOCIsInUiOiJydy1RRUZDUTBSRlJrZElTVXBMVEUxT1R3IiwiZCI6InJ3cy1VRkZTVTFSVlZsZFlXVnBiWEYxZVh3In0"
+    },
+    {
+      "why": "d has a dot",
+      "code": "rigwake-screen:eyJ2IjoxLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOCIsInUiOiJyd3MtUUVGQ1EwUkZSa2RJU1VwTFRFMU9UdyIsImQiOiJyd3MtVUZGU1UxUlZWbGRZV1ZwYlhGMWVYLiJ9"
+    },
+    {
+      "why": "u is a list",
+      "code": "rigwake-screen:eyJ2IjoxLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOCIsInUiOlsicndzLVFFRkNRMFJGUmtkSVNVcExURTFPVHciXSwiZCI6InJ3cy1VRkZTVTFSVlZsZFlXVnBiWEYxZVh3In0"
+    },
+    {
+      "why": "u and d are the same",
+      "code": "rigwake-screen:eyJ2IjoxLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOCIsInUiOiJyd3MtUUVGQ1EwUkZSa2RJU1VwTFRFMU9UdyIsImQiOiJyd3MtUUVGQ1EwUkZSa2RJU1VwTFRFMU9UdyJ9"
+    },
+    {
+      "why": "an extra field",
+      "code": "rigwake-screen:eyJ2IjoxLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOCIsInUiOiJyd3MtUUVGQ1EwUkZSa2RJU1VwTFRFMU9UdyIsImQiOiJyd3MtVUZGU1UxUlZWbGRZV1ZwYlhGMWVYdyIsIngiOjF9"
+    },
+    {
+      "why": "d is missing",
+      "code": "rigwake-screen:eyJ2IjoxLCJrIjoiQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOCIsInUiOiJyd3MtUUVGQ1EwUkZSa2RJU1VwTFRFMU9UdyJ9"
+    }
+  ],
+  "dev": {
+    "code": "rigwake-screen:eyJ2IjoxLCJrIjoiY21sbmQyRnJaUzF6WTNKbFpXNGdaR1YyWld4dmNHMWxiblFnYTJWNUlTRSIsInUiOiJyd3MtZGV2VXAwMDAwMDAwMDAwMDAwMDAwMCIsImQiOiJyd3MtZGV2RG93bjAwMDAwMDAwMDAwMDAwMCJ9",
+    "k": "72696777616b652d73637265656e20646576656c6f706d656e74206b65792121",
+    "u": "rws-devUp00000000000000000",
+    "d": "rws-devDown000000000000000",
+    "keys": {
+      "up": "43594c1119b493a9108a8c522744dd63f841e51f0c4200fbff56d18f4f45a8a4",
+      "down": "e098c203e241fb3a3527685cc048a51811196d916c4eec7ede0347c3f5f92cd2"
+    },
+    "bond": {
+      "b": "72696777616b652d73637265656e20646576656c6f706d656e7420626f6e6421",
+      "u": "rws-devBondUp0000000000000",
+      "d": "rws-devBondDown00000000000",
+      "keys": {
+        "up": "ffe79e2fd0adaef880b257ef178d766663d061611e30a58d93c5263a8a070fcd",
+        "down": "59d588fcda9da921bff235a2d80119115f016dc6d1ea2f53bfb2ef26a0ad8123"
+      }
+    }
+  },
+  "sealed": [
+    {
+      "maker": "js",
+      "way": "up",
+      "plain": "{\"y\":\"start\",\"sid\":\"0123456789abcdef\",\"t\":1765000000}",
+      "body": "rws1.dfPCEGho0ZbWALVY.LCedQSkh08IoaSN2_b6b3eiXMn4kTOhDG93jQ5jhQRq04mAPH2F9ypP0g6tb_s7zO14SgnH-rZu0jrB3hLcRrRyUWg"
+    },
+    {
+      "maker": "js",
+      "way": "down",
+      "plain": "{\"y\":\"offer\",\"sid\":\"0123456789abcdef\",\"t\":1765000001,\"sdp\":\"v=0\\r\\no=- 1234567890123456789 2 IN IP4 0.0.0.0\\r\\ns=-\\r\\nt=0 0\\r\\na=group:BUNDLE 0 1\\r\\na=fingerprint:sha-256 00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF\\r\\na=ice-options:trickle\\r\\na=ice-lite\\r\\nm=video 9 UDP/TLS/RTP/SAVPF 96 97 98 99\\r\\nc=IN IP4 0.0.0.0\\r\\na=rtcp:9 IN IP4 0.0.0.0\\r\\na=ice-ufrag:MadeUpUfrag1\\r\\na=ice-pwd:MadeUpIcePasswordForTheVectors0\\r\\na=setup:actpass\\r\\na=mid:0\\r\\na=extmap:1 urn:ietf:params:rtp-hdrext:sdes:mid\\r\\na=extmap:3 http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time\\r\\na=extmap:4 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01\\r\\na=sendonly\\r\\na=msid:screen video0\\r\\na=rtcp-mux\\r\\na=rtcp-rsize\\r\\na=rtpmap:96 H264/90000\\r\\na=rtcp-fb:96 transport-cc\\r\\na=rtcp-fb:96 ccm fir\\r\\na=rtcp-fb:96 nack\\r\\na=rtcp-fb:96 nack pli\\r\\na=fmtp:96 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=640c1f\\r\\na=rtpmap:97 rtx/90000\\r\\na=fmtp:97 apt=96\\r\\na=rtpmap:98 H264/90000\\r\\na=rtcp-fb:98 transport-cc\\r\\na=rtcp-fb:98 ccm fir\\r\\na=rtcp-fb:98 nack\\r\\na=rtcp-fb:98 nack pli\\r\\na=fmtp:98 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42e01f\\r\\na=rtpmap:99 rtx/90000\\r\\na=fmtp:99 apt=98\\r\\na=ssrc-group:FID 1111111111 2222222222\\r\\na=ssrc:1111111111 cname:madeUpCname\\r\\na=ssrc:2222222222 cname:madeUpCname\\r\\na=candidate:1 1 udp 2130706431 127.0.0.1 50000 typ host\\r\\na=end-of-candidates\\r\\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\\r\\nc=IN IP4 0.0.0.0\\r\\na=ice-ufrag:MadeUpUfrag1\\r\\na=ice-pwd:MadeUpIcePasswordForTheVectors0\\r\\na=setup:actpass\\r\\na=mid:1\\r\\na=sctp-port:5000\\r\\na=max-message-size:262144\\r\\na=candidate:1 1 udp 2130706431 127.0.0.1 50000 typ host\\r\\na=end-of-candidates\\r\\n\"}",
+      "body": "rws1.FPzz4qjxI0GbT3Lu.MBnWYhZcQWrCiwZssQUIrLlN5eDS0X6eSCIwwYWBIyQiQVedh26OmGTt2R6laUuJWiP79oqi-i_YgxickqGuGv0gbRUCBNsEGFnrsYz_fc_wXkUoWHNqNnuoTEoKIJ6JBZNd42GBIemzyQXDxon66np-wDq5jJvVNpSj40d4ndOoaOLZPOuiquZq9Aq_r2ljsZAs-NNUDSSB2BOTQejdKPVxPmquAu1hBNe3ZpsZfbO9CVRjE-GYbQGtEcgh7aARAKF8hlPeE_S2H8tSlAUAFPCMlgVHedTKOHxZPWx-Pzf7y-K7uZW64yB1BScnOR_FrTdzAs90_lKN3qB_7xRV0EdPnzeAYThwVuWSrnVx2m1VOdrtPcAhIA2_mCr2dUkeTXnCuzg--qSXZp-BHJP7J6Y9UiJXf2WuFp5KReq8vAeJPRDhcJDoNBk8ldilzOHwJR4GmqV0I3Sf48oPgErdlYIEuVGqk5JNKel9V1616VlKVl-x7JGl6Vt-M0P6lc5KE7gVNXyraohKY0EIHtmgyT3firaYV0Ob4d-HZqzm46q6TFiCuVMbAu6PrerDarF7BrlO5BXGExQ3qG3q9jxwC_IB9Ph-hQ6RkItssZzRae8EWNuV25qatBn1T_iNXXG1JGhcScxXtAj_BJJkSD_fNrsR1ulBY7ybvkujxJgKIOzs5qBsis2sQjP9G1YvsaJfOoQkSgQGp11Q4jaJ6VJ6fBL2p19y_BOOaRTyCFe_bn5yXNYKxdXTA3RWhT-Ia5-4Jd0akufri0PNr9llICEkYpU0yL6pq9f_YMggz86NXzJYFaCwX2FSSLhtpDA93c9jfNILA4rk_7Omy7pUV08w4ZFXF5-bQgOZvLL2uguD3HPKgnoMcmDBbtEvd7oTxM9QiHB0Y9HenKEq46e5--JGFt5mlVZ0xvrB74OL-uaBq1mTIHxRmPlpbPrb5B96e8diYxsaDZi5LB8b7-smgLyJymnJ26U-Jav_7r1OXv7WKQ"
+    },
+    {
+      "maker": "js",
+      "way": "up",
+      "plain": "{\"y\":\"answer\",\"sid\":\"0123456789abcdef\",\"t\":1765000002,\"sdp\":\"v=0\\r\\no=- 9876543210987654321 2 IN IP4 127.0.0.1\\r\\ns=-\\r\\nt=0 0\\r\\na=group:BUNDLE 0 1\\r\\na=extmap-allow-mixed\\r\\na=msid-semantic: WMS\\r\\nm=video 9 UDP/TLS/RTP/SAVPF 96 97\\r\\nc=IN IP4 0.0.0.0\\r\\na=rtcp:9 IN IP4 0.0.0.0\\r\\na=candidate:1000000001 1 udp 2113937151 127.0.0.1 60000 typ host generation 0 network-cost 999\\r\\na=ice-ufrag:MadeUpUfrag2\\r\\na=ice-pwd:AnotherMadeUpIcePasswordForTests\\r\\na=ice-options:trickle\\r\\na=fingerprint:sha-256 FF:EE:DD:CC:BB:AA:99:88:77:66:55:44:33:22:11:00:FF:EE:DD:CC:BB:AA:99:88:77:66:55:44:33:22:11:00\\r\\na=setup:active\\r\\na=mid:0\\r\\na=extmap:1 urn:ietf:params:rtp-hdrext:sdes:mid\\r\\na=extmap:3 http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time\\r\\na=extmap:4 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01\\r\\na=recvonly\\r\\na=rtcp-mux\\r\\na=rtcp-rsize\\r\\na=rtcp-fb:96 goog-remb\\r\\na=rtpmap:96 H264/90000\\r\\na=rtcp-fb:96 transport-cc\\r\\na=rtcp-fb:96 ccm fir\\r\\na=rtcp-fb:96 nack\\r\\na=rtcp-fb:96 nack pli\\r\\na=fmtp:96 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=640c1f\\r\\na=rtpmap:97 rtx/90000\\r\\na=fmtp:97 apt=96\\r\\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\\r\\nc=IN IP4 0.0.0.0\\r\\na=candidate:1000000001 1 udp 2113937151 127.0.0.1 60000 typ host generation 0 network-cost 999\\r\\na=ice-ufrag:MadeUpUfrag2\\r\\na=ice-pwd:AnotherMadeUpIcePasswordForTests\\r\\na=ice-options:trickle\\r\\na=fingerprint:sha-256 FF:EE:DD:CC:BB:AA:99:88:77:66:55:44:33:22:11:00:FF:EE:DD:CC:BB:AA:99:88:77:66:55:44:33:22:11:00\\r\\na=setup:active\\r\\na=mid:1\\r\\na=sctp-port:5000\\r\\na=max-message-size:262144\\r\\n\"}",
+      "body": "rws1.1J9UC6l8MFqpOJZe.BU9DsN2PDSKE1vU2tTQuQ5KHKuy26IpXacY-23LL5Kavzjum-ATSRouL6wBZr2rq8pk1kEiRZoHQQPxZNMjcJOEJpARV-VAE4LsYBGBPbBRT5uvah8qcuNtizQwKw50zgMUNeXTTBRB9pPVZQrf5C5DXH5MqBziVZu3ZNMGux7-MTrUfOFQzOTIIFybZJ6pcf80YXDTi0LwRkUr_KLbGMlNdg5w0iHbrz7i_ZclTjuo-KIQC3F5FirldXonXkNs7B0XLCbEKINc5t4vbEZ7wA6vTo-KTR5pH3jrsZkgrqJzdrZu9tIBP4IaQHy2tFkAmYqTmwvKvJyMXWWhB3YnKfuxE-x_e6b30Ifp3bcT9NGITPz1DFo1CQBUio7TGncOnmajB7NjUbEYH1ev4r6y3prGiiUMazkCyU4lpj7WvfncJMs-WQgx5NhMaeE6JbJj9M0v3BX9uq4efwgSAtiCJDn_g_i71VMDOs9AOltadur84hHEebl6Go2CSMSGlwcM7hzXtuuusEY4fxMruafSoL_tbmhGUFJUKPj0O67FHKuuIdZDKKKnXFSieJ-e5jgciEN4Xf1D9on8B4j5di1E8iv_rpr3BnmNqbeKSoDGKKqFyX1YYwNAJmjGfnuJSJXKje86ZDBDFZFvHUQb_FTbYzPSASR4XFgCJsPw6KZK_38RGmE-pNohu8tOVp4IgLYcnDnVHLZEN6bMZM_CSEZOItZOfDFob24P-KCn9fa22b0VLscW_CyzXRdGrRdF5uR4ajer4S9qdq6narpm8-IMfibg55ZuCtqi1Bs7eelqM677_NGaNGejnAOC_0QXEYHTRrbe71afmjsM1rqO5bv5SkAP_VhzPXIJopiPlXlU8QYsk_vDX_Aj7K-RdtAEKrTudtQDNbl6tRnlE2aGhUu-DXjAR0MGISepZkLczF2xqGVtmaYZM8xpp3yRTfVnOEQ"
+    },
+    {
+      "maker": "js",
+      "way": "down",
+      "plain": "{\"y\":\"no\",\"sid\":\"89abcdef01234567\",\"t\":1765000060,\"r\":\"no_encoder\"}",
+      "body": "rws1.QME60IEPvnO1uEAp.ONDA-YKK1durzmUmtKqpicZ2rjNZRkdSkraV1-PWPadjTCMpNRwDWXOgHHSBhhFDbmWJZUc-aBt8G3hY9_Q87wnPMx5_Ci2bKqUA3e48ZdewGQ"
+    },
+    {
+      "maker": "js",
+      "way": "down",
+      "plain": "{\"y\":\"no\",\"sid\":\"89abcdef01234567\",\"t\":1765000061,\"r\":\"error\"}",
+      "body": "rws1.1bhuYsa-rM-7ufbX.RZ2H1z8xWWJ46LGbQS5fH8Si-BxDTaLSsQkDbdIzkC8nPAeGNR5D5amV9_xB5gt_cPyrMJBLM04q-NYiml6Ivcns-DT48oRZCWKWXeQu"
+    },
+    {
+      "maker": "js",
+      "way": "up",
+      "plain": "{\"y\":\"note\",\"text\":\"Grüße, 画面 ✓ 🖥\"}",
+      "body": "rws1.x9ZAwVGfCaWl3_7p.MzK8sWFk_j5EfV-_8tNdGUCAffsaQNKwOYKCI_LrtgNvC-Vom6_tV-1o8_JL7C0FP6xUY9EMhFt5uzCKas1I6KtL9Q"
+    },
+    {
+      "maker": "js",
+      "way": "down",
+      "plain": "",
+      "body": "rws1.jxGxtIOjfU46NxVW.UY9VZuosHZgJsKX1EwZv4lsg"
+    },
+    {
+      "maker": "rust",
+      "way": "down",
+      "plain": "{\"y\":\"offer\",\"sid\":\"0123456789abcdef\",\"t\":1765000001,\"sdp\":\"v=0\\r\\no=- 1234567890123456789 2 IN IP4 0.0.0.0\\r\\ns=-\\r\\nt=0 0\\r\\na=group:BUNDLE 0 1\\r\\na=fingerprint:sha-256 00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF\\r\\na=ice-options:trickle\\r\\na=ice-lite\\r\\nm=video 9 UDP/TLS/RTP/SAVPF 96 97 98 99\\r\\nc=IN IP4 0.0.0.0\\r\\na=rtcp:9 IN IP4 0.0.0.0\\r\\na=ice-ufrag:MadeUpUfrag1\\r\\na=ice-pwd:MadeUpIcePasswordForTheVectors0\\r\\na=setup:actpass\\r\\na=mid:0\\r\\na=extmap:1 urn:ietf:params:rtp-hdrext:sdes:mid\\r\\na=extmap:3 http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time\\r\\na=extmap:4 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01\\r\\na=sendonly\\r\\na=msid:screen video0\\r\\na=rtcp-mux\\r\\na=rtcp-rsize\\r\\na=rtpmap:96 H264/90000\\r\\na=rtcp-fb:96 transport-cc\\r\\na=rtcp-fb:96 ccm fir\\r\\na=rtcp-fb:96 nack\\r\\na=rtcp-fb:96 nack pli\\r\\na=fmtp:96 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=640c1f\\r\\na=rtpmap:97 rtx/90000\\r\\na=fmtp:97 apt=96\\r\\na=rtpmap:98 H264/90000\\r\\na=rtcp-fb:98 transport-cc\\r\\na=rtcp-fb:98 ccm fir\\r\\na=rtcp-fb:98 nack\\r\\na=rtcp-fb:98 nack pli\\r\\na=fmtp:98 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42e01f\\r\\na=rtpmap:99 rtx/90000\\r\\na=fmtp:99 apt=98\\r\\na=ssrc-group:FID 1111111111 2222222222\\r\\na=ssrc:1111111111 cname:madeUpCname\\r\\na=ssrc:2222222222 cname:madeUpCname\\r\\na=candidate:1 1 udp 2130706431 127.0.0.1 50000 typ host\\r\\na=end-of-candidates\\r\\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\\r\\nc=IN IP4 0.0.0.0\\r\\na=ice-ufrag:MadeUpUfrag1\\r\\na=ice-pwd:MadeUpIcePasswordForTheVectors0\\r\\na=setup:actpass\\r\\na=mid:1\\r\\na=sctp-port:5000\\r\\na=max-message-size:262144\\r\\na=candidate:1 1 udp 2130706431 127.0.0.1 50000 typ host\\r\\na=end-of-candidates\\r\\n\"}",
+      "body": "rws1.z_HFumn34dr4PHJa.sWWdlrRNU2wqGbpm4gyzsr5u8uGUoGojntKlSk4R26huU7E181HZ-VyG721s-HtIgztqPuUL0A8BB0ahcEjpC-_AMif3lBv7h732ejg7h2oQEJg-d61B80HHiDB41Ii669HSFgc8vCtnj9n9jELHbQXZNKlfgdbgH_yns8j-OWWmV-qD1HbGa2eM9-0d4DLXzJx38uCSWjXAeiFQnj1q1qPXYmA3sJMUor4CG-Jc7JxvQKXQDciA-ftlsYNyJH0rHiQycAbC5wBhx9P8pOqsq54b21RasnvOfSTNgvM0yUTYQLMSz0AT5C9H7LpTAAaKDrdoDzfd0HVoXKehQupEerH2_2ILcFPM805WHzPr3H9gB3QWfw6l7_qqaOQVjq_XvgfCeWfVRL1EHmY9XhC1FFsWu51XqPFdjXJ8eYBc88UATnErIVioeiOHuCjC2BMc2k2EB_7h92xpHoAhic6aCwiX_di2U4eaq_cPPIo8hNU-xgVg0pApPtb6ek0OlBPBYZLVn5kTM4UJm6D5iJhuIWzxiVi2BuM9Vy4nxJgryeoll7NjGVmHKiYs9GuIEKr56YDew5FIpIguqBWPHR6ZFwBn3kEAr8GFdU21hBWdgVjs3TMn0OC97m31YHSsrthlTyqaJn5CihVuMOyFy3TNeFjfD_zAu3ZI8UCpCyE6W4rGwl_4Scgd8pU2GVz3incwlDBOK6UHQZ3RwuwEsk35WkHg851zBW-nGC04CR6m4XDDVauIr-9f-9yevR2gWlpYkaKnanAKsjujbGhM7Wgbynuzp2fr4CCBd0C6LKEpx3v0EZ_iotWzjzu3_MugfRZEjSwV7vl5BEk_9O924BbduxiuI0ziItbzNW4_gg3uopMv6YO5lSxzM7yyjpR6v-x0dSB6kkJZxoRpVIfjd-AWmgbjB6iwkPehauRF-0LgJB7o5KVaZf_1cPgWzLW9nFAcKoE8XCXkgMymztqaBk3noy8GaFoBvOCEW5QjIAvU"
+    },
+    {
+      "maker": "rust",
+      "way": "down",
+      "plain": "{\"y\":\"no\",\"sid\":\"89abcdef01234567\",\"t\":1765000060,\"r\":\"no_encoder\"}",
+      "body": "rws1.DmkNDYC2Njq3K6zw.uaiZ18LlVBuSXrhY7h29hz08H92D942E4pSRro9yBy3GYpOJD5tEa1aB1p5LcSimnmCC9zn8LVZBlBpgPVWUPFO0mZKqkVFHi4YHtQ--esn3yNo9_oFGRA"
+    },
+    {
+      "maker": "rust",
+      "way": "down",
+      "plain": "{\"y\":\"no\",\"sid\":\"89abcdef01234567\",\"t\":1765000061,\"r\":\"error\"}",
+      "body": "rws1.4tba4lOJ4L4bCE3K.c5kRNX4Cm_jiD13gJ-f0sbyQKpqkbFL2SkmM-CQuX02g9k5aLbaNuv5SSXWZ4xi5SeOpxcykZGhoyXOuGFeguGF8LOilZ1lqgG4rKYOhgnTUuq4"
+    },
+    {
+      "maker": "rust",
+      "way": "up",
+      "plain": "{\"y\":\"start\",\"sid\":\"0123456789abcdef\",\"t\":1765000000}",
+      "body": "rws1.CThBvhdXrcoO7szY.IwABiYtkF9APhqdwub6aGwPUOU1dWx6zsyGSn0R2n-XB-HgTKypavmqO4b5cV9NuC7mabWF7_p-9lbYQ3CfbtQQggYECeK3U1PY"
+    },
+    {
+      "maker": "rust",
+      "way": "up",
+      "plain": "{\"y\":\"note\",\"text\":\"Grüße, 画面 ✓ 🖥\"}",
+      "body": "rws1.MnQ1jStu-pG5Dfvf.zxoYjPgXOrF-gpMs1iZMHmZL1JdHoFC449iqzYWj2xCOlD27-uv5sbWu4DkbsUjJPCtVuWe_Ry4twzx7WNnVgy70Uw"
+    },
+    {
+      "maker": "rust",
+      "way": "down",
+      "plain": "",
+      "body": "rws1.TYdC0q6aUUwgJxQU.tPzcv1ZKm_nGglf3tb6d62nx"
+    }
+  ],
+  "badSealed": [
+    {
+      "why": "sealed for up, opened as down",
+      "way": "down",
+      "body": "rws1.-_-_-_-_-_-_-_8E.-G2QZt6PofbQc7lycc1CrXZnSQrTIi6nS5SKtN10Wl6geLKtIzlLEV7Kf6plyN4MZI6wTIx9DI3YOgYK4-DCjs29nA"
+    },
+    {
+      "why": "the other way's key",
+      "way": "down",
+      "body": "rws1.-_-_-_-_-_-_-_8F.-m3VYO9ijM_5lwcwQGznOE7l8F3FWgCrP-a_t8UIZ_bXKyiqz4wpESrm--Cq1AOZwO7szMVxyRrRWKq7M27EJXX6tw"
+    },
+    {
+      "why": "the other way's additional data",
+      "way": "down",
+      "body": "rws1.-_-_-_-_-_-_-_8G.6xnfbokMuKE_CQKFH8Gk6rRg9iDrp4JJkmuqPBD7Ppm0gOBocWK4M9K_14nUNYCDsi_-ArmhfPSb7qznk0ciR6etUw"
+    },
+    {
+      "why": "another pairing key",
+      "way": "up",
+      "body": "rws1.-_-_-_-_-_-_-_8H.F01oDkk0VcbWZTdEyVpPP12stLKRhTcl6A7Tx77zLsCDo3yibuhi4bLOk6xb861LxGrBrKCDZVmBPtuqX-ZWXYb-bg"
+    },
+    {
+      "why": "tag changed",
+      "way": "up",
+      "body": "rws1.-_-_-_-_-_-_-_8B.Bne4ZjyVisAl6COiAF4hy76E2ELA9J2t4Za2E2SKiyVcp1G1DVU5Ofl20WRA0N0aioBxuZJDRdZM7f89-9TaOzcj2g"
+    },
+    {
+      "why": "ciphertext changed",
+      "way": "up",
+      "body": "rws1.-_-_-_-_-_-_-_8B.B3e4ZjyVisAl6COiAF4hy76E2ELA9J2t4Za2E2SKiyVcp1G1DVU5Ofl20WRA0N0aioBxuZJDRdZM7f89-9TaOzcj2w"
+    },
+    {
+      "why": "nonce changed",
+      "way": "up",
+      "body": "rws1.-v-_-_-_-_-_-_8B.Bne4ZjyVisAl6COiAF4hy76E2ELA9J2t4Za2E2SKiyVcp1G1DVU5Ofl20WRA0N0aioBxuZJDRdZM7f89-9TaOzcj2w"
+    },
+    {
+      "why": "a 12-byte tag",
+      "way": "up",
+      "body": "rws1.-_-_-_-_-_-_-_8I.oxjf71XLJrhRKcIA05vLLggY_fvW5lM4BsrIqnioNr80t1jcwskeVsXLVuh0UFoWMszeVfdl9s9dWpLfgNiP"
+    },
+    {
+      "why": "shorter than a tag",
+      "way": "up",
+      "body": "rws1.-_-_-_-_-_-_-_8B.kkNF1kzt_z371No7NyPb"
+    },
+    {
+      "why": "nothing after the nonce",
+      "way": "up",
+      "body": "rws1.-_-_-_-_-_-_-_8B."
+    },
+    {
+      "why": "nonce 11 bytes",
+      "way": "up",
+      "body": "rws1.-_-_-_-_-_-_-wk.TWOViSBQdCDpre4W7XMWbLqg3ztBR3NpZM-ZXzCh5I88whqeBtMBeTEXOlglzF08rqsebVogHWZbXTizd917FpamrQ"
+    },
+    {
+      "why": "nonce 13 bytes",
+      "way": "up",
+      "body": "rws1.-_-_-_-_-_-_-_-_Cg.6P7YF5pk0EKYrYfxcMw-x_zQqLmaW38BikS8SosfM0aTtEo8JZ98NMpnl_YbdjIFQLGNcS3t2qirdpWnE0YGhjYHpA"
+    },
+    {
+      "why": "not rws1",
+      "way": "up",
+      "body": "rws2.-_-_-_-_-_-_-_8L.mba4La6J65aev9Q2mRz4-QKwc9oR4DWVFaU-WsMUFBXWMG3mT7mO9qCaIjAt0UUEBaPBXKVnkCKEV-cLDA0r7unY0w"
+    },
+    {
+      "why": "rws1 in capitals",
+      "way": "up",
+      "body": "RWS1.-_-_-_-_-_-_-_8M.3kzA0YWQb25kCFDAekG2yz0TgFycQpMtIi7PL9l9dwuqGQI6di6UV2QiNWXFdRAe8V_uKsjAkomlyCPJjFcVLys-Wg"
+    },
+    {
+      "why": "padding",
+      "way": "up",
+      "body": "rws1.-_-_-_-_-_-_-_8C.qJPR1Uzyx64DAeoDcZtd8IDDZczkiH3bQieDKAV86mKdqTJVQnGDZ-IckX0EbKDW62evRay5Y9-6oVlhnNU81UJ3Gg=="
+    },
+    {
+      "why": "the standard base64 alphabet",
+      "way": "up",
+      "body": "rws1.+/+/+/+/+/+/+/8D.1KVewY6Ow5H2s1Pyd_aFhMS_mFnG46O-t5uOTOaYX452rjmBSIs9c9d_W3qnv0ayZZd3k3Tr_gObKOWcGQ7dg-GCAg"
+    },
+    {
+      "why": "a part missing",
+      "way": "up",
+      "body": "rws1.Bne4ZjyVisAl6COiAF4hy76E2ELA9J2t4Za2E2SKiyVcp1G1DVU5Ofl20WRA0N0aioBxuZJDRdZM7f89-9TaOzcj2w"
+    },
+    {
+      "why": "an extra part",
+      "way": "up",
+      "body": "rws1.-_-_-_-_-_-_-_8B.Bne4ZjyVisAl6COiAF4hy76E2ELA9J2t4Za2E2SKiyVcp1G1DVU5Ofl20WRA0N0aioBxuZJDRdZM7f89-9TaOzcj2w.AAAA"
+    },
+    {
+      "why": "a trailing newline",
+      "way": "up",
+      "body": "rws1.-_-_-_-_-_-_-_8B.Bne4ZjyVisAl6COiAF4hy76E2ELA9J2t4Za2E2SKiyVcp1G1DVU5Ofl20WRA0N0aioBxuZJDRdZM7f89-9TaOzcj2w\n"
+    },
+    {
+      "why": "empty",
+      "way": "up",
+      "body": ""
+    },
+    {
+      "why": "inflates past 32 KB",
+      "way": "up",
+      "body": "rws1.-_-_-_-_-_-_-_8N.kh5pA5AiCPOlxEZksfAsGStV0JXshIF12VV9sNtoDas4TThpAOqlSsZCDDBGUuEibczyuB0aI9fA2jWvOBAQ"
+    },
+    {
+      "why": "inflates far past 32 KB",
+      "way": "up",
+      "body": "rws1.-_-_-_-_-_-_-_8O.RymdxgMa8fTNowjOGCWR9oML6_T3ofUvuawyu6k2Na-zC9NnkMIiZ-SVPqfNu-big0Plk3-7kqbNoujVcGTC22SKGGeLq01y59t5eLQeYNV6XkdcLtMRBZgGzzUGuDbTWimwbWXrJo_Du_aIFnaN_9_MLctiyfDmBa11Xg0dLLseq0JyQfmIL-z_kL7DrJzWsfwb-tiXa2Zhmr0h-GcEB7NIBoye5I4cMTb5QOPRLEieH2ZeXWsevOVI_X5ADPdpXiC6iZLGh9qqIjvs25-G_D4ybVw9l6UAiJIh8bDMpcNs9rjMGvAB0L0qK2ZjtUrvmAE_4IE-xSJkGUKcVkff2bkgE8A__yVM9DhFnV5Lx4e0sXKkEAXG9qMuOl8N__GqZyyViLuYs56i1VT73VEZz5C5tmcv7izuaXpKXQ0Q-D3s8hlz1c4T9esGVw4LP8HtaI4ACMPAgHvFeoAVpo6eEIk6u-CJduCi3cM-h_bvy2Jbp_E0u5-83Oy08jMMur9OLvU_Hq4MXixT_EuhbkQxnt9AeOXd_F9u4357shZ37cPa82Gi03Dq_uoUDWShAMvvRVX0msQB4VAxpZVx0BiLaRomrXKWg5BnL6IiXpm8EFjGj1j91P932Nhoo6hBsvgqyJotDmyOE5deYZLbzz3kmlbD4IGlOCL4PutKuZAz3rTQcnlYgl27RqRxzjDxU2Nb08B6rq7P_7ueWFbRVDp8l-yCi5UkzL_KSs5TnqZjoDLTsGVgGGJxFho0O-ofb-_-CfKt_FmM0bhUWMKgaaMnqFXr2Q2UL7Sxrlf-F1LVGop3_sjG1ywlXzo_LZo80awGddyxkXORKSkia6v5vqPLvAuq5RZz4NZJDV1DFf4kZQr7BzdlQeABnYdDrLRqKVNHCekOJG7XpTy5dfUc7ngAFZs4qC9QkTaeSqdeJtB78Lqg8akeZiSQOyHZ7aE-z3JkGB9-VdMHph6a3I1R6sbm6o7Rwb7n3hWC9PwxX_71OmuD632LMlfbrLMpeLROo3wkyuz58n_Fi2E_usMMteOK5hO3n3YbscL4nu5YrDerGTmpThR4jKSRut3DeiKC1ZRJE-j94IWQeX6p2yFtY3mEmlLP314lKYdGesVWjL2v8A_zcxTXzerl7N_C4uz9Had9oOrM6GJon8dH_-PAwe7MXk_T9OKH0qns0qpTHoXm71NwEANJTtQfjPJ50VhOFsCjWQMtuScyPPTvoJBbidOceA8Z2OhEKti1yn1iLWRtL_-b02L4qOA_vEQoEAg8-URWSdwnwGtWVv6pwG9of5d1Tbw8_OiG-paGwb2YaNI1uNDZaBttaDzIc9BuIrUkDPsSsoldQ4iijp9jS0ECpeee0QyWS5c7yRc157u7A3CHqb__hN4EdrCVy_55"
+    },
+    {
+      "why": "authentic, but not DEFLATE",
+      "way": "up",
+      "body": "rws1.-_-_-_-_-_-_-_8P.Ax7lq4HyJCCw0MgYLHFNspqiYQ"
+    },
+    {
+      "why": "authentic, but empty",
+      "way": "up",
+      "body": "rws1.-_-_-_-_-_-_-_8Q.Tz2nU42DYWHpez6B7N80KQ"
+    },
+    {
+      "why": "authentic, but the DEFLATE is cut short",
+      "way": "up",
+      "body": "rws1.-_-_-_-_-_-_-_8R.6w7a3Oj_qMkPf2HAS67zupCk6yben0ZCWrMGCLWCHPQ-cZ41Vw_t6IwXZqltTpFmX9sD0R8RrbcxGczBOqBMFI95"
+    },
+    {
+      "why": "authentic, but a zlib wrapper, not raw DEFLATE",
+      "way": "up",
+      "body": "rws1.-_-_-_-_-_-_-_8S.LG1KBYWNmHbJvF33uP5NmiYcpM4GRCxjdarlXwQyPrEFFuSXAbp2288JpU45AK5MoI7zQyBIHTQ_62Fr8tkOVtdNsKCkxP_ahQ"
+    },
+    {
+      "why": "authentic, but not UTF-8",
+      "way": "up",
+      "body": "rws1.-_-_-_-_-_-_-_8T.GpNIN-8kUBtLNE0IM35wE5xIPuoH"
+    },
+    {
+      "why": "authentic, but a surrogate written as UTF-8",
+      "way": "up",
+      "body": "rws1.-_-_-_-_-_-_-_8U.eOb4p6mVMsAzqzhu9GxyeArit2HVLN0"
+    }
+  ],
+  "fresh": [
+    {
+      "t": 1765000000,
+      "now": 1765000000,
+      "fresh": true
+    },
+    {
+      "t": 1765000000,
+      "now": 1765000060,
+      "fresh": true
+    },
+    {
+      "t": 1765000000,
+      "now": 1765000061,
+      "fresh": false
+    },
+    {
+      "t": 1765000060,
+      "now": 1765000000,
+      "fresh": true
+    },
+    {
+      "t": 1765000061,
+      "now": 1765000000,
+      "fresh": false
+    },
+    {
+      "t": 0,
+      "now": 0,
+      "fresh": true
+    },
+    {
+      "t": 0,
+      "now": 60,
+      "fresh": true
+    },
+    {
+      "t": 0,
+      "now": 61,
+      "fresh": false
+    },
+    {
+      "t": 61,
+      "now": 0,
+      "fresh": false
+    },
+    {
+      "t": 9007199254740991,
+      "now": 9007199254740931,
+      "fresh": true
+    },
+    {
+      "t": 9007199254740930,
+      "now": 9007199254740991,
+      "fresh": false
+    }
+  ],
+  "bond": {
+    "about": "The one-time bond (stage 2). Each case's c is SHA-256 of the ASCII label 'rws-bond c1' then nP; its t is SHA-256 of 'rws-bond t1' then the helper's certificate fingerprint (pc), the page's (phone), the sid's 8 bytes, nP and nH; its code is t's first 4 bytes as a big-endian number, mod 1,000,000, as six digits with leading zeros, and 'shown' is the code as both screens show it. Every value is made up. Where a 'why' says the case was searched for, nH's last 4 bytes were counted up from 0 until the property held. 'secret' is a made-up bond secret b, with the keys made from it as from a pairing's k. Made by wake/tools/screen-vectors.mjs with node:crypto.",
+    "cases": [
+      {
+        "why": "counting up: pc 00..1f, phone 20..3f, nP 40..5f, nH 60..7f",
+        "pc": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "phone": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "sid": "0123456789abcdef",
+        "nP": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "nH": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+        "c": "7d1cd1d6565888e37bfcab24c66d42a36b4f4a1aa58f5020dfc85db0de2608ed",
+        "t": "487d9e36bfd1dc80958bf16dc72b7d54659a6c1928d2cfe6aa7cdd872017e3a9",
+        "code": "192054",
+        "shown": "192 054"
+      },
+      {
+        "why": "counting down from ff, 7f, bf and 9f, another sid",
+        "pc": "fffefdfcfbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0",
+        "phone": "dfdedddcdbdad9d8d7d6d5d4d3d2d1d0cfcecdcccbcac9c8c7c6c5c4c3c2c1c0",
+        "sid": "89abcdef01234567",
+        "nP": "bfbebdbcbbbab9b8b7b6b5b4b3b2b1b0afaeadacabaaa9a8a7a6a5a4a3a2a1a0",
+        "nH": "9f9e9d9c9b9a999897969594939291908f8e8d8c8b8a89888786858483828180",
+        "c": "7cbe7295c6124dc9226f8ef6226d061326efdc1719d862b2890dcf03aa57c0fb",
+        "t": "7ccf416c28e6f8ecf14e5eb72f0e10e8d2da68b7d37cf35bd1cb438e7a7c0357",
+        "code": "957484",
+        "shown": "957 484"
+      },
+      {
+        "why": "the first case with the two fingerprints swapped",
+        "pc": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "phone": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "sid": "0123456789abcdef",
+        "nP": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "nH": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+        "c": "7d1cd1d6565888e37bfcab24c66d42a36b4f4a1aa58f5020dfc85db0de2608ed",
+        "t": "5a082850ca9f80e29ea33db94c6b42be79e7258d3316a464e40b00c482ea7362",
+        "code": "484048",
+        "shown": "484 048"
+      },
+      {
+        "why": "the first case with nP and nH swapped",
+        "pc": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "phone": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "sid": "0123456789abcdef",
+        "nP": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+        "nH": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "c": "3f4065e02bc84704c31ace9f22a1bc20778014e1ae6bf0e03b201d98a32f839a",
+        "t": "34b596df6173738c347e37f8c240ed63276a588095a7e130ec407cefe9ea0725",
+        "code": "315871",
+        "shown": "315 871"
+      },
+      {
+        "why": "searched for: a code with one leading zero",
+        "pc": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "phone": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "sid": "0123456789abcdef",
+        "nP": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "nH": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b00000003",
+        "c": "7d1cd1d6565888e37bfcab24c66d42a36b4f4a1aa58f5020dfc85db0de2608ed",
+        "t": "ae3a38802b7b8d4d68ffec34d02a7044ab992957041be4adef14e46c80829d95",
+        "code": "051136",
+        "shown": "051 136"
+      },
+      {
+        "why": "searched for: a code under 1,000",
+        "pc": "fffefdfcfbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0",
+        "phone": "dfdedddcdbdad9d8d7d6d5d4d3d2d1d0cfcecdcccbcac9c8c7c6c5c4c3c2c1c0",
+        "sid": "89abcdef01234567",
+        "nP": "bfbebdbcbbbab9b8b7b6b5b4b3b2b1b0afaeadacabaaa9a8a7a6a5a4a3a2a1a0",
+        "nH": "9f9e9d9c9b9a999897969594939291908f8e8d8c8b8a8988878685840000053a",
+        "c": "7cbe7295c6124dc9226f8ef6226d061326efdc1719d862b2890dcf03aa57c0fb",
+        "t": "fddb302ac9a4655efaec663178bea22382e73324131bbad5992b996e7dea43a4",
+        "code": "000362",
+        "shown": "000 362"
+      },
+      {
+        "why": "searched for: t's first byte at 0x80 or more",
+        "pc": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "phone": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "sid": "89abcdef01234567",
+        "nP": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "nH": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b00000000",
+        "c": "7d1cd1d6565888e37bfcab24c66d42a36b4f4a1aa58f5020dfc85db0de2608ed",
+        "t": "927d8c44d00f93895f876b8bf8017206f96141e0ee5f231f78a0e400fb03cf77",
+        "code": "701444",
+        "shown": "701 444"
+      }
+    ],
+    "secret": {
+      "b": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+      "keys": {
+        "up": "bee5b3cfe091ce3fb364b1b7440495749663f50bf5ccf8351892738da9ef0344",
+        "down": "85027b031130d0524927a6b6e87ffb4426dcd80e57d779a928eee52380e590bd"
+      }
+    }
+  },
+  "inp": {
+    "about": "Stage 2's input channel, inp (docs/superpowers/specs/2026-12-11-rigwake-screen-stage2-design.md, 'The input channel' and 'Coordinates'). Little-endian. 'keys' is the key table: the W3C code name, the wire code (the scan code of set 1, plus 0x80 for an extended key), the scan code, and whether the key is extended. 'packets' are the phone's packets, each read against a picture of 'w' by 'h' with its own epoch as the current one: 'reads' holds every field as the wire has it ('pos' is flag bit 0, 'buttons' the held-button bits; event kinds by name, btn 1, key 2, chr 3, whl 4, txt 5, rel 6; event numbers run from next - n to next - 1). 'badPackets' are refused by the helper's reader, read the same way; 'fault' is the first fault its reader finds: frame, header, place, keys, events or length. 'answers' are the helper's answers, with what the page reads from them: 'helper' ones are the bytes the helper's writer makes from 'reads'; 'hand' ones are made by hand, as the helper never sends them, to show that the page ignores the free flag bits and the zero bytes and keeps reason 3 as any other refusal. 'badAnswers' are refused by the page's reader. 'scale' is a desktop pixel on Windows' absolute scale: n = ceil(pixel * 65536 / size), kept at or below 65535. 'toDesktop' holds 'points': a view of 'view' CSS px with a picture of 'picture' pixels fitted whole and centred, zoomed and panned by 't' (the CSS transform's scale and translation), a 'point' of the view, the 'pixel' under it as the wire has it (floored, then kept on the picture), whether the point is 'inside' the picture, and the pixel on Windows' scale ('n'); and 'fast': a fast packet's signed pointer 'place', the 'aim' it becomes (kept on the desktop), and the aim's 'n'. Worked out in exact fractions. Floating point gives each point's pixel too: exactly, or at least 1/1000 of a pixel from an edge. 'runs' are whole scripts for the helper's gate with its recorder: a grant's start ('begin'), then steps at times in ms from a clock that starts at 0 (a 'packet' in hex, a 'tick', what the 'checks' find at the place and at the keyboard, a 'suspend' or an 'end' with its trigger), each with what it must give: 'gives' for a packet or a tick, the sink's 'calls' in order (places on Windows' scale), and the 'answer' in hex or null. An answer's t is its time in ms times 90, and proc is 0. A run's 'stop' raises the stopped mark, to the value 'mark', from the first read after the sink's 'afterCalls'-th call. The good packets were made by the page's buildInp, the bad ones by this tool, and the outputs were worked out from the design's rules. The design's four worked examples are among the packets and answers. Every size, place and text here is made up. Made by wake/tools/screen-vectors.mjs.",
+    "keys": [
+      { "name": "Escape", "code": 1, "scan": 1, "extended": false },
+      { "name": "Backspace", "code": 14, "scan": 14, "extended": false },
+      { "name": "Tab", "code": 15, "scan": 15, "extended": false },
+      { "name": "Enter", "code": 28, "scan": 28, "extended": false },
+      { "name": "ControlLeft", "code": 29, "scan": 29, "extended": false },
+      { "name": "ShiftLeft", "code": 42, "scan": 42, "extended": false },
+      { "name": "AltLeft", "code": 56, "scan": 56, "extended": false },
+      { "name": "Space", "code": 57, "scan": 57, "extended": false },
+      { "name": "F1", "code": 59, "scan": 59, "extended": false },
+      { "name": "F2", "code": 60, "scan": 60, "extended": false },
+      { "name": "F3", "code": 61, "scan": 61, "extended": false },
+      { "name": "F4", "code": 62, "scan": 62, "extended": false },
+      { "name": "F5", "code": 63, "scan": 63, "extended": false },
+      { "name": "F6", "code": 64, "scan": 64, "extended": false },
+      { "name": "F7", "code": 65, "scan": 65, "extended": false },
+      { "name": "F8", "code": 66, "scan": 66, "extended": false },
+      { "name": "F9", "code": 67, "scan": 67, "extended": false },
+      { "name": "F10", "code": 68, "scan": 68, "extended": false },
+      { "name": "F11", "code": 87, "scan": 87, "extended": false },
+      { "name": "F12", "code": 88, "scan": 88, "extended": false },
+      { "name": "Home", "code": 199, "scan": 71, "extended": true },
+      { "name": "ArrowUp", "code": 200, "scan": 72, "extended": true },
+      { "name": "PageUp", "code": 201, "scan": 73, "extended": true },
+      { "name": "ArrowLeft", "code": 203, "scan": 75, "extended": true },
+      { "name": "ArrowRight", "code": 205, "scan": 77, "extended": true },
+      { "name": "End", "code": 207, "scan": 79, "extended": true },
+      { "name": "ArrowDown", "code": 208, "scan": 80, "extended": true },
+      { "name": "PageDown", "code": 209, "scan": 81, "extended": true },
+      { "name": "Insert", "code": 210, "scan": 82, "extended": true },
+      { "name": "Delete", "code": 211, "scan": 83, "extended": true },
+      { "name": "MetaLeft", "code": 219, "scan": 91, "extended": true },
+      { "name": "ContextMenu", "code": 221, "scan": 93, "extended": true }
+    ],
+    "packets": [
+      {
+        "why": "worked example 1: a tap at (960, 540)",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020101000700000003000000c0031c0200010002010001c0031c02010000c0031c02",
+        "reads": {
+          "epoch": 1,
+          "pkt": 7,
+          "next": 3,
+          "x": 960,
+          "y": 540,
+          "pos": true,
+          "buttons": 0,
+          "keys": [],
+          "events": [
+            { "kind": "btn", "button": 0, "action": 1, "x": 960, "y": 540 },
+            { "kind": "btn", "button": 0, "action": 0, "x": 960, "y": 540 }
+          ]
+        }
+      },
+      {
+        "why": "worked example 2: a heartbeat in the middle of a drag, with Shift locked",
+        "w": 1920,
+        "h": 1080,
+        "hex": "02010300010100000d0000007f073704010101002a",
+        "reads": { "epoch": 3, "pkt": 257, "next": 13, "x": 1919, "y": 1079, "pos": true, "buttons": 1, "keys": [ 42 ], "events": [] }
+      },
+      {
+        "why": "worked example 3: the Paste chip, then \"né\" typed before an answer came",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020103002c010000110000006400c80000010004021d0101037600021d000105036ec3a9",
+        "reads": {
+          "epoch": 3,
+          "pkt": 300,
+          "next": 17,
+          "x": 100,
+          "y": 200,
+          "pos": true,
+          "buttons": 0,
+          "keys": [],
+          "events": [
+            { "kind": "key", "code": 29, "action": 1, "count": 1 },
+            { "kind": "chr", "unit": 118 },
+            { "kind": "key", "code": 29, "action": 0, "count": 1 },
+            { "kind": "txt", "text": "né" }
+          ]
+        }
+      },
+      {
+        "why": "the smallest packet: no place, nothing held, no events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "0201010001000000010000000000000000000000",
+        "reads": { "epoch": 1, "pkt": 1, "next": 1, "x": 0, "y": 0, "pos": false, "buttons": 0, "keys": [], "events": [] }
+      },
+      {
+        "why": "a move only, to the top left pixel",
+        "w": 1920,
+        "h": 1080,
+        "hex": "0201010002000000010000000000000000010000",
+        "reads": { "epoch": 1, "pkt": 2, "next": 1, "x": 0, "y": 0, "pos": true, "buttons": 0, "keys": [], "events": [] }
+      },
+      {
+        "why": "the secondary and middle buttons, each down and up, at two corners",
+        "w": 1920,
+        "h": 1080,
+        "hex": "0201010003000000050000007f0700000001000401010100003704010100000037040102017f0700000102007f070000",
+        "reads": {
+          "epoch": 1,
+          "pkt": 3,
+          "next": 5,
+          "x": 1919,
+          "y": 0,
+          "pos": true,
+          "buttons": 0,
+          "keys": [],
+          "events": [
+            { "kind": "btn", "button": 1, "action": 1, "x": 0, "y": 1079 },
+            { "kind": "btn", "button": 1, "action": 0, "x": 0, "y": 1079 },
+            { "kind": "btn", "button": 2, "action": 1, "x": 1919, "y": 0 },
+            { "kind": "btn", "button": 2, "action": 0, "x": 1919, "y": 0 }
+          ]
+        }
+      },
+      {
+        "why": "all three buttons held",
+        "w": 1920,
+        "h": 1080,
+        "hex": "0201010004000000040000000500060007010003010001050006000101010500060001020105000600",
+        "reads": {
+          "epoch": 1,
+          "pkt": 4,
+          "next": 4,
+          "x": 5,
+          "y": 6,
+          "pos": true,
+          "buttons": 7,
+          "keys": [],
+          "events": [
+            { "kind": "btn", "button": 0, "action": 1, "x": 5, "y": 6 },
+            { "kind": "btn", "button": 1, "action": 1, "x": 5, "y": 6 },
+            { "kind": "btn", "button": 2, "action": 1, "x": 5, "y": 6 }
+          ]
+        }
+      },
+      {
+        "why": "a tap of each of the 32 named keys",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020101000500000021000000000000000000002002010201020e0201020f0201021c0201021d0201022a02010238020102390201023b0201023c0201023d0201023e0201023f02010240020102410201024202010243020102440201025702010258020102c7020102c8020102c9020102cb020102cd020102cf020102d0020102d1020102d2020102d3020102db020102dd0201",
+        "reads": {
+          "epoch": 1,
+          "pkt": 5,
+          "next": 33,
+          "x": 0,
+          "y": 0,
+          "pos": false,
+          "buttons": 0,
+          "keys": [],
+          "events": [
+            { "kind": "key", "code": 1, "action": 2, "count": 1 },
+            { "kind": "key", "code": 14, "action": 2, "count": 1 },
+            { "kind": "key", "code": 15, "action": 2, "count": 1 },
+            { "kind": "key", "code": 28, "action": 2, "count": 1 },
+            { "kind": "key", "code": 29, "action": 2, "count": 1 },
+            { "kind": "key", "code": 42, "action": 2, "count": 1 },
+            { "kind": "key", "code": 56, "action": 2, "count": 1 },
+            { "kind": "key", "code": 57, "action": 2, "count": 1 },
+            { "kind": "key", "code": 59, "action": 2, "count": 1 },
+            { "kind": "key", "code": 60, "action": 2, "count": 1 },
+            { "kind": "key", "code": 61, "action": 2, "count": 1 },
+            { "kind": "key", "code": 62, "action": 2, "count": 1 },
+            { "kind": "key", "code": 63, "action": 2, "count": 1 },
+            { "kind": "key", "code": 64, "action": 2, "count": 1 },
+            { "kind": "key", "code": 65, "action": 2, "count": 1 },
+            { "kind": "key", "code": 66, "action": 2, "count": 1 },
+            { "kind": "key", "code": 67, "action": 2, "count": 1 },
+            { "kind": "key", "code": 68, "action": 2, "count": 1 },
+            { "kind": "key", "code": 87, "action": 2, "count": 1 },
+            { "kind": "key", "code": 88, "action": 2, "count": 1 },
+            { "kind": "key", "code": 199, "action": 2, "count": 1 },
+            { "kind": "key", "code": 200, "action": 2, "count": 1 },
+            { "kind": "key", "code": 201, "action": 2, "count": 1 },
+            { "kind": "key", "code": 203, "action": 2, "count": 1 },
+            { "kind": "key", "code": 205, "action": 2, "count": 1 },
+            { "kind": "key", "code": 207, "action": 2, "count": 1 },
+            { "kind": "key", "code": 208, "action": 2, "count": 1 },
+            { "kind": "key", "code": 209, "action": 2, "count": 1 },
+            { "kind": "key", "code": 210, "action": 2, "count": 1 },
+            { "kind": "key", "code": 211, "action": 2, "count": 1 },
+            { "kind": "key", "code": 219, "action": 2, "count": 1 },
+            { "kind": "key", "code": 221, "action": 2, "count": 1 }
+          ]
+        }
+      },
+      {
+        "why": "a tap of 32, the most, then a tap of 1",
+        "w": 1920,
+        "h": 1080,
+        "hex": "0201010006000000030000000000000000000002020e0220020f0201",
+        "reads": {
+          "epoch": 1,
+          "pkt": 6,
+          "next": 3,
+          "x": 0,
+          "y": 0,
+          "pos": false,
+          "buttons": 0,
+          "keys": [],
+          "events": [ { "kind": "key", "code": 14, "action": 2, "count": 32 }, { "kind": "key", "code": 15, "action": 2, "count": 1 } ]
+        }
+      },
+      {
+        "why": "all four modifiers pressed and held",
+        "w": 1920,
+        "h": 1080,
+        "hex": "02010100070000000500000000000000000004041d2a38db021d0101022a01010238010102db0101",
+        "reads": {
+          "epoch": 1,
+          "pkt": 7,
+          "next": 5,
+          "x": 0,
+          "y": 0,
+          "pos": false,
+          "buttons": 0,
+          "keys": [ 29, 42, 56, 219 ],
+          "events": [
+            { "kind": "key", "code": 29, "action": 1, "count": 1 },
+            { "kind": "key", "code": 42, "action": 1, "count": 1 },
+            { "kind": "key", "code": 56, "action": 1, "count": 1 },
+            { "kind": "key", "code": 219, "action": 1, "count": 1 }
+          ]
+        }
+      },
+      {
+        "why": "the four modifiers let go, newest first, then a release all",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020101000800000009000000000000000000000502db000102380001022a0001021d000106",
+        "reads": {
+          "epoch": 1,
+          "pkt": 8,
+          "next": 9,
+          "x": 0,
+          "y": 0,
+          "pos": false,
+          "buttons": 0,
+          "keys": [],
+          "events": [
+            { "kind": "key", "code": 219, "action": 0, "count": 1 },
+            { "kind": "key", "code": 56, "action": 0, "count": 1 },
+            { "kind": "key", "code": 42, "action": 0, "count": 1 },
+            { "kind": "key", "code": 29, "action": 0, "count": 1 },
+            { "kind": "rel" }
+          ]
+        }
+      },
+      {
+        "why": "character keys at the edges of what is allowed",
+        "w": 1920,
+        "h": 1080,
+        "hex": "0201010009000000070000000000000000000006032000037e0003a00003ffd70300e003ffff",
+        "reads": {
+          "epoch": 1,
+          "pkt": 9,
+          "next": 7,
+          "x": 0,
+          "y": 0,
+          "pos": false,
+          "buttons": 0,
+          "keys": [],
+          "events": [
+            { "kind": "chr", "unit": 32 },
+            { "kind": "chr", "unit": 126 },
+            { "kind": "chr", "unit": 160 },
+            { "kind": "chr", "unit": 55295 },
+            { "kind": "chr", "unit": 57344 },
+            { "kind": "chr", "unit": 65535 }
+          ]
+        }
+      },
+      {
+        "why": "the wheel at its limits both ways, and one fine step",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020101000a0000000500000000000000000000040450fbb0040000000004b00450fb7f0737040400007800c0031c0204ffff000005000500",
+        "reads": {
+          "epoch": 1,
+          "pkt": 10,
+          "next": 5,
+          "x": 0,
+          "y": 0,
+          "pos": false,
+          "buttons": 0,
+          "keys": [],
+          "events": [
+            { "kind": "whl", "dx": -1200, "dy": 1200, "x": 0, "y": 0 },
+            { "kind": "whl", "dx": 1200, "dy": -1200, "x": 1919, "y": 1079 },
+            { "kind": "whl", "dx": 0, "dy": 120, "x": 960, "y": 540 },
+            { "kind": "whl", "dx": -1, "dy": 0, "x": 5, "y": 5 }
+          ]
+        }
+      },
+      {
+        "why": "text of 1, 2, 3 and 4 bytes a character",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020101000b0000000600000000000000000000050501610502c3a90503e794bb0504f09f96a5050a61c3a9e794bbf09f96a5",
+        "reads": {
+          "epoch": 1,
+          "pkt": 11,
+          "next": 6,
+          "x": 0,
+          "y": 0,
+          "pos": false,
+          "buttons": 0,
+          "keys": [],
+          "events": [
+            { "kind": "txt", "text": "a" },
+            { "kind": "txt", "text": "é" },
+            { "kind": "txt", "text": "画" },
+            { "kind": "txt", "text": "🖥" },
+            { "kind": "txt", "text": "aé画🖥" }
+          ]
+        }
+      },
+      {
+        "why": "text of 120 bytes, the most in one event",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020101000c0000000200000000000000000000010578e794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bbe794bb",
+        "reads": {
+          "epoch": 1,
+          "pkt": 12,
+          "next": 2,
+          "x": 0,
+          "y": 0,
+          "pos": false,
+          "buttons": 0,
+          "keys": [],
+          "events": [ { "kind": "txt", "text": "画画画画画画画画画画画画画画画画画画画画画画画画画画画画画画画画画画画画画画画画" } ]
+        }
+      },
+      {
+        "why": "text of a space, a tilde and an inverted exclamation mark, next to the control ranges",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020101000d0000000200000000000000000000010504207ec2a1",
+        "reads": {
+          "epoch": 1,
+          "pkt": 13,
+          "next": 2,
+          "x": 0,
+          "y": 0,
+          "pos": false,
+          "buttons": 0,
+          "keys": [],
+          "events": [ { "kind": "txt", "text": " ~¡" } ]
+        }
+      },
+      {
+        "why": "a release all alone, with the pointer in place",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020101000e00000002000000c0031c020001000106",
+        "reads": {
+          "epoch": 1,
+          "pkt": 14,
+          "next": 2,
+          "x": 960,
+          "y": 540,
+          "pos": true,
+          "buttons": 0,
+          "keys": [],
+          "events": [ { "kind": "rel" } ]
+        }
+      },
+      {
+        "why": "64 events, the most",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020101000f000000410000000100020000010040010001010002000100000100020003610004000088ff01000200010001010002000100000100020003610004000088ff01000200010001010002000100000100020003610004000088ff01000200010001010002000100000100020003610004000088ff01000200010001010002000100000100020003610004000088ff01000200010001010002000100000100020003610004000088ff01000200010001010002000100000100020003610004000088ff01000200010001010002000100000100020003610004000088ff01000200010001010002000100000100020003610004000088ff01000200010001010002000100000100020003610004000088ff01000200010001010002000100000100020003610004000088ff01000200010001010002000100000100020003610004000088ff01000200010001010002000100000100020003610004000088ff01000200010001010002000100000100020003610004000088ff01000200010001010002000100000100020003610004000088ff01000200010001010002000100000100020003610004000088ff01000200",
+        "reads": {
+          "epoch": 1,
+          "pkt": 15,
+          "next": 65,
+          "x": 1,
+          "y": 2,
+          "pos": true,
+          "buttons": 0,
+          "keys": [],
+          "events": [
+            { "kind": "btn", "button": 0, "action": 1, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 0, "x": 1, "y": 2 },
+            { "kind": "chr", "unit": 97 },
+            { "kind": "whl", "dx": 0, "dy": -120, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 1, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 0, "x": 1, "y": 2 },
+            { "kind": "chr", "unit": 97 },
+            { "kind": "whl", "dx": 0, "dy": -120, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 1, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 0, "x": 1, "y": 2 },
+            { "kind": "chr", "unit": 97 },
+            { "kind": "whl", "dx": 0, "dy": -120, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 1, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 0, "x": 1, "y": 2 },
+            { "kind": "chr", "unit": 97 },
+            { "kind": "whl", "dx": 0, "dy": -120, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 1, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 0, "x": 1, "y": 2 },
+            { "kind": "chr", "unit": 97 },
+            { "kind": "whl", "dx": 0, "dy": -120, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 1, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 0, "x": 1, "y": 2 },
+            { "kind": "chr", "unit": 97 },
+            { "kind": "whl", "dx": 0, "dy": -120, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 1, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 0, "x": 1, "y": 2 },
+            { "kind": "chr", "unit": 97 },
+            { "kind": "whl", "dx": 0, "dy": -120, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 1, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 0, "x": 1, "y": 2 },
+            { "kind": "chr", "unit": 97 },
+            { "kind": "whl", "dx": 0, "dy": -120, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 1, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 0, "x": 1, "y": 2 },
+            { "kind": "chr", "unit": 97 },
+            { "kind": "whl", "dx": 0, "dy": -120, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 1, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 0, "x": 1, "y": 2 },
+            { "kind": "chr", "unit": 97 },
+            { "kind": "whl", "dx": 0, "dy": -120, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 1, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 0, "x": 1, "y": 2 },
+            { "kind": "chr", "unit": 97 },
+            { "kind": "whl", "dx": 0, "dy": -120, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 1, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 0, "x": 1, "y": 2 },
+            { "kind": "chr", "unit": 97 },
+            { "kind": "whl", "dx": 0, "dy": -120, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 1, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 0, "x": 1, "y": 2 },
+            { "kind": "chr", "unit": 97 },
+            { "kind": "whl", "dx": 0, "dy": -120, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 1, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 0, "x": 1, "y": 2 },
+            { "kind": "chr", "unit": 97 },
+            { "kind": "whl", "dx": 0, "dy": -120, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 1, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 0, "x": 1, "y": 2 },
+            { "kind": "chr", "unit": 97 },
+            { "kind": "whl", "dx": 0, "dy": -120, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 1, "x": 1, "y": 2 },
+            { "kind": "btn", "button": 0, "action": 0, "x": 1, "y": 2 },
+            { "kind": "chr", "unit": 97 },
+            { "kind": "whl", "dx": 0, "dy": -120, "x": 1, "y": 2 }
+          ]
+        }
+      },
+      {
+        "why": "exactly 1,000 bytes",
+        "w": 1920,
+        "h": 1080,
+        "hex": "02010100100000000a000000000000000000000905786161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161610578616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161057861616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616105786161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161610578616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161057861616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616105786161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161610578616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161021c0201",
+        "reads": {
+          "epoch": 1,
+          "pkt": 16,
+          "next": 10,
+          "x": 0,
+          "y": 0,
+          "pos": false,
+          "buttons": 0,
+          "keys": [],
+          "events": [
+            {
+              "kind": "txt",
+              "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "kind": "txt",
+              "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "kind": "txt",
+              "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "kind": "txt",
+              "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "kind": "txt",
+              "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "kind": "txt",
+              "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "kind": "txt",
+              "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "kind": "txt",
+              "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            { "kind": "key", "code": 28, "action": 2, "count": 1 }
+          ]
+        }
+      },
+      {
+        "why": "the largest numbers, on a picture of 7680 by 4320",
+        "w": 7680,
+        "h": 4320,
+        "hex": "0201ffffffffffffffffffffff1ddf1001010001010001ff1ddf10",
+        "reads": {
+          "epoch": 65535,
+          "pkt": 4294967295,
+          "next": 4294967295,
+          "x": 7679,
+          "y": 4319,
+          "pos": true,
+          "buttons": 1,
+          "keys": [],
+          "events": [ { "kind": "btn", "button": 0, "action": 1, "x": 7679, "y": 4319 } ]
+        }
+      }
+    ],
+    "badPackets": [
+      {
+        "why": "a fast pointer packet's type, 1",
+        "fault": "frame",
+        "w": 1920,
+        "h": 1080,
+        "hex": "010101000700000003000000c0031c0200010002010001c0031c02010000c0031c02"
+      },
+      {
+        "why": "the answer's type, 3",
+        "fault": "frame",
+        "w": 1920,
+        "h": 1080,
+        "hex": "030101000700000003000000c0031c0200010002010001c0031c02010000c0031c02"
+      },
+      {
+        "why": "version 0",
+        "fault": "frame",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020001000700000003000000c0031c0200010002010001c0031c02010000c0031c02"
+      },
+      {
+        "why": "version 2",
+        "fault": "frame",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020201000700000003000000c0031c0200010002010001c0031c02010000c0031c02"
+      },
+      { "why": "nothing at all", "fault": "frame", "w": 1920, "h": 1080, "hex": "" },
+      {
+        "why": "19 bytes, one short of the fixed part",
+        "fault": "frame",
+        "w": 1920,
+        "h": 1080,
+        "hex": "02010100010000000100000000000000000000"
+      },
+      {
+        "why": "1,001 bytes, one past the most",
+        "fault": "frame",
+        "w": 1920,
+        "h": 1080,
+        "hex": "02010100100000000a000000000000000000000905786161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161610578616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161057861616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616105786161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161610578616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161057861616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616105786161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161610578616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161021c020106"
+      },
+      { "why": "packet number 0", "fault": "header", "w": 1920, "h": 1080, "hex": "0201010000000000010000000000000000000000" },
+      { "why": "button bit 3", "fault": "header", "w": 1920, "h": 1080, "hex": "0201010001000000010000000000000008000000" },
+      { "why": "button bit 7", "fault": "header", "w": 1920, "h": 1080, "hex": "0201010001000000010000000000000080000000" },
+      { "why": "flag bit 1", "fault": "header", "w": 1920, "h": 1080, "hex": "0201010001000000010000000000000000020000" },
+      {
+        "why": "flag bit 7, with pos",
+        "fault": "header",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020101000700000003000000c0031c0200810002010001c0031c02010000c0031c02"
+      },
+      {
+        "why": "next equal to n",
+        "fault": "header",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020101000700000002000000c0031c0200010002010001c0031c02010000c0031c02"
+      },
+      { "why": "next 0", "fault": "header", "w": 1920, "h": 1080, "hex": "0201010001000000000000000000000000000000" },
+      { "why": "x equal to w", "fault": "place", "w": 1920, "h": 1080, "hex": "0201010001000000010000008007000000010000" },
+      { "why": "y equal to h", "fault": "place", "w": 1920, "h": 1080, "hex": "0201010001000000010000000000380400010000" },
+      { "why": "the largest place", "fault": "place", "w": 1920, "h": 1080, "hex": "020101000100000001000000ffffffff00010000" },
+      { "why": "a place without pos", "fault": "place", "w": 1920, "h": 1080, "hex": "0201010001000000010000000500000000000000" },
+      {
+        "why": "a place on a picture of 0 by 0",
+        "fault": "place",
+        "w": 0,
+        "h": 0,
+        "hex": "020101000700000003000000c0031c0200010002010001c0031c02010000c0031c02"
+      },
+      {
+        "why": "a click past the right edge",
+        "fault": "place",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020101000100000002000000000000000000000101000180070000"
+      },
+      {
+        "why": "a wheel step below the bottom",
+        "fault": "place",
+        "w": 1920,
+        "h": 1080,
+        "hex": "0201010001000000020000000000000000000001040000780000003804"
+      },
+      { "why": "9 held keys", "fault": "keys", "w": 1920, "h": 1080, "hex": "0201010001000000010000000000000000000900010e0f1c1d2a3839db" },
+      { "why": "held keys out of order", "fault": "keys", "w": 1920, "h": 1080, "hex": "02010100010000000100000000000000000002002a1d" },
+      { "why": "a held key twice", "fault": "keys", "w": 1920, "h": 1080, "hex": "02010100010000000100000000000000000002001d1d" },
+      { "why": "a held key not in the table", "fault": "keys", "w": 1920, "h": 1080, "hex": "020101000100000001000000000000000000010002" },
+      {
+        "why": "a held key in the table that is not a modifier: Backspace",
+        "fault": "keys",
+        "w": 1920,
+        "h": 1080,
+        "hex": "02010100010000000100000000000000000001000e"
+      },
+      {
+        "why": "a held right Ctrl, which is not in the table",
+        "fault": "keys",
+        "w": 1920,
+        "h": 1080,
+        "hex": "02010100010000000100000000000000000001009d"
+      },
+      {
+        "why": "65 events",
+        "fault": "events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "02010100010000004200000000000000000000410606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606"
+      },
+      { "why": "kind 0", "fault": "events", "w": 1920, "h": 1080, "hex": "020101000100000002000000000000000000000100" },
+      { "why": "kind 7", "fault": "events", "w": 1920, "h": 1080, "hex": "020101000100000002000000000000000000000107" },
+      { "why": "button 3", "fault": "events", "w": 1920, "h": 1080, "hex": "020101000100000002000000000000000000000101030100000000" },
+      {
+        "why": "a button action of 2",
+        "fault": "events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020101000100000002000000000000000000000101000200000000"
+      },
+      {
+        "why": "a key down of Backspace",
+        "fault": "events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "0201010001000000020000000000000000000001020e0101"
+      },
+      { "why": "a key up of Backspace", "fault": "events", "w": 1920, "h": 1080, "hex": "0201010001000000020000000000000000000001020e0001" },
+      {
+        "why": "a key tap of a code not in the table",
+        "fault": "events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020101000100000002000000000000000000000102020201"
+      },
+      {
+        "why": "a key tap of the power key, E0 5E",
+        "fault": "events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020101000100000002000000000000000000000102de0201"
+      },
+      { "why": "a key action of 3", "fault": "events", "w": 1920, "h": 1080, "hex": "0201010001000000020000000000000000000001021d0301" },
+      { "why": "a tap of 0", "fault": "events", "w": 1920, "h": 1080, "hex": "0201010001000000020000000000000000000001021c0200" },
+      { "why": "a tap of 33", "fault": "events", "w": 1920, "h": 1080, "hex": "0201010001000000020000000000000000000001021c0221" },
+      {
+        "why": "a key down with a count of 2",
+        "fault": "events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "0201010001000000020000000000000000000001021d0102"
+      },
+      {
+        "why": "a key up with a count of 0",
+        "fault": "events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "0201010001000000020000000000000000000001021d0000"
+      },
+      {
+        "why": "a character key that is a high surrogate",
+        "fault": "events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "02010100010000000200000000000000000000010300d8"
+      },
+      {
+        "why": "a character key that is a low surrogate",
+        "fault": "events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020101000100000002000000000000000000000103ffdf"
+      },
+      {
+        "why": "a character key below U+0020, a carriage return",
+        "fault": "events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "0201010001000000020000000000000000000001030d00"
+      },
+      { "why": "a character key U+007F", "fault": "events", "w": 1920, "h": 1080, "hex": "0201010001000000020000000000000000000001037f00" },
+      { "why": "a character key U+009F", "fault": "events", "w": 1920, "h": 1080, "hex": "0201010001000000020000000000000000000001039f00" },
+      {
+        "why": "a wheel step of 0 and 0",
+        "fault": "events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "0201010001000000020000000000000000000001040000000000000000"
+      },
+      {
+        "why": "a wheel step of 1,201 up",
+        "fault": "events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "0201010001000000020000000000000000000001040000b10400000000"
+      },
+      {
+        "why": "a wheel step of 1,201 left",
+        "fault": "events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "0201010001000000020000000000000000000001044ffb000000000000"
+      },
+      { "why": "text of 0 bytes", "fault": "events", "w": 1920, "h": 1080, "hex": "02010100010000000200000000000000000000010500" },
+      {
+        "why": "text of 121 bytes",
+        "fault": "events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "0201010001000000020000000000000000000001057961616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161"
+      },
+      {
+        "why": "text that is not UTF-8",
+        "fault": "events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "0201010001000000020000000000000000000001050261ff"
+      },
+      {
+        "why": "over-long UTF-8: a slash in two bytes",
+        "fault": "events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "02010100010000000200000000000000000000010502c0af"
+      },
+      {
+        "why": "a surrogate written as UTF-8",
+        "fault": "events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "02010100010000000200000000000000000000010503eda080"
+      },
+      {
+        "why": "text that ends inside a character",
+        "fault": "events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "0201010001000000020000000000000000000001050261c3"
+      },
+      { "why": "text with a tab", "fault": "events", "w": 1920, "h": 1080, "hex": "02010100010000000200000000000000000000010503610962" },
+      {
+        "why": "text with a line feed",
+        "fault": "events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "02010100010000000200000000000000000000010503610a62"
+      },
+      { "why": "text with U+007F", "fault": "events", "w": 1920, "h": 1080, "hex": "02010100010000000200000000000000000000010502617f" },
+      {
+        "why": "text with U+0085, from the second control range",
+        "fault": "events",
+        "w": 1920,
+        "h": 1080,
+        "hex": "0201010001000000020000000000000000000001050361c285"
+      },
+      {
+        "why": "fewer events than n says",
+        "fault": "length",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020101000700000004000000c0031c0200010003010001c0031c02010000c0031c02"
+      },
+      {
+        "why": "a byte left over",
+        "fault": "length",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020101000700000003000000c0031c0200010002010001c0031c02010000c0031c0200"
+      },
+      {
+        "why": "a click cut short",
+        "fault": "length",
+        "w": 1920,
+        "h": 1080,
+        "hex": "020101000700000003000000c0031c0200010002010001c0031c02010000c0031c"
+      },
+      {
+        "why": "text cut short by the end of the packet",
+        "fault": "length",
+        "w": 1920,
+        "h": 1080,
+        "hex": "02010100010000000200000000000000000000010505616263"
+      },
+      { "why": "held keys past the end", "fault": "length", "w": 1920, "h": 1080, "hex": "0201010001000000010000000000000000000400" }
+    ],
+    "answers": [
+      {
+        "why": "worked example 4: the answer to example 1, the tap on an admin window",
+        "maker": "helper",
+        "hex": "0301010007000000070000000200000040e2010012000004000100000100000004",
+        "reads": {
+          "epoch": 1,
+          "ans": 7,
+          "pkt": 7,
+          "done": 2,
+          "t": 123456,
+          "proc": 18,
+          "buttons": 0,
+          "stuck": false,
+          "blocked": true,
+          "keys": [],
+          "refusals": [ { "event": 1, "reason": 4 } ]
+        }
+      },
+      {
+        "why": "the first answer of an epoch, before any packet",
+        "maker": "helper",
+        "hex": "03010100010000000000000000000000000000000000000000000000",
+        "reads": {
+          "epoch": 1,
+          "ans": 1,
+          "pkt": 0,
+          "done": 0,
+          "t": 0,
+          "proc": 0,
+          "buttons": 0,
+          "stuck": false,
+          "blocked": false,
+          "keys": [],
+          "refusals": []
+        }
+      },
+      {
+        "why": "a drag with Shift: the primary button and Left Shift held, a release owed, the handling slow",
+        "maker": "helper",
+        "hex": "030103002c010000010100000c00000000286beeffff0102010000002a",
+        "reads": {
+          "epoch": 3,
+          "ans": 300,
+          "pkt": 257,
+          "done": 12,
+          "t": 4000000000,
+          "proc": 65535,
+          "buttons": 1,
+          "stuck": true,
+          "blocked": false,
+          "keys": [ 42 ],
+          "refusals": []
+        }
+      },
+      {
+        "why": "eight refusals, the most, each of another reason",
+        "maker": "helper",
+        "hex": "03010100090000000900000010000000905f0100fa0000000008000009000000010a000000020b000000040c000000050d000000060e000000070f000000081000000009",
+        "reads": {
+          "epoch": 1,
+          "ans": 9,
+          "pkt": 9,
+          "done": 16,
+          "t": 90000,
+          "proc": 250,
+          "buttons": 0,
+          "stuck": false,
+          "blocked": false,
+          "keys": [],
+          "refusals": [
+            { "event": 9, "reason": 1 },
+            { "event": 10, "reason": 2 },
+            { "event": 11, "reason": 4 },
+            { "event": 12, "reason": 5 },
+            { "event": 13, "reason": 6 },
+            { "event": 14, "reason": 7 },
+            { "event": 15, "reason": 8 },
+            { "event": 16, "reason": 9 }
+          ]
+        }
+      },
+      {
+        "why": "the other four reasons",
+        "maker": "helper",
+        "hex": "030101000a0000000a0000001400000020bf02000300000000040000110000000a120000000b130000000c140000000d",
+        "reads": {
+          "epoch": 1,
+          "ans": 10,
+          "pkt": 10,
+          "done": 20,
+          "t": 180000,
+          "proc": 3,
+          "buttons": 0,
+          "stuck": false,
+          "blocked": false,
+          "keys": [],
+          "refusals": [
+            { "event": 17, "reason": 10 },
+            { "event": 18, "reason": 11 },
+            { "event": 19, "reason": 12 },
+            { "event": 20, "reason": 13 }
+          ]
+        }
+      },
+      {
+        "why": "the largest numbers, everything held, stuck and blocked",
+        "maker": "helper",
+        "hex": "0301ffffffffffffffffffffffffffffffffffffffff0706040100001d2a38dbffffffff0d",
+        "reads": {
+          "epoch": 65535,
+          "ans": 4294967295,
+          "pkt": 4294967295,
+          "done": 4294967295,
+          "t": 4294967295,
+          "proc": 65535,
+          "buttons": 7,
+          "stuck": true,
+          "blocked": true,
+          "keys": [ 29, 42, 56, 219 ],
+          "refusals": [ { "event": 4294967295, "reason": 13 } ]
+        }
+      },
+      {
+        "why": "flag bit 0 set: reserved, and ignored",
+        "maker": "hand",
+        "hex": "0301010007000000070000000200000040e2010012000005000100000100000004",
+        "reads": {
+          "epoch": 1,
+          "ans": 7,
+          "pkt": 7,
+          "done": 2,
+          "t": 123456,
+          "proc": 18,
+          "buttons": 0,
+          "stuck": false,
+          "blocked": true,
+          "keys": [],
+          "refusals": [ { "event": 1, "reason": 4 } ]
+        }
+      },
+      {
+        "why": "flag bits 0 and 3 to 7 and the two zero bytes set: all ignored",
+        "maker": "hand",
+        "hex": "0301010003000000030000000300000000000000000000f90000ffff",
+        "reads": {
+          "epoch": 1,
+          "ans": 3,
+          "pkt": 3,
+          "done": 3,
+          "t": 0,
+          "proc": 0,
+          "buttons": 0,
+          "stuck": false,
+          "blocked": false,
+          "keys": [],
+          "refusals": []
+        }
+      },
+      {
+        "why": "a refusal of reason 3: reserved, and read as any other refusal",
+        "maker": "hand",
+        "hex": "030101000200000002000000050000000000000000000000000100000500000003",
+        "reads": {
+          "epoch": 1,
+          "ans": 2,
+          "pkt": 2,
+          "done": 5,
+          "t": 0,
+          "proc": 0,
+          "buttons": 0,
+          "stuck": false,
+          "blocked": false,
+          "keys": [],
+          "refusals": [ { "event": 5, "reason": 3 } ]
+        }
+      }
+    ],
+    "badAnswers": [
+      { "why": "type 2, a phone's packet", "hex": "020101000400000004000000060000000000000000000100010100001d0600000002" },
+      { "why": "version 2", "hex": "030201000400000004000000060000000000000000000100010100001d0600000002" },
+      { "why": "nothing at all", "hex": "" },
+      { "why": "27 bytes", "hex": "030101000100000000000000000000000000000000000000000000" },
+      { "why": "kn 9", "hex": "03010100010000000000000000000000000000000000000009000000010e0f1c1d2a3839db" },
+      {
+        "why": "rn 9",
+        "hex": "03010100010000000000000000000000000000000000000000090000010000000202000000020300000002040000000205000000020600000002070000000208000000020900000002"
+      },
+      { "why": "a byte too many for its kn and rn", "hex": "030101000400000004000000060000000000000000000100010100001d060000000200" },
+      { "why": "a byte too few for its kn and rn", "hex": "030101000400000004000000060000000000000000000100010100001d06000000" }
+    ],
+    "scale": [
+      { "pixel": 0, "size": 1, "n": 0 },
+      { "pixel": 0, "size": 2, "n": 0 },
+      { "pixel": 1, "size": 2, "n": 32768 },
+      { "pixel": 0, "size": 640, "n": 0 },
+      { "pixel": 1, "size": 640, "n": 103 },
+      { "pixel": 320, "size": 640, "n": 32768 },
+      { "pixel": 639, "size": 640, "n": 65434 },
+      { "pixel": 0, "size": 1080, "n": 0 },
+      { "pixel": 1, "size": 1080, "n": 61 },
+      { "pixel": 540, "size": 1080, "n": 32768 },
+      { "pixel": 1079, "size": 1080, "n": 65476 },
+      { "pixel": 0, "size": 1366, "n": 0 },
+      { "pixel": 1, "size": 1366, "n": 48 },
+      { "pixel": 683, "size": 1366, "n": 32768 },
+      { "pixel": 1365, "size": 1366, "n": 65489 },
+      { "pixel": 0, "size": 1920, "n": 0 },
+      { "pixel": 1, "size": 1920, "n": 35 },
+      { "pixel": 960, "size": 1920, "n": 32768 },
+      { "pixel": 1919, "size": 1920, "n": 65502 },
+      { "pixel": 0, "size": 2160, "n": 0 },
+      { "pixel": 1, "size": 2160, "n": 31 },
+      { "pixel": 1080, "size": 2160, "n": 32768 },
+      { "pixel": 2159, "size": 2160, "n": 65506 },
+      { "pixel": 0, "size": 3840, "n": 0 },
+      { "pixel": 1, "size": 3840, "n": 18 },
+      { "pixel": 1920, "size": 3840, "n": 32768 },
+      { "pixel": 3839, "size": 3840, "n": 65519 },
+      { "pixel": 0, "size": 7680, "n": 0 },
+      { "pixel": 1, "size": 7680, "n": 9 },
+      { "pixel": 3840, "size": 7680, "n": 32768 },
+      { "pixel": 7679, "size": 7680, "n": 65528 },
+      { "pixel": 0, "size": 32767, "n": 0 },
+      { "pixel": 1, "size": 32767, "n": 3 },
+      { "pixel": 16383, "size": 32767, "n": 32767 },
+      { "pixel": 32766, "size": 32767, "n": 65534 }
+    ],
+    "toDesktop": {
+      "points": [
+        {
+          "why": "the first pixel at 1x, upright",
+          "view": { "w": 401, "h": 869 },
+          "picture": { "w": 1920, "h": 1080 },
+          "t": { "z": 1, "x": 0, "y": 0 },
+          "point": { "x": 0.109375, "y": 321.828125 },
+          "pixel": { "x": 0, "y": 0 },
+          "inside": true,
+          "n": { "x": 0, "y": 0 }
+        },
+        {
+          "why": "the last pixel at 1x, upright",
+          "view": { "w": 401, "h": 869 },
+          "picture": { "w": 1920, "h": 1080 },
+          "t": { "z": 1, "x": 0, "y": 0 },
+          "point": { "x": 400.890625, "y": 547.171875 },
+          "pixel": { "x": 1919, "y": 1079 },
+          "inside": true,
+          "n": { "x": 65502, "y": 65476 }
+        },
+        {
+          "why": "the middle pixel at 1x, lying",
+          "view": { "w": 869, "h": 401 },
+          "picture": { "w": 1920, "h": 1080 },
+          "t": { "z": 1, "x": 0, "y": 0 },
+          "point": { "x": 434.6875, "y": 200.6875 },
+          "pixel": { "x": 960, "y": 540 },
+          "inside": true,
+          "n": { "x": 32768, "y": 32768 }
+        },
+        {
+          "why": "the last pixel of 7680 x 4320 at 1x, lying",
+          "view": { "w": 869, "h": 401 },
+          "picture": { "w": 7680, "h": 4320 },
+          "t": { "z": 1, "x": 0, "y": 0 },
+          "point": { "x": 790.890625, "y": 400.953125 },
+          "pixel": { "x": 7679, "y": 4319 },
+          "inside": true,
+          "n": { "x": 65528, "y": 65521 }
+        },
+        {
+          "why": "the first pixel of 640 x 480 at 1x, lying, with bars at the sides",
+          "view": { "w": 869, "h": 401 },
+          "picture": { "w": 640, "h": 480 },
+          "t": { "z": 1, "x": 0, "y": 0 },
+          "point": { "x": 167.578125, "y": 0.421875 },
+          "pixel": { "x": 0, "y": 0 },
+          "inside": true,
+          "n": { "x": 0, "y": 0 }
+        },
+        {
+          "why": "the last pixel at 2x, panned to the far corner, upright",
+          "view": { "w": 401, "h": 869 },
+          "picture": { "w": 2560, "h": 1440 },
+          "t": { "z": 2, "x": -401, "y": -112.78125 },
+          "point": { "x": 400.84375, "y": 659.90625 },
+          "pixel": { "x": 2559, "y": 1439 },
+          "inside": true,
+          "n": { "x": 65511, "y": 65491 }
+        },
+        {
+          "why": "a pixel at 4x, panned to the near corner, lying",
+          "view": { "w": 869, "h": 401 },
+          "picture": { "w": 3840, "h": 2160 },
+          "t": { "z": 4, "x": -78.0625, "y": 0 },
+          "point": { "x": 7.796875, "y": 5.5625 },
+          "pixel": { "x": 10, "y": 7 },
+          "inside": true,
+          "n": { "x": 171, "y": 213 }
+        },
+        {
+          "why": "a pixel at 2.5x, panned part way, upright",
+          "view": { "w": 401, "h": 869 },
+          "picture": { "w": 3440, "h": 1440 },
+          "t": { "z": 2.5, "x": -421.046875, "y": -125.890625 },
+          "point": { "x": 122.890625, "y": 455.921875 },
+          "pixel": { "x": 1866, "y": 793 },
+          "inside": true,
+          "n": { "x": 35550, "y": 36091 }
+        },
+        {
+          "why": "a pixel at 3.75x, panned part way, lying",
+          "view": { "w": 869, "h": 401 },
+          "picture": { "w": 1366, "h": 768 },
+          "t": { "z": 3.75, "x": -619.578125, "y": -882.203125 },
+          "point": { "x": 600.796875, "y": 150.640625 },
+          "pixel": { "x": 583, "y": 527 },
+          "inside": true,
+          "n": { "x": 27971, "y": 44971 }
+        },
+        {
+          "why": "a desktop taller than wide at 1.5x, lying",
+          "view": { "w": 869, "h": 401 },
+          "picture": { "w": 1080, "h": 1920 },
+          "t": { "z": 1.5, "x": -56.390625, "y": -100.25 },
+          "point": { "x": 434.65625, "y": 200.65625 },
+          "pixel": { "x": 540, "y": 960 },
+          "inside": true,
+          "n": { "x": 32768, "y": 32768 }
+        },
+        {
+          "why": "a pixel at 1.25x in a square view",
+          "view": { "w": 640, "h": 640 },
+          "picture": { "w": 2560, "h": 1440 },
+          "t": { "z": 1.25, "x": -80, "y": -45 },
+          "point": { "x": 320.15625, "y": 320.15625 },
+          "pixel": { "x": 1280, "y": 720 },
+          "inside": true,
+          "n": { "x": 32768, "y": 32768 }
+        },
+        {
+          "why": "the last pixel of 7680 x 4320 at 4x, panned to the far corner, lying",
+          "view": { "w": 869, "h": 401 },
+          "picture": { "w": 7680, "h": 4320 },
+          "t": { "z": 4, "x": -2060.609375, "y": -1203 },
+          "point": { "x": 868.8125, "y": 400.8125 },
+          "pixel": { "x": 7679, "y": 4319 },
+          "inside": true,
+          "n": { "x": 65528, "y": 65521 }
+        },
+        {
+          "why": "the last pixel of a small picture scaled up, 640 x 480 at 4x, upright",
+          "view": { "w": 401, "h": 869 },
+          "picture": { "w": 640, "h": 480 },
+          "t": { "z": 4, "x": -1203, "y": -618.125 },
+          "point": { "x": 399.75, "y": 867.75 },
+          "pixel": { "x": 639, "y": 479 },
+          "inside": true,
+          "n": { "x": 65434, "y": 65400 }
+        },
+        {
+          "why": "on the line between two pixels: the one right of it and below it",
+          "view": { "w": 480, "h": 900 },
+          "picture": { "w": 1920, "h": 1080 },
+          "t": { "z": 1, "x": 0, "y": 0 },
+          "point": { "x": 240, "y": 450 },
+          "pixel": { "x": 960, "y": 540 },
+          "inside": true,
+          "n": { "x": 32768, "y": 32768 }
+        },
+        {
+          "why": "on the picture's left and top edges: the first pixel, on the picture",
+          "view": { "w": 480, "h": 900 },
+          "picture": { "w": 1920, "h": 1080 },
+          "t": { "z": 1, "x": 0, "y": 0 },
+          "point": { "x": 0, "y": 315 },
+          "pixel": { "x": 0, "y": 0 },
+          "inside": true,
+          "n": { "x": 0, "y": 0 }
+        },
+        {
+          "why": "on the picture's right edge: past the last pixel, off the picture",
+          "view": { "w": 480, "h": 900 },
+          "picture": { "w": 1920, "h": 1080 },
+          "t": { "z": 1, "x": 0, "y": 0 },
+          "point": { "x": 480, "y": 450 },
+          "pixel": { "x": 1919, "y": 540 },
+          "inside": false,
+          "n": { "x": 65502, "y": 32768 }
+        },
+        {
+          "why": "in the bar above the picture, upright",
+          "view": { "w": 401, "h": 869 },
+          "picture": { "w": 1920, "h": 1080 },
+          "t": { "z": 1, "x": 0, "y": 0 },
+          "point": { "x": 200.5, "y": 10 },
+          "pixel": { "x": 960, "y": 0 },
+          "inside": false,
+          "n": { "x": 32768, "y": 0 }
+        },
+        {
+          "why": "in the bar below the picture, upright",
+          "view": { "w": 401, "h": 869 },
+          "picture": { "w": 1920, "h": 1080 },
+          "t": { "z": 1, "x": 0, "y": 0 },
+          "point": { "x": 200.5, "y": 860 },
+          "pixel": { "x": 960, "y": 1079 },
+          "inside": false,
+          "n": { "x": 32768, "y": 65476 }
+        },
+        {
+          "why": "in the bar left of a 4:3 picture, lying",
+          "view": { "w": 869, "h": 401 },
+          "picture": { "w": 1024, "h": 768 },
+          "t": { "z": 1, "x": 0, "y": 0 },
+          "point": { "x": 20, "y": 200 },
+          "pixel": { "x": 0, "y": 383 },
+          "inside": false,
+          "n": { "x": 0, "y": 32683 }
+        },
+        {
+          "why": "in the bar right of a 4:3 picture, lying",
+          "view": { "w": 869, "h": 401 },
+          "picture": { "w": 1024, "h": 768 },
+          "t": { "z": 1, "x": 0, "y": 0 },
+          "point": { "x": 860, "y": 200 },
+          "pixel": { "x": 1023, "y": 383 },
+          "inside": false,
+          "n": { "x": 65472, "y": 32683 }
+        },
+        {
+          "why": "far off the view: the corner it is nearest",
+          "view": { "w": 401, "h": 869 },
+          "picture": { "w": 1920, "h": 1080 },
+          "t": { "z": 1, "x": 0, "y": 0 },
+          "point": { "x": -5000, "y": 9000 },
+          "pixel": { "x": 0, "y": 1079 },
+          "inside": false,
+          "n": { "x": 0, "y": 65476 }
+        },
+        {
+          "why": "zoomed 2x: a point off the screen is still on the picture",
+          "view": { "w": 401, "h": 869 },
+          "picture": { "w": 2560, "h": 1440 },
+          "t": { "z": 2, "x": 0, "y": -112.78125 },
+          "point": { "x": 700, "y": 400 },
+          "pixel": { "x": 2234, "y": 609 },
+          "inside": true,
+          "n": { "x": 57191, "y": 27717 }
+        }
+      ],
+      "fast": [
+        {
+          "why": "one left of the picture",
+          "desktop": { "w": 1920, "h": 1080 },
+          "place": { "x": -1, "y": 5 },
+          "aim": { "x": 0, "y": 5 },
+          "n": { "x": 0, "y": 304 }
+        },
+        {
+          "why": "two up and two left",
+          "desktop": { "w": 1920, "h": 1080 },
+          "place": { "x": -2, "y": -2 },
+          "aim": { "x": 0, "y": 0 },
+          "n": { "x": 0, "y": 0 }
+        },
+        {
+          "why": "the far ends of 16 bits, left and down",
+          "desktop": { "w": 1920, "h": 1080 },
+          "place": { "x": -32768, "y": 32767 },
+          "aim": { "x": 0, "y": 1079 },
+          "n": { "x": 0, "y": 65476 }
+        },
+        {
+          "why": "the far ends of 16 bits, right and up",
+          "desktop": { "w": 1920, "h": 1080 },
+          "place": { "x": 32767, "y": -32768 },
+          "aim": { "x": 1919, "y": 0 },
+          "n": { "x": 65502, "y": 0 }
+        },
+        {
+          "why": "just past the last pixel",
+          "desktop": { "w": 1920, "h": 1080 },
+          "place": { "x": 1920, "y": 1080 },
+          "aim": { "x": 1919, "y": 1079 },
+          "n": { "x": 65502, "y": 65476 }
+        },
+        {
+          "why": "the last pixel",
+          "desktop": { "w": 1920, "h": 1080 },
+          "place": { "x": 1919, "y": 1079 },
+          "aim": { "x": 1919, "y": 1079 },
+          "n": { "x": 65502, "y": 65476 }
+        },
+        {
+          "why": "on the picture",
+          "desktop": { "w": 1920, "h": 1080 },
+          "place": { "x": 100, "y": 200 },
+          "aim": { "x": 100, "y": 200 },
+          "n": { "x": 3414, "y": 12137 }
+        },
+        {
+          "why": "the far ends of 16 bits on 7680 x 4320",
+          "desktop": { "w": 7680, "h": 4320 },
+          "place": { "x": 32767, "y": 32767 },
+          "aim": { "x": 7679, "y": 4319 },
+          "n": { "x": 65528, "y": 65521 }
+        },
+        {
+          "why": "one left, and just below, on 7680 x 4320",
+          "desktop": { "w": 7680, "h": 4320 },
+          "place": { "x": -1, "y": 4320 },
+          "aim": { "x": 0, "y": 4319 },
+          "n": { "x": 0, "y": 65521 }
+        },
+        {
+          "why": "the near ends of 16 bits on 640 x 480",
+          "desktop": { "w": 640, "h": 480 },
+          "place": { "x": -32768, "y": -32768 },
+          "aim": { "x": 0, "y": 0 },
+          "n": { "x": 0, "y": 0 }
+        }
+      ]
+    },
+    "runs": [
+      {
+        "why": "the packet with the up is lost (packet 2, at 20 ms): the phone sends it again 33 ms later as packet 3, the up goes once, and a repeat of packet 4 changes nothing",
+        "stop": null,
+        "steps": [
+          {
+            "at": 0,
+            "begin": { "grant": 1, "epoch": 1, "w": 1920, "h": 1080, "can": { "ptr": true, "key": true, "txt": true } },
+            "calls": [],
+            "answer": null
+          },
+          {
+            "at": 10,
+            "packet": "0201010001000000020000006400c800010100010100016400c800",
+            "gives": "answer",
+            "calls": [
+              { "call": "move", "nx": 3414, "ny": 12137 },
+              { "call": "button", "button": 0, "down": true, "nx": 3414, "ny": 12137 }
+            ],
+            "answer": "03010100010000000100000001000000840300000000010000000000"
+          },
+          {
+            "at": 53,
+            "packet": "0201010003000000030000006400c800000100010100006400c800",
+            "gives": "answer",
+            "calls": [ { "call": "button", "button": 0, "down": false, "nx": 3414, "ny": 12137 } ],
+            "answer": "03010100020000000300000002000000a21200000000000000000000"
+          },
+          {
+            "at": 86,
+            "packet": "0201010004000000030000006400c800000100010100006400c800",
+            "gives": "answer",
+            "calls": [],
+            "answer": "030101000300000004000000020000003c1e00000000000000000000"
+          },
+          { "at": 200, "tick": true, "gives": "ticked", "calls": [], "answer": null }
+        ]
+      },
+      {
+        "why": "packets out of order and twice (2, 1, 3, 3, 2): each event is applied once, in order, and the held sets come only from the newest packet",
+        "stop": null,
+        "steps": [
+          {
+            "at": 0,
+            "begin": { "grant": 1, "epoch": 1, "w": 1920, "h": 1080, "can": { "ptr": true, "key": true, "txt": true } },
+            "calls": [],
+            "answer": null
+          },
+          {
+            "at": 25,
+            "packet": "02010100020000000300000000000000000001022a022a0101036100",
+            "gives": "answer",
+            "calls": [ { "call": "key", "code": 42, "down": true }, { "call": "char", "unit": 97, "shift": true } ],
+            "answer": "03010100010000000200000002000000ca08000000000000010000002a"
+          },
+          {
+            "at": 26,
+            "packet": "02010100010000000200000000000000000001012a022a0101",
+            "gives": "answer",
+            "calls": [],
+            "answer": "030101000200000002000000020000002409000000000000010000002a"
+          },
+          {
+            "at": 35,
+            "packet": "0201010003000000040000000000000000000003022a0101036100022a0001",
+            "gives": "answer",
+            "calls": [ { "call": "key", "code": 42, "down": false } ],
+            "answer": "030101000300000003000000030000004e0c00000000000000000000"
+          },
+          {
+            "at": 36,
+            "packet": "0201010003000000040000000000000000000003022a0101036100022a0001",
+            "gives": "answer",
+            "calls": [],
+            "answer": "03010100040000000300000003000000a80c00000000000000000000"
+          },
+          {
+            "at": 40,
+            "packet": "02010100020000000300000000000000000001022a022a0101036100",
+            "gives": "answer",
+            "calls": [],
+            "answer": "03010100050000000300000003000000100e00000000000000000000"
+          },
+          { "at": 100, "tick": true, "gives": "ticked", "calls": [], "answer": null }
+        ]
+      },
+      {
+        "why": "the phone goes quiet with the button held: release all 500 ms after the last packet, with an answer of its own; nothing is pressed again from the next packet's state",
+        "stop": null,
+        "steps": [
+          {
+            "at": 0,
+            "begin": { "grant": 1, "epoch": 1, "w": 1920, "h": 1080, "can": { "ptr": true, "key": true, "txt": true } },
+            "calls": [],
+            "answer": null
+          },
+          {
+            "at": 10,
+            "packet": "020101000100000002000000f401f40101010001010001f401f401",
+            "gives": "answer",
+            "calls": [
+              { "call": "move", "nx": 17067, "ny": 30341 },
+              { "call": "button", "button": 0, "down": true, "nx": 17067, "ny": 30341 }
+            ],
+            "answer": "03010100010000000100000001000000840300000000010000000000"
+          },
+          { "at": 509, "tick": true, "gives": "ticked", "calls": [], "answer": null },
+          {
+            "at": 510,
+            "tick": true,
+            "gives": "ticked",
+            "calls": [ { "call": "release", "buttons": 1, "keys": [] } ],
+            "answer": "030101000200000001000000010000004cb300000000000000000000"
+          },
+          { "at": 600, "tick": true, "gives": "ticked", "calls": [], "answer": null },
+          {
+            "at": 700,
+            "packet": "0201010002000000020000000802f40101010000",
+            "gives": "answer",
+            "calls": [ { "call": "move", "nx": 17750, "ny": 30341 } ],
+            "answer": "0301010003000000020000000100000018f600000000000000000000"
+          }
+        ]
+      },
+      {
+        "why": "the phone forgets it holds Left Alt, then Left Ctrl: each next packet's state lacks it, and the helper releases it",
+        "stop": null,
+        "steps": [
+          {
+            "at": 0,
+            "begin": { "grant": 1, "epoch": 1, "w": 1920, "h": 1080, "can": { "ptr": true, "key": true, "txt": true } },
+            "calls": [],
+            "answer": null
+          },
+          {
+            "at": 10,
+            "packet": "02010100010000000300000000000000000002021d38021d010102380101",
+            "gives": "answer",
+            "calls": [ { "call": "key", "code": 29, "down": true }, { "call": "key", "code": 56, "down": true } ],
+            "answer": "030101000100000001000000020000008403000000000000020000001d38"
+          },
+          {
+            "at": 20,
+            "packet": "02010100020000000300000000000000000001001d",
+            "gives": "answer",
+            "calls": [ { "call": "release", "buttons": 0, "keys": [ 56 ] } ],
+            "answer": "030101000200000002000000020000000807000000000000010000001d"
+          },
+          {
+            "at": 30,
+            "packet": "0201010003000000030000000000000000000000",
+            "gives": "answer",
+            "calls": [ { "call": "release", "buttons": 0, "keys": [ 29 ] } ],
+            "answer": "030101000300000003000000020000008c0a00000000000000000000"
+          },
+          { "at": 100, "tick": true, "gives": "ticked", "calls": [], "answer": null }
+        ]
+      },
+      {
+        "why": "the helper refused a down on an admin window: the pointer still goes to the state's place, the phone's state names the button and nothing presses it, the record goes out for a second",
+        "stop": null,
+        "steps": [
+          {
+            "at": 0,
+            "begin": { "grant": 1, "epoch": 1, "w": 1920, "h": 1080, "can": { "ptr": true, "key": true, "txt": true } },
+            "calls": [],
+            "answer": null
+          },
+          { "at": 5, "checks": { "at": "admin", "keyboard": "normal" }, "calls": [], "answer": null },
+          {
+            "at": 10,
+            "packet": "020101000100000002000000f401f40101010001010001f401f401",
+            "gives": "answer",
+            "calls": [ { "call": "move", "nx": 17067, "ny": 30341 } ],
+            "answer": "030101000100000001000000010000008403000000000004000100000100000004"
+          },
+          {
+            "at": 110,
+            "packet": "020101000200000002000000f401f40101010000",
+            "gives": "answer",
+            "calls": [],
+            "answer": "03010100020000000200000001000000ac26000000000004000100000100000004"
+          },
+          { "at": 300, "checks": { "at": "normal", "keyboard": "normal" }, "calls": [], "answer": null },
+          {
+            "at": 310,
+            "packet": "020101000300000003000000f401f40101010001010001f401f401",
+            "gives": "answer",
+            "calls": [
+              { "call": "move", "nx": 17067, "ny": 30341 },
+              { "call": "button", "button": 0, "down": true, "nx": 17067, "ny": 30341 }
+            ],
+            "answer": "03010100030000000300000002000000fc6c000000000100000100000100000004"
+          },
+          {
+            "at": 320,
+            "packet": "020101000400000004000000f401f40100010001010000f401f401",
+            "gives": "answer",
+            "calls": [ { "call": "button", "button": 0, "down": false, "nx": 17067, "ny": 30341 } ],
+            "answer": "030101000400000004000000030000008070000000000000000100000100000004"
+          },
+          {
+            "at": 1020,
+            "packet": "020101000500000004000000f401f40100010000",
+            "gives": "answer",
+            "calls": [],
+            "answer": "03010100050000000500000003000000986601000000000000000000"
+          }
+        ]
+      },
+      {
+        "why": "late packets from before a suspension and before a new grant: off while suspended, then stale once the new epoch runs, whatever they hold",
+        "stop": null,
+        "steps": [
+          {
+            "at": 0,
+            "begin": { "grant": 1, "epoch": 1, "w": 1920, "h": 1080, "can": { "ptr": true, "key": true, "txt": true } },
+            "calls": [],
+            "answer": null
+          },
+          {
+            "at": 10,
+            "packet": "02010100010000000200000000000000000001012a022a0101",
+            "gives": "answer",
+            "calls": [ { "call": "key", "code": 42, "down": true } ],
+            "answer": "030101000100000001000000010000008403000000000000010000002a"
+          },
+          {
+            "at": 20,
+            "suspend": "not_live",
+            "calls": [ { "call": "release", "buttons": 0, "keys": [ 42 ] } ],
+            "answer": "03010100020000000100000001000000080700000000000000000000"
+          },
+          { "at": 30, "packet": "02010100020000000300000000000000000001022a022a0101037800", "gives": "off", "calls": [], "answer": null },
+          {
+            "at": 40,
+            "begin": { "grant": 1, "epoch": 2, "w": 1920, "h": 1080, "can": { "ptr": true, "key": true, "txt": true } },
+            "calls": [],
+            "answer": null
+          },
+          { "at": 50, "packet": "02010100020000000300000000000000000001022a022a0101037800", "gives": "stale", "calls": [], "answer": null },
+          {
+            "at": 60,
+            "packet": "0201020001000000020000000000000000000001021c0201",
+            "gives": "answer",
+            "calls": [ { "call": "taps", "code": 28, "count": 1 } ],
+            "answer": "03010200010000000100000001000000181500000000000000000000"
+          },
+          { "at": 70, "end": "ended", "calls": [], "answer": "030102000200000001000000010000009c1800000000000000000000" },
+          {
+            "at": 80,
+            "begin": { "grant": 2, "epoch": 3, "w": 1920, "h": 1080, "can": { "ptr": true, "key": true, "txt": true } },
+            "calls": [],
+            "answer": null
+          },
+          { "at": 90, "packet": "020102000200000003000000000000000000000102010201", "gives": "stale", "calls": [], "answer": null },
+          { "at": 100, "packet": "02010100030000000300000000000000000001022a022a0101037800", "gives": "stale", "calls": [], "answer": null },
+          {
+            "at": 110,
+            "packet": "0201030001000000020000000000000000000001037100",
+            "gives": "answer",
+            "calls": [ { "call": "char", "unit": 113, "shift": false } ],
+            "answer": "03010300010000000100000001000000ac2600000000000000000000"
+          }
+        ]
+      },
+      {
+        "why": "silence at 500 ms: a heartbeat at 300 ms starts the time again, nothing at 499 ms after it, release all at 500 ms, and control stays on",
+        "stop": null,
+        "steps": [
+          {
+            "at": 0,
+            "begin": { "grant": 1, "epoch": 1, "w": 1920, "h": 1080, "can": { "ptr": true, "key": true, "txt": true } },
+            "calls": [],
+            "answer": null
+          },
+          {
+            "at": 10,
+            "packet": "02010100010000000200000000000000000001011d021d0101",
+            "gives": "answer",
+            "calls": [ { "call": "key", "code": 29, "down": true } ],
+            "answer": "030101000100000001000000010000008403000000000000010000001d"
+          },
+          {
+            "at": 300,
+            "packet": "02010100020000000200000000000000000001001d",
+            "gives": "answer",
+            "calls": [],
+            "answer": "030101000200000002000000010000007869000000000000010000001d"
+          },
+          { "at": 510, "tick": true, "gives": "ticked", "calls": [], "answer": null },
+          { "at": 799, "tick": true, "gives": "ticked", "calls": [], "answer": null },
+          {
+            "at": 800,
+            "tick": true,
+            "gives": "ticked",
+            "calls": [ { "call": "release", "buttons": 0, "keys": [ 29 ] } ],
+            "answer": "03010100030000000200000001000000401901000000000000000000"
+          },
+          {
+            "at": 810,
+            "packet": "0201010003000000030000000000000000000001021c0201",
+            "gives": "answer",
+            "calls": [ { "call": "taps", "code": 28, "count": 1 } ],
+            "answer": "03010100040000000300000002000000c41c01000000000000000000"
+          }
+        ]
+      },
+      {
+        "why": "a down over the cap: 60 presses at once use the bucket up, the button down 1 ms later is refused (cap), and the up of Left Ctrl still goes",
+        "stop": null,
+        "steps": [
+          {
+            "at": 0,
+            "begin": { "grant": 1, "epoch": 1, "w": 1920, "h": 1080, "can": { "ptr": true, "key": true, "txt": true } },
+            "calls": [],
+            "answer": null
+          },
+          {
+            "at": 10,
+            "packet": "02010100010000000400000000000000000001031d021d0101020e0220020e021b",
+            "gives": "answer",
+            "calls": [
+              { "call": "key", "code": 29, "down": true },
+              { "call": "taps", "code": 14, "count": 32 },
+              { "call": "taps", "code": 14, "count": 27 }
+            ],
+            "answer": "030101000100000001000000030000008403000000000000010000001d"
+          },
+          {
+            "at": 11,
+            "packet": "020101000200000005000000f401f401010101011d010001f401f401",
+            "gives": "answer",
+            "calls": [ { "call": "move", "nx": 17067, "ny": 30341 } ],
+            "answer": "03010100020000000200000004000000de03000000000000010100001d0400000002"
+          },
+          {
+            "at": 12,
+            "packet": "020101000300000006000000f401f40101010002010001f401f401021d0001",
+            "gives": "answer",
+            "calls": [ { "call": "key", "code": 29, "down": false } ],
+            "answer": "030101000300000003000000050000003804000000000000000100000400000002"
+          }
+        ]
+      },
+      {
+        "why": "text without the text permission: both texts are refused (grant), and the Enter tap between them goes",
+        "stop": null,
+        "steps": [
+          {
+            "at": 0,
+            "begin": { "grant": 1, "epoch": 1, "w": 1920, "h": 1080, "can": { "ptr": true, "key": true, "txt": false } },
+            "calls": [],
+            "answer": null
+          },
+          {
+            "at": 10,
+            "packet": "020101000100000004000000000000000000000305026869021c02010503796f75",
+            "gives": "answer",
+            "calls": [ { "call": "taps", "code": 28, "count": 1 } ],
+            "answer": "0301010001000000010000000300000084030000000000000002000001000000010300000001"
+          }
+        ]
+      },
+      {
+        "why": "a new epoch mid-drag: the helper lets go first, the old epoch's packet is stale, and the new epoch starts with nothing held and no place",
+        "stop": null,
+        "steps": [
+          {
+            "at": 0,
+            "begin": { "grant": 1, "epoch": 1, "w": 1920, "h": 1080, "can": { "ptr": true, "key": true, "txt": true } },
+            "calls": [],
+            "answer": null
+          },
+          {
+            "at": 10,
+            "packet": "0201010001000000020000006400c800010100010100016400c800",
+            "gives": "answer",
+            "calls": [
+              { "call": "move", "nx": 3414, "ny": 12137 },
+              { "call": "button", "button": 0, "down": true, "nx": 3414, "ny": 12137 }
+            ],
+            "answer": "03010100010000000100000001000000840300000000010000000000"
+          },
+          {
+            "at": 26,
+            "packet": "0201010002000000020000002c01900101010000",
+            "gives": "answer",
+            "calls": [ { "call": "move", "nx": 10240, "ny": 24273 } ],
+            "answer": "03010100020000000200000001000000240900000000010000000000"
+          },
+          {
+            "at": 30,
+            "begin": { "grant": 1, "epoch": 2, "w": 1920, "h": 1080, "can": { "ptr": true, "key": true, "txt": true } },
+            "calls": [ { "call": "release", "buttons": 1, "keys": [] } ],
+            "answer": null
+          },
+          { "at": 40, "packet": "0201010003000000020000005e01900101010000", "gives": "stale", "calls": [], "answer": null },
+          {
+            "at": 50,
+            "packet": "0201020001000000010000005e01900100010000",
+            "gives": "answer",
+            "calls": [ { "call": "move", "nx": 11947, "ny": 24273 } ],
+            "answer": "03010200010000000100000000000000941100000000000000000000"
+          },
+          { "at": 100, "tick": true, "gives": "ticked", "calls": [], "answer": null }
+        ]
+      },
+      {
+        "why": "a size change mid-drag to 1280 by 720: 20 old-epoch packets with x at or past the new width are stale, not bad, and control stays on",
+        "stop": null,
+        "steps": [
+          {
+            "at": 0,
+            "begin": { "grant": 1, "epoch": 1, "w": 1920, "h": 1080, "can": { "ptr": true, "key": true, "txt": true } },
+            "calls": [],
+            "answer": null
+          },
+          {
+            "at": 10,
+            "packet": "020101000100000002000000dc05580201010001010001dc055802",
+            "gives": "answer",
+            "calls": [
+              { "call": "move", "nx": 51200, "ny": 36409 },
+              { "call": "button", "button": 0, "down": true, "nx": 51200, "ny": 36409 }
+            ],
+            "answer": "03010100010000000100000001000000840300000000010000000000"
+          },
+          {
+            "at": 20,
+            "begin": { "grant": 1, "epoch": 2, "w": 1280, "h": 720, "can": { "ptr": true, "key": true, "txt": true } },
+            "calls": [ { "call": "release", "buttons": 1, "keys": [] } ],
+            "answer": null
+          },
+          { "at": 21, "packet": "0201010002000000020000000005580201010000", "gives": "stale", "calls": [], "answer": null },
+          { "at": 22, "packet": "0201010003000000020000000a05580201010000", "gives": "stale", "calls": [], "answer": null },
+          { "at": 23, "packet": "0201010004000000020000001405580201010000", "gives": "stale", "calls": [], "answer": null },
+          { "at": 24, "packet": "0201010005000000020000001e05580201010000", "gives": "stale", "calls": [], "answer": null },
+          { "at": 25, "packet": "0201010006000000020000002805580201010000", "gives": "stale", "calls": [], "answer": null },
+          { "at": 26, "packet": "0201010007000000020000003205580201010000", "gives": "stale", "calls": [], "answer": null },
+          { "at": 27, "packet": "0201010008000000020000003c05580201010000", "gives": "stale", "calls": [], "answer": null },
+          { "at": 28, "packet": "0201010009000000020000004605580201010000", "gives": "stale", "calls": [], "answer": null },
+          { "at": 29, "packet": "020101000a000000020000005005580201010000", "gives": "stale", "calls": [], "answer": null },
+          { "at": 30, "packet": "020101000b000000020000005a05580201010000", "gives": "stale", "calls": [], "answer": null },
+          { "at": 31, "packet": "020101000c000000020000006405580201010000", "gives": "stale", "calls": [], "answer": null },
+          { "at": 32, "packet": "020101000d000000020000006e05580201010000", "gives": "stale", "calls": [], "answer": null },
+          { "at": 33, "packet": "020101000e000000020000007805580201010000", "gives": "stale", "calls": [], "answer": null },
+          { "at": 34, "packet": "020101000f000000020000008205580201010000", "gives": "stale", "calls": [], "answer": null },
+          { "at": 35, "packet": "0201010010000000020000008c05580201010000", "gives": "stale", "calls": [], "answer": null },
+          { "at": 36, "packet": "0201010011000000020000009605580201010000", "gives": "stale", "calls": [], "answer": null },
+          { "at": 37, "packet": "020101001200000002000000a005580201010000", "gives": "stale", "calls": [], "answer": null },
+          { "at": 38, "packet": "020101001300000002000000aa05580201010000", "gives": "stale", "calls": [], "answer": null },
+          { "at": 39, "packet": "020101001400000002000000b405580201010000", "gives": "stale", "calls": [], "answer": null },
+          { "at": 40, "packet": "020101001500000002000000be05580201010000", "gives": "stale", "calls": [], "answer": null },
+          {
+            "at": 50,
+            "packet": "020102000100000002000000800268010001000102010201",
+            "gives": "answer",
+            "calls": [ { "call": "taps", "code": 1, "count": 1 }, { "call": "move", "nx": 32768, "ny": 32768 } ],
+            "answer": "03010200010000000100000001000000941100000000000000000000"
+          }
+        ]
+      },
+      {
+        "why": "a stop read at the tick that would release for silence: the release is the stop's, control ends with an answer, and nothing goes after it",
+        "stop": { "afterCalls": 1, "mark": 1 },
+        "steps": [
+          {
+            "at": 0,
+            "begin": { "grant": 1, "epoch": 1, "w": 1920, "h": 1080, "can": { "ptr": true, "key": true, "txt": true } },
+            "calls": [],
+            "answer": null
+          },
+          {
+            "at": 10,
+            "packet": "02010100010000000200000000000000000001012a022a0101",
+            "gives": "answer",
+            "calls": [ { "call": "key", "code": 42, "down": true } ],
+            "answer": "030101000100000001000000010000008403000000000000010000002a"
+          },
+          {
+            "at": 510,
+            "tick": true,
+            "gives": "stopped",
+            "calls": [ { "call": "release", "buttons": 0, "keys": [ 42 ] } ],
+            "answer": "030101000200000001000000010000004cb300000000000000000000"
+          },
+          { "at": 520, "packet": "02010100020000000300000000000000000001012a037a00", "gives": "off", "calls": [], "answer": null },
+          { "at": 600, "tick": true, "gives": "ticked", "calls": [], "answer": null }
+        ]
+      },
+      {
+        "why": "a stop raised just after a silence release: the next packet's first event finds it, control ends, and nothing is injected after it",
+        "stop": { "afterCalls": 3, "mark": 1 },
+        "steps": [
+          {
+            "at": 0,
+            "begin": { "grant": 1, "epoch": 1, "w": 1920, "h": 1080, "can": { "ptr": true, "key": true, "txt": true } },
+            "calls": [],
+            "answer": null
+          },
+          {
+            "at": 10,
+            "packet": "020101000100000002000000f401f40101010001010001f401f401",
+            "gives": "answer",
+            "calls": [
+              { "call": "move", "nx": 17067, "ny": 30341 },
+              { "call": "button", "button": 0, "down": true, "nx": 17067, "ny": 30341 }
+            ],
+            "answer": "03010100010000000100000001000000840300000000010000000000"
+          },
+          {
+            "at": 510,
+            "tick": true,
+            "gives": "ticked",
+            "calls": [ { "call": "release", "buttons": 1, "keys": [] } ],
+            "answer": "030101000200000001000000010000004cb300000000000000000000"
+          },
+          {
+            "at": 520,
+            "packet": "020101000200000003000000f401f40101010001010001f401f401",
+            "gives": "stopped",
+            "calls": [],
+            "answer": "03010100030000000200000001000000d0b600000000000000000000"
+          },
+          { "at": 600, "tick": true, "gives": "ticked", "calls": [], "answer": null },
+          { "at": 610, "packet": "020101000300000003000000f401f40101010001010001f401f401", "gives": "off", "calls": [], "answer": null }
+        ]
+      },
+      {
+        "why": "a stop between two events of one packet, with Left Shift held: the Enter tap went, the Escape tap never goes, and only the release follows",
+        "stop": { "afterCalls": 2, "mark": 1 },
+        "steps": [
+          {
+            "at": 0,
+            "begin": { "grant": 1, "epoch": 1, "w": 1920, "h": 1080, "can": { "ptr": true, "key": true, "txt": true } },
+            "calls": [],
+            "answer": null
+          },
+          {
+            "at": 10,
+            "packet": "02010100010000000200000000000000000001012a022a0101",
+            "gives": "answer",
+            "calls": [ { "call": "key", "code": 42, "down": true } ],
+            "answer": "030101000100000001000000010000008403000000000000010000002a"
+          },
+          {
+            "at": 20,
+            "packet": "02010100020000000400000000000000000001022a021c020102010201",
+            "gives": "stopped",
+            "calls": [ { "call": "taps", "code": 28, "count": 1 }, { "call": "release", "buttons": 0, "keys": [ 42 ] } ],
+            "answer": "03010100020000000200000002000000080700000000000000000000"
+          },
+          { "at": 30, "packet": "02010100030000000400000000000000000001012a02010201", "gives": "off", "calls": [], "answer": null }
+        ]
+      },
+      {
+        "why": "a stop between the move and the button of one click, with Left Shift held: the button never goes, and only the release follows",
+        "stop": { "afterCalls": 2, "mark": 1 },
+        "steps": [
+          {
+            "at": 0,
+            "begin": { "grant": 1, "epoch": 1, "w": 1920, "h": 1080, "can": { "ptr": true, "key": true, "txt": true } },
+            "calls": [],
+            "answer": null
+          },
+          {
+            "at": 10,
+            "packet": "02010100010000000200000000000000000001012a022a0101",
+            "gives": "answer",
+            "calls": [ { "call": "key", "code": 42, "down": true } ],
+            "answer": "030101000100000001000000010000008403000000000000010000002a"
+          },
+          {
+            "at": 20,
+            "packet": "020101000200000003000000c0031c02010101012a010001c0031c02",
+            "gives": "stopped",
+            "calls": [ { "call": "move", "nx": 32768, "ny": 32768 }, { "call": "release", "buttons": 0, "keys": [ 42 ] } ],
+            "answer": "03010100020000000200000001000000080700000000000000000000"
+          }
+        ]
+      },
+      {
+        "why": "the 8th bad packet of an epoch ends control (protocol) after a release all; a stale packet between them is not counted, and later ones are bad or off",
+        "stop": null,
+        "steps": [
+          {
+            "at": 0,
+            "begin": { "grant": 1, "epoch": 1, "w": 1920, "h": 1080, "can": { "ptr": true, "key": true, "txt": true } },
+            "calls": [],
+            "answer": null
+          },
+          {
+            "at": 10,
+            "packet": "020101000100000002000000f401f40101010001010001f401f401",
+            "gives": "answer",
+            "calls": [
+              { "call": "move", "nx": 17067, "ny": 30341 },
+              { "call": "button", "button": 0, "down": true, "nx": 17067, "ny": 30341 }
+            ],
+            "answer": "03010100010000000100000001000000840300000000010000000000"
+          },
+          { "at": 20, "packet": "020101000200000002000000f401f40101030000", "gives": "bad", "calls": [], "answer": null },
+          { "at": 21, "packet": "020201000200000002000000f401f40101010000", "gives": "bad", "calls": [], "answer": null },
+          { "at": 22, "packet": "0201010002000000020000008007f40101010000", "gives": "bad", "calls": [], "answer": null },
+          { "at": 23, "packet": "020102000200000002000000f401f40101010000", "gives": "stale", "calls": [], "answer": null },
+          { "at": 24, "packet": "020101000200000002000000f401f401010101000e", "gives": "bad", "calls": [], "answer": null },
+          { "at": 25, "packet": "020101000200000003000000f401f4010101000102010101", "gives": "bad", "calls": [], "answer": null },
+          { "at": 26, "packet": "020101000200000002000000f401f4010101000000", "gives": "bad", "calls": [], "answer": null },
+          { "at": 27, "packet": "020101000200000002000000f401f40109010000", "gives": "bad", "calls": [], "answer": null },
+          {
+            "at": 28,
+            "packet": "020101000200000003000000f401f4010101000107",
+            "gives": "protocol",
+            "calls": [ { "call": "release", "buttons": 1, "keys": [] } ],
+            "answer": "03010100020000000100000001000000d80900000000000000000000"
+          },
+          { "at": 29, "packet": "020101000200000001000000f401f40101010001036100", "gives": "bad", "calls": [], "answer": null },
+          { "at": 30, "packet": "020101000200000002000000f401f40101010000", "gives": "off", "calls": [], "answer": null }
+        ]
+      }
+    ]
+  }
+}

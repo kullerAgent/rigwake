@@ -1,0 +1,1170 @@
+# Proof 2, keyboard A: one run of the control probe's keyboard part.
+# Scrubbed from the probe's copy: event lines only, no screen line and no size in px. Where the
+# keyboard's state changed it shows as "keyboard open" or "keyboard closed". Text outside the
+# fixed phrases was already a dot on the phone. Times are ms from the step's start. Every step
+# used the no-break space (U+00A0) as the filler. Read by tests/wake/screen-input.test.mjs.
+Keyboard A
+L1 live, phrase 1 typed: rebuilt exactly no (the text is not the phrase)
+  0.7 set start "\u00a0"
+  5.8 keyboard closed
+  19461.2 tap keyboard, keyboard closed
+  19462.5 focus box
+  19559.1 keyboard open
+  21757.1 keydown box key Unidentified code - kc 229 comp no
+  21758.2 composition start box len 0
+  21758.2 composition update box len 1
+  21758.5 beforeinput box insertCompositionText len 1 comp yes stopped no
+  21761.7 input box insertCompositionText len 1 comp yes "\u00a0T" caret 2-2 diff back 0 text "T"
+  21762.7 keyup box key Unidentified code - kc 229 comp yes
+  22080 keydown box key Unidentified code - kc 229 comp yes
+  22080.7 composition update box len 2
+  22080.8 beforeinput box insertCompositionText len 2 comp yes stopped no
+  22085.3 input box insertCompositionText len 2 comp yes "\u00a0Th" caret 3-3 diff back 0 text "h"
+  22085.9 keyup box key Unidentified code - kc 229 comp yes
+  22250.3 keydown box key Unidentified code - kc 229 comp yes
+  22250.7 composition update box len 3
+  22250.7 beforeinput box insertCompositionText len 3 comp yes stopped no
+  22251.4 input box insertCompositionText len 3 comp yes "\u00a0The" caret 4-4 diff back 0 text "e"
+  22256.5 keyup box key Unidentified code - kc 229 comp yes
+  22507.1 composition end box len 3
+  22507.4 keydown box key Unidentified code - kc 229 comp no
+  22507.6 beforeinput box insertText len 1 comp no stopped no
+  22508.6 input box insertText len 1 comp no "\u00a0The " caret 5-5 diff back 0 text " "
+  22509.2 keyup box key Unidentified code - kc 229 comp no
+  23014.3 keydown box key Unidentified code - kc 229 comp no
+  23014.5 composition start box len 0
+  23014.6 composition update box len 1
+  23014.6 beforeinput box insertCompositionText len 1 comp yes stopped no
+  23015.3 input box insertCompositionText len 1 comp yes "\u00a0The q" caret 6-6 diff back 0 text "q"
+  23016.4 keyup box key Unidentified code - kc 229 comp yes
+  23264.8 keydown box key Unidentified code - kc 229 comp yes
+  23265.7 composition update box len 2
+  23265.8 beforeinput box insertCompositionText len 2 comp yes stopped no
+  23266.6 input box insertCompositionText len 2 comp yes "\u00a0The qu" caret 7-7 diff back 0 text "u"
+  23267.4 keyup box key Unidentified code - kc 229 comp yes
+  23468.6 keydown box key Unidentified code - kc 229 comp yes
+  23469.8 composition update box len 3
+  23469.9 beforeinput box insertCompositionText len 3 comp yes stopped no
+  23470.7 input box insertCompositionText len 3 comp yes "\u00a0The qui" caret 8-8 diff back 0 text "i"
+  23472.8 keyup box key Unidentified code - kc 229 comp yes
+  23665.6 keydown box key Unidentified code - kc 229 comp yes
+  23666.3 composition update box len 4
+  23666.3 beforeinput box insertCompositionText len 4 comp yes stopped no
+  23667.1 input box insertCompositionText len 4 comp yes "\u00a0The quic" caret 9-9 diff back 0 text "c"
+  23669.3 keyup box key Unidentified code - kc 229 comp yes
+  23819 keydown box key Unidentified code - kc 229 comp yes
+  23820.6 composition update box len 5
+  23820.7 beforeinput box insertCompositionText len 5 comp yes stopped no
+  23821.9 input box insertCompositionText len 5 comp yes "\u00a0The quick" caret 10-10 diff back 0 text "k"
+  23824.3 keyup box key Unidentified code - kc 229 comp yes
+  24123.4 composition end box len 5
+  24123.7 keydown box key Unidentified code - kc 229 comp no
+  24124.1 beforeinput box insertText len 1 comp no stopped no
+  24125.4 input box insertText len 1 comp no "\u00a0The quick " caret 11-11 diff back 0 text " "
+  24126.2 keyup box key Unidentified code - kc 229 comp no
+  24484 keydown box key Unidentified code - kc 229 comp no
+  24484.9 composition start box len 0
+  24484.9 composition update box len 1
+  24484.9 beforeinput box insertCompositionText len 1 comp yes stopped no
+  24486.1 input box insertCompositionText len 1 comp yes "\u00a0The quick b" caret 12-12 diff back 0 text "b"
+  24486.9 keyup box key Unidentified code - kc 229 comp yes
+  24635.6 keydown box key Unidentified code - kc 229 comp yes
+  24636.6 composition update box len 2
+  24636.6 beforeinput box insertCompositionText len 2 comp yes stopped no
+  24637.6 input box insertCompositionText len 2 comp yes "\u00a0The quick br" caret 13-13 diff back 0 text "r"
+  24638.5 keyup box key Unidentified code - kc 229 comp yes
+  24884.5 keydown box key Unidentified code - kc 229 comp yes
+  24885.2 composition update box len 3
+  24885.3 beforeinput box insertCompositionText len 3 comp yes stopped no
+  24886.1 input box insertCompositionText len 3 comp yes "\u00a0The quick bro" caret 14-14 diff back 0 text "o"
+  24887 keyup box key Unidentified code - kc 229 comp yes
+  25034.7 keydown box key Unidentified code - kc 229 comp yes
+  25036.1 composition update box len 4
+  25036.3 beforeinput box insertCompositionText len 4 comp yes stopped no
+  25037.1 input box insertCompositionText len 4 comp yes "\u00a0The quick brow" caret 15-15 diff back 0 text "w"
+  25038.2 keyup box key Unidentified code - kc 229 comp yes
+  25267 keydown box key Unidentified code - kc 229 comp yes
+  25267.5 composition update box len 5
+  25267.6 beforeinput box insertCompositionText len 5 comp yes stopped no
+  25268.5 input box insertCompositionText len 5 comp yes "\u00a0The quick brown" caret 16-16 diff back 0 text "n"
+  25269.8 keyup box key Unidentified code - kc 229 comp yes
+  25662.8 composition end box len 5
+  25663.1 keydown box key Unidentified code - kc 229 comp no
+  25663.2 beforeinput box insertText len 1 comp no stopped no
+  25664.1 input box insertText len 1 comp no "\u00a0The quick brown " caret 17-17 diff back 0 text " "
+  25664.8 keyup box key Unidentified code - kc 229 comp no
+  26078.7 keydown box key Unidentified code - kc 229 comp no
+  26079 composition start box len 0
+  26079 composition update box len 1
+  26079 beforeinput box insertCompositionText len 1 comp yes stopped no
+  26080.3 input box insertCompositionText len 1 comp yes "\u00a0The quick brown f" caret 18-18 diff back 0 text "f"
+  26081.2 keyup box key Unidentified code - kc 229 comp yes
+  26249.9 keydown box key Unidentified code - kc 229 comp yes
+  26250.6 composition update box len 2
+  26250.6 beforeinput box insertCompositionText len 2 comp yes stopped no
+  26251.6 input box insertCompositionText len 2 comp yes "\u00a0The quick brown fo" caret 19-19 diff back 0 text "o"
+  26252.8 keyup box key Unidentified code - kc 229 comp yes
+  26483.4 keydown box key Unidentified code - kc 229 comp yes
+  26484.5 composition update box len 3
+  26484.6 beforeinput box insertCompositionText len 3 comp yes stopped no
+  26485.7 input box insertCompositionText len 3 comp yes "\u00a0The quick brown fox" caret 20-20 diff back 0 text "x"
+  26487.3 keyup box key Unidentified code - kc 229 comp yes
+  26664.6 composition end box len 3
+  26665.4 keydown box key Unidentified code - kc 229 comp no
+  26665.8 beforeinput box insertText len 1 comp no stopped no
+  26666.8 input box insertText len 1 comp no "\u00a0The quick brown fox " caret 21-21 diff back 0 text " "
+  26667.4 keyup box key Unidentified code - kc 229 comp no
+  27315.8 keydown box key Unidentified code - kc 229 comp no
+  27316.3 beforeinput box insertText len 1 comp no stopped no
+  27317.3 input box insertText len 1 comp no "\u00a0The quick brown fox 1" caret 22-22 diff back 0 text "1"
+  27317.7 keyup box key Unidentified code - kc 229 comp no
+  27607 keydown box key Unidentified code - kc 229 comp no
+  27608.4 beforeinput box insertText len 1 comp no stopped no
+  27609.5 input box insertText len 1 comp no "\u00a0The quick brown fox 12" caret 23-23 diff back 0 text "2"
+  27610.1 keyup box key Unidentified code - kc 229 comp no
+  27896.6 keydown box key Unidentified code - kc 229 comp no
+  27897.3 beforeinput box insertText len 1 comp no stopped no
+  27899.7 input box insertText len 1 comp no "\u00a0The quick brown fox 123" caret 24-24 diff back 0 text "3"
+  27901 keyup box key Unidentified code - kc 229 comp no
+  29080.2 keydown box key Unidentified code - kc 229 comp no
+  29080.5 beforeinput box insertText len 1 comp no stopped no
+  29081.8 input box insertText len 1 comp no "\u00a0The quick brown fox 123·" caret 25-25 diff back 0 text "·"
+  29082.8 keyup box key Unidentified code - kc 229 comp no
+  30004.3 keydown box key Unidentified code - kc 229 comp no
+  30004.7 beforeinput box insertText len 1 comp no stopped no
+  30006.1 input box insertText len 1 comp no "\u00a0The quick brown fox 123··" caret 26-26 diff back 0 text "·"
+  30006.6 keyup box key Unidentified code - kc 229 comp no
+  33125.6 done "\u00a0The quick brown fox 123··"
+L2 live, phrase 2 autocorrect: rebuilt exactly no (the text is not the phrase)
+  2.1 set start "\u00a0"
+  2.6 keyboard open
+  11309.4 keydown box key Unidentified code - kc 229 comp no
+  11309.7 composition start box len 0
+  11309.7 composition update box len 1
+  11309.8 beforeinput box insertCompositionText len 1 comp yes stopped no
+  11310.6 input box insertCompositionText len 1 comp yes "\u00a0t" caret 2-2 diff back 0 text "t"
+  11311.5 keyup box key Unidentified code - kc 229 comp yes
+  11726.5 keydown box key Unidentified code - kc 229 comp yes
+  11727 composition update box len 2
+  11727.1 beforeinput box insertCompositionText len 2 comp yes stopped no
+  11728 input box insertCompositionText len 2 comp yes "\u00a0te" caret 3-3 diff back 0 text "e"
+  11728.8 keyup box key Unidentified code - kc 229 comp yes
+  12117.3 keydown box key Unidentified code - kc 229 comp yes
+  12117.9 composition update box len 3
+  12118 beforeinput box insertCompositionText len 3 comp yes stopped no
+  12118.7 input box insertCompositionText len 3 comp yes "\u00a0teh" caret 4-4 diff back 0 text "h"
+  12120.4 keyup box key Unidentified code - kc 229 comp yes
+  15007.1 composition end box len 3
+  15008.1 keydown box key Unidentified code - kc 229 comp no
+  15008.5 beforeinput box insertText len 1 comp no stopped no
+  15009.4 input box insertText len 1 comp no "\u00a0teh " caret 5-5 diff back 0 text " "
+  15010.1 keyup box key Unidentified code - kc 229 comp no
+  22553 keydown box key Backspace code - kc 8 comp no sent Backspace
+  22553.1 keyup box key Backspace code - kc 8 comp no
+  22960.2 keydown box key Backspace code - kc 8 comp no sent Backspace
+  22960.5 keyup box key Backspace code - kc 8 comp no
+  23018.2 keydown box key Backspace code - kc 8 comp no sent Backspace
+  23018.5 keyup box key Backspace code - kc 8 comp no
+  23073.7 keydown box key Backspace code - kc 8 comp no sent Backspace
+  23073.9 keyup box key Backspace code - kc 8 comp no
+  23128.8 keydown box key Backspace code - kc 8 comp no sent Backspace
+  23129 keyup box key Backspace code - kc 8 comp no
+  23183.4 keydown box key Backspace code - kc 8 comp no sent Backspace
+  23183.9 keyup box key Backspace code - kc 8 comp no
+  23237.4 keydown box key Backspace code - kc 8 comp no sent Backspace
+  23238 keyup box key Backspace code - kc 8 comp no
+  23291.4 keydown box key Backspace code - kc 8 comp no sent Backspace
+  23291.6 keyup box key Backspace code - kc 8 comp no
+  24917.6 keydown box key Unidentified code - kc 229 comp no
+  24918 composition start box len 0
+  24918 composition update box len 1
+  24918.1 beforeinput box insertCompositionText len 1 comp yes stopped no
+  24919 input box insertCompositionText len 1 comp yes "\u00a0teh ·" caret 6-6 diff back 0 text "·"
+  24920.7 keyup box key Unidentified code - kc 229 comp yes
+  25417.7 keydown box key Unidentified code - kc 229 comp yes
+  25418.3 composition update box len 2
+  25418.3 beforeinput box insertCompositionText len 2 comp yes stopped no
+  25419.1 input box insertCompositionText len 2 comp yes "\u00a0teh ··" caret 7-7 diff back 0 text "·"
+  25420.1 keyup box key Unidentified code - kc 229 comp yes
+  25875.9 keydown box key Unidentified code - kc 229 comp yes
+  25876.4 composition update box len 3
+  25876.5 beforeinput box insertCompositionText len 3 comp yes stopped no
+  25877.2 input box insertCompositionText len 3 comp yes "\u00a0teh ···" caret 8-8 diff back 0 text "·"
+  25878.2 keyup box key Unidentified code - kc 229 comp yes
+  28612 done "\u00a0teh ···"
+L3 live, phrase 3 swiped: rebuilt exactly no (the PC would get something else)
+  1 set start "\u00a0"
+  1.3 keyboard open
+  9452.9 keydown box key Unidentified code - kc 229 comp no
+  9453.5 composition start box len 0
+  9453.6 composition update box len 1
+  9453.7 beforeinput box insertCompositionText len 1 comp yes stopped no
+  9454.6 input box insertCompositionText len 1 comp yes "\u00a0·" caret 2-2 diff back 0 text "·"
+  9455.7 keyup box key Unidentified code - kc 229 comp yes
+  16640.7 keydown box key Unidentified code - kc 229 comp yes
+  16641.6 composition update box len 2
+  16641.6 beforeinput box insertCompositionText len 2 comp yes stopped no
+  16643.2 input box insertCompositionText len 2 comp yes "\u00a0··" caret 3-3 diff back 0 text "·"
+  16644.6 keyup box key Unidentified code - kc 229 comp yes
+  16824.6 keydown box key Unidentified code - kc 229 comp yes
+  16825.8 composition update box len 3
+  16825.9 beforeinput box insertCompositionText len 3 comp yes stopped no
+  16826.4 input box insertCompositionText len 3 comp yes "\u00a0···" caret 4-4 diff back 0 text "·"
+  16828.4 keyup box key Unidentified code - kc 229 comp yes
+  17009.6 keydown box key Unidentified code - kc 229 comp yes
+  17010.7 composition update box len 4
+  17010.7 beforeinput box insertCompositionText len 4 comp yes stopped no
+  17011.3 input box insertCompositionText len 4 comp yes "\u00a0····" caret 5-5 diff back 0 text "·"
+  17013.3 keyup box key Unidentified code - kc 229 comp yes
+  17188.8 keydown box key Unidentified code - kc 229 comp yes
+  17190 composition update box len 5
+  17190.1 beforeinput box insertCompositionText len 5 comp yes stopped no
+  17190.9 input box insertCompositionText len 5 comp yes "\u00a0·····" caret 6-6 diff back 0 text "·"
+  17192.3 keyup box key Unidentified code - kc 229 comp yes
+  17379.4 keydown box key Unidentified code - kc 229 comp yes
+  17381 composition update box len 6
+  17381 beforeinput box insertCompositionText len 6 comp yes stopped no
+  17381.7 input box insertCompositionText len 6 comp yes "\u00a0······" caret 7-7 diff back 0 text "·"
+  17383.5 keyup box key Unidentified code - kc 229 comp yes
+  17479.1 keydown box key Unidentified code - kc 229 comp yes
+  17479.8 composition update box len 7
+  17479.8 beforeinput box insertCompositionText len 7 comp yes stopped no
+  17480.9 input box insertCompositionText len 7 comp yes "\u00a0·······" caret 8-8 diff back 0 text "·"
+  17481.8 keyup box key Unidentified code - kc 229 comp yes
+  18212.6 keydown box key Unidentified code - kc 229 comp yes
+  18213.1 composition update box len 6
+  18213.1 beforeinput box insertCompositionText len 6 comp yes stopped no
+  18213.6 input box insertCompositionText len 6 comp yes "\u00a0······" caret 7-7 diff back 1 text ""
+  18214.6 keyup box key Unidentified code - kc 229 comp yes
+  18638 keydown box key Unidentified code - kc 229 comp yes
+  18638.7 composition update box len 5
+  18638.8 beforeinput box insertCompositionText len 5 comp yes stopped no
+  18640.2 input box insertCompositionText len 5 comp yes "\u00a0·····" caret 6-6 diff back 1 text ""
+  18641.4 keyup box key Unidentified code - kc 229 comp yes
+  18694.5 keydown box key Unidentified code - kc 229 comp yes
+  18695.3 composition update box len 4
+  18695.4 beforeinput box insertCompositionText len 4 comp yes stopped no
+  18696.9 input box insertCompositionText len 4 comp yes "\u00a0····" caret 5-5 diff back 1 text ""
+  18698.2 keyup box key Unidentified code - kc 229 comp yes
+  18756.6 keydown box key Unidentified code - kc 229 comp yes
+  18757.7 composition update box len 3
+  18758 beforeinput box insertCompositionText len 3 comp yes stopped no
+  18758.9 input box insertCompositionText len 3 comp yes "\u00a0···" caret 4-4 diff back 1 text ""
+  18760.1 keyup box key Unidentified code - kc 229 comp yes
+  18813.7 keydown box key Unidentified code - kc 229 comp yes
+  18816 composition update box len 2
+  18816 beforeinput box insertCompositionText len 2 comp yes stopped no
+  18816.9 input box insertCompositionText len 2 comp yes "\u00a0··" caret 3-3 diff back 1 text ""
+  18818 keyup box key Unidentified code - kc 229 comp yes
+  18869.4 keydown box key Unidentified code - kc 229 comp yes
+  18870.5 composition update box len 1
+  18870.5 beforeinput box insertCompositionText len 1 comp yes stopped no
+  18871.4 input box insertCompositionText len 1 comp yes "\u00a0·" caret 2-2 diff back 1 text ""
+  18872.3 keyup box key Unidentified code - kc 229 comp yes
+  18924.9 keydown box key Unidentified code - kc 229 comp yes
+  18925.5 composition update box len 0
+  18925.5 beforeinput box insertCompositionText len 0 comp yes stopped no
+  18927.6 input box insertCompositionText len - comp yes "\u00a0" caret 1-1 diff back 1 text ""
+  18927.8 composition end box len 0
+  18928.4 keyup box key Unidentified code - kc 229 comp no
+  18980.5 keydown box key Backspace code - kc 8 comp no sent Backspace
+  18980.7 keyup box key Backspace code - kc 8 comp no
+  19034.9 keydown box key Backspace code - kc 8 comp no sent Backspace
+  19035.1 keyup box key Backspace code - kc 8 comp no
+  19090.1 keydown box key Backspace code - kc 8 comp no sent Backspace
+  19090.3 keyup box key Backspace code - kc 8 comp no
+  19143.1 keydown box key Backspace code - kc 8 comp no sent Backspace
+  19143.7 keyup box key Backspace code - kc 8 comp no
+  19195.9 keydown box key Backspace code - kc 8 comp no sent Backspace
+  19196.1 keyup box key Backspace code - kc 8 comp no
+  19248.9 keydown box key Backspace code - kc 8 comp no sent Backspace
+  19249.1 keyup box key Backspace code - kc 8 comp no
+  19304.2 keydown box key Backspace code - kc 8 comp no sent Backspace
+  19304.4 keyup box key Backspace code - kc 8 comp no
+  19358.2 keydown box key Backspace code - kc 8 comp no sent Backspace
+  19358.8 keyup box key Backspace code - kc 8 comp no
+  20377 keydown box key Unidentified code - kc 229 comp no
+  20377.3 composition start box len 0
+  20377.4 composition update box len 1
+  20377.4 beforeinput box insertCompositionText len 1 comp yes stopped no
+  20378.4 input box insertCompositionText len 1 comp yes "\u00a0h" caret 2-2 diff back 0 text "h"
+  20381.1 keyup box key Unidentified code - kc 229 comp yes
+  20516.5 keydown box key Unidentified code - kc 229 comp yes
+  20517 composition update box len 2
+  20517 beforeinput box insertCompositionText len 2 comp yes stopped no
+  20517.6 input box insertCompositionText len 2 comp yes "\u00a0he" caret 3-3 diff back 0 text "e"
+  20518.3 keyup box key Unidentified code - kc 229 comp yes
+  20691.2 keydown box key Unidentified code - kc 229 comp yes
+  20692.3 composition update box len 3
+  20692.3 beforeinput box insertCompositionText len 3 comp yes stopped no
+  20692.8 input box insertCompositionText len 3 comp yes "\u00a0hel" caret 4-4 diff back 0 text "l"
+  20695 keyup box key Unidentified code - kc 229 comp yes
+  20858.6 keydown box key Unidentified code - kc 229 comp yes
+  20859.7 composition update box len 4
+  20859.9 beforeinput box insertCompositionText len 4 comp yes stopped no
+  20860.5 input box insertCompositionText len 4 comp yes "\u00a0hell" caret 5-5 diff back 0 text "l"
+  20862 keyup box key Unidentified code - kc 229 comp yes
+  21050.2 keydown box key Unidentified code - kc 229 comp yes
+  21051.5 composition update box len 5
+  21051.5 beforeinput box insertCompositionText len 5 comp yes stopped no
+  21052.1 input box insertCompositionText len 5 comp yes "\u00a0hello" caret 6-6 diff back 0 text "o"
+  21052.9 keyup box key Unidentified code - kc 229 comp yes
+  21199.2 keydown box key Unidentified code - kc 229 comp yes
+  21200.1 composition update box len 6
+  21200.1 beforeinput box insertCompositionText len 6 comp yes stopped no
+  21200.7 input box insertCompositionText len 6 comp yes "\u00a0hello·" caret 7-7 diff back 0 text "·"
+  21201.4 keyup box key Unidentified code - kc 229 comp yes
+  21604.5 keydown box key Unidentified code - kc 229 comp yes
+  21606.5 composition update box len 5
+  21606.5 beforeinput box insertCompositionText len 5 comp yes stopped no
+  21610.2 input box insertCompositionText len 5 comp yes "\u00a0hello" caret 6-6 diff back 1 text ""
+  21612.1 keyup box key Unidentified code - kc 229 comp yes
+  23186.6 keydown box key Unidentified code - kc 229 comp yes
+  23188.5 composition update box len 4
+  23188.6 beforeinput box insertCompositionText len 4 comp yes stopped no
+  23189.3 input box insertCompositionText len 4 comp yes "\u00a0hell" caret 5-5 diff back 1 text ""
+  23190.3 keyup box key Unidentified code - kc 229 comp yes
+  23594.2 keydown box key Unidentified code - kc 229 comp yes
+  23595.3 composition update box len 3
+  23595.4 beforeinput box insertCompositionText len 3 comp yes stopped no
+  23596.3 input box insertCompositionText len 3 comp yes "\u00a0hel" caret 4-4 diff back 1 text ""
+  23597.5 keyup box key Unidentified code - kc 229 comp yes
+  23649.9 keydown box key Unidentified code - kc 229 comp yes
+  23650.7 composition update box len 2
+  23650.8 beforeinput box insertCompositionText len 2 comp yes stopped no
+  23651.6 input box insertCompositionText len 2 comp yes "\u00a0he" caret 3-3 diff back 1 text ""
+  23652.6 keyup box key Unidentified code - kc 229 comp yes
+  23705.2 keydown box key Unidentified code - kc 229 comp yes
+  23705.8 composition update box len 1
+  23705.9 beforeinput box insertCompositionText len 1 comp yes stopped no
+  23706.6 input box insertCompositionText len 1 comp yes "\u00a0h" caret 2-2 diff back 1 text ""
+  23707.7 keyup box key Unidentified code - kc 229 comp yes
+  23761.5 keydown box key Unidentified code - kc 229 comp yes
+  23762.2 composition update box len 0
+  23762.3 beforeinput box insertCompositionText len 0 comp yes stopped no
+  23763.4 input box insertCompositionText len - comp yes "\u00a0" caret 1-1 diff back 1 text ""
+  23763.5 composition end box len 0
+  23764.1 keyup box key Unidentified code - kc 229 comp no
+  23817.3 keydown box key Backspace code - kc 8 comp no sent Backspace
+  23817.6 keyup box key Backspace code - kc 8 comp no
+  23872.1 keydown box key Backspace code - kc 8 comp no sent Backspace
+  23872.2 keyup box key Backspace code - kc 8 comp no
+  23926.4 keydown box key Backspace code - kc 8 comp no sent Backspace
+  23926.5 keyup box key Backspace code - kc 8 comp no
+  26496.3 keydown box key Unidentified code - kc 229 comp no
+  26496.5 composition start box len 0
+  26496.5 composition update box len 1
+  26496.5 beforeinput box insertCompositionText len 1 comp yes stopped no
+  26498.4 input box insertCompositionText len 1 comp yes "\u00a0·" caret 2-2 diff back 0 text "·"
+  26500.9 keyup box key Unidentified code - kc 229 comp yes
+  26985.2 keydown box key Unidentified code - kc 229 comp yes
+  26987.4 composition update box len 0
+  26987.5 beforeinput box insertCompositionText len 0 comp yes stopped no
+  26988.3 input box insertCompositionText len - comp yes "\u00a0" caret 1-1 diff back 1 text ""
+  26988.4 composition end box len 0
+  26988.7 keyup box key Unidentified code - kc 229 comp no
+  27137 keydown box key Backspace code - kc 8 comp no sent Backspace
+  27137.7 keyup box key Backspace code - kc 8 comp no
+  27285.6 keydown box key Backspace code - kc 8 comp no sent Backspace
+  27286.4 keyup box key Backspace code - kc 8 comp no
+  27834.1 keydown box key Unidentified code - kc 229 comp no
+  27834.4 composition start box len 0
+  27834.4 composition update box len 1
+  27834.5 beforeinput box insertCompositionText len 1 comp yes stopped no
+  27838.9 input box insertCompositionText len 1 comp yes "\u00a0h" caret 2-2 diff back 0 text "h"
+  27839.7 keyup box key Unidentified code - kc 229 comp yes
+  27990.5 keydown box key Unidentified code - kc 229 comp yes
+  27991.1 composition update box len 2
+  27991.1 beforeinput box insertCompositionText len 2 comp yes stopped no
+  27992 input box insertCompositionText len 2 comp yes "\u00a0he" caret 3-3 diff back 0 text "e"
+  27992.8 keyup box key Unidentified code - kc 229 comp yes
+  28182.2 keydown box key Unidentified code - kc 229 comp yes
+  28183.7 composition update box len 3
+  28183.7 beforeinput box insertCompositionText len 3 comp yes stopped no
+  28184.4 input box insertCompositionText len 3 comp yes "\u00a0hel" caret 4-4 diff back 0 text "l"
+  28186.4 keyup box key Unidentified code - kc 229 comp yes
+  28381.2 keydown box key Unidentified code - kc 229 comp yes
+  28382.6 composition update box len 4
+  28382.7 beforeinput box insertCompositionText len 4 comp yes stopped no
+  28383.7 input box insertCompositionText len 4 comp yes "\u00a0hell" caret 5-5 diff back 0 text "l"
+  28385.8 keyup box key Unidentified code - kc 229 comp yes
+  28614.6 keydown box key Unidentified code - kc 229 comp yes
+  28617.5 composition update box len 5
+  28617.6 beforeinput box insertCompositionText len 5 comp yes stopped no
+  28618.7 input box insertCompositionText len 5 comp yes "\u00a0hello" caret 6-6 diff back 0 text "o"
+  28620.2 keyup box key Unidentified code - kc 229 comp yes
+  29072.3 keydown box key Unidentified code - kc 229 comp yes
+  29075.2 composition update box len 4
+  29075.3 beforeinput box insertCompositionText len 4 comp yes stopped no
+  29076.1 input box insertCompositionText len 4 comp yes "\u00a0hell" caret 5-5 diff back 1 text ""
+  29077.5 keyup box key Unidentified code - kc 229 comp yes
+  30244.5 keydown box key Unidentified code - kc 229 comp yes
+  30249.7 composition update box len 5
+  30249.8 beforeinput box insertCompositionText len 5 comp yes stopped no
+  30250.9 input box insertCompositionText len 5 comp yes "\u00a0hello" caret 6-6 diff back 0 text "o"
+  30251.9 keyup box key Unidentified code - kc 229 comp yes
+  31321.8 composition end box len 5
+  31323.6 keydown box key Unidentified code - kc 229 comp no
+  31323.9 beforeinput box insertText len 1 comp no stopped no
+  31324.7 input box insertText len 1 comp no "\u00a0hello " caret 7-7 diff back 0 text " "
+  31325.4 keyup box key Unidentified code - kc 229 comp no
+  31527.2 keydown box key Unidentified code - kc 229 comp no
+  31528.9 composition start box len 0
+  31529.1 composition update box len 1
+  31529.1 beforeinput box insertCompositionText len 1 comp yes stopped no
+  31530.2 input box insertCompositionText len 1 comp yes "\u00a0hello w" caret 8-8 diff back 0 text "w"
+  31533.5 keyup box key Unidentified code - kc 229 comp yes
+  31686.5 keydown box key Unidentified code - kc 229 comp yes
+  31687.6 composition update box len 2
+  31687.6 beforeinput box insertCompositionText len 2 comp yes stopped no
+  31688.6 input box insertCompositionText len 2 comp yes "\u00a0hello wo" caret 9-9 diff back 0 text "o"
+  31689.6 keyup box key Unidentified code - kc 229 comp yes
+  31836.3 keydown box key Unidentified code - kc 229 comp yes
+  31837.5 composition update box len 3
+  31837.5 beforeinput box insertCompositionText len 3 comp yes stopped no
+  31838.4 input box insertCompositionText len 3 comp yes "\u00a0hello wor" caret 10-10 diff back 0 text "r"
+  31839.7 keyup box key Unidentified code - kc 229 comp yes
+  31961.5 keydown box key Unidentified code - kc 229 comp yes
+  31962.8 composition update box len 4
+  31963 beforeinput box insertCompositionText len 4 comp yes stopped no
+  31964.5 input box insertCompositionText len 4 comp yes "\u00a0hello worl" caret 11-11 diff back 0 text "l"
+  31965.8 keyup box key Unidentified code - kc 229 comp yes
+  32077.4 keydown box key Unidentified code - kc 229 comp yes
+  32079.3 composition update box len 5
+  32079.3 beforeinput box insertCompositionText len 5 comp yes stopped no
+  32080.6 input box insertCompositionText len 5 comp yes "\u00a0hello world" caret 12-12 diff back 0 text "d"
+  32083.3 keyup box key Unidentified code - kc 229 comp yes
+  32265.5 composition end box len 5
+  32265.8 keydown box key Unidentified code - kc 229 comp no
+  32265.9 beforeinput box insertText len 1 comp no stopped no
+  32266.9 input box insertText len 1 comp no "\u00a0hello world " caret 13-13 diff back 0 text " "
+  32267.9 keyup box key Unidentified code - kc 229 comp no
+  33200.6 done "\u00a0hello world "
+L4 live, phrase 4 five backspaces: rebuilt exactly yes (the PC gets what was asked)
+  1.2 set start "\u00a0"
+  1.6 keyboard open
+  3914.2 keydown box key Backspace code - kc 8 comp no sent Backspace
+  3914.4 keyup box key Backspace code - kc 8 comp no
+  4466.2 keydown box key Backspace code - kc 8 comp no sent Backspace
+  4466.7 keyup box key Backspace code - kc 8 comp no
+  5005.7 keydown box key Backspace code - kc 8 comp no sent Backspace
+  5005.9 keyup box key Backspace code - kc 8 comp no
+  5580 keydown box key Backspace code - kc 8 comp no sent Backspace
+  5580.2 keyup box key Backspace code - kc 8 comp no
+  6121.5 keydown box key Backspace code - kc 8 comp no sent Backspace
+  6121.7 keyup box key Backspace code - kc 8 comp no
+  7596.6 done "\u00a0"
+L5 live, phrase 5 enter: rebuilt exactly yes (the PC gets what was asked)
+  0.2 set start "\u00a0"
+  1 keyboard open
+  7224 keydown box key Enter code - kc 13 comp no sent Enter
+  7224.7 set enter "\u00a0"
+  7225.9 keyup box key Enter code - kc 13 comp no
+  8922.6 done "\u00a0"
+L6 live, phrase 6 emoji: rebuilt exactly yes (the PC gets what was asked)
+  0.2 set start "\u00a0"
+  1.9 keyboard open
+  3532.7 keydown box key Unidentified code - kc 0 comp no
+  3533.3 keyup box key Unidentified code - kc 0 comp no
+  8243.1 keydown box key Unidentified code - kc 229 comp no
+  8243.5 beforeinput box insertText len 1 comp no stopped no
+  8246.5 input box insertText len 1 comp no "\u00a0·" caret 3-3 diff back 0 text "·"
+  8247.3 keyup box key Unidentified code - kc 229 comp no
+  9745 done "\u00a0·"
+L7 live, phrase 7 dictated: rebuilt exactly no (the text is not the phrase)
+  1.1 set start "\u00a0"
+  1.4 keyboard open
+  11263 keydown box key Unidentified code - kc 229 comp no
+  11263.2 composition start box len 0
+  11263.2 composition update box len 5
+  11263.2 beforeinput box insertCompositionText len 5 comp yes stopped no
+  11263.7 input box insertCompositionText len 5 comp yes "\u00a0·····" caret 6-6 diff back 0 text "·····"
+  11264.1 keyup box key Unidentified code - kc 229 comp yes
+  11846.1 keydown box key Unidentified code - kc 229 comp yes
+  11846.3 composition update box len 9
+  11846.3 beforeinput box insertCompositionText len 9 comp yes stopped no
+  11850.7 input box insertCompositionText len 9 comp yes "\u00a0·········" caret 10-10 diff back 0 text "····"
+  11852.2 keyup box key Unidentified code - kc 229 comp yes
+  11852.5 keydown box key Unidentified code - kc 229 comp yes
+  11852.7 composition update box len 13
+  11852.7 beforeinput box insertCompositionText len 13 comp yes stopped no
+  11853.2 input box insertCompositionText len 13 comp yes "\u00a0·············" caret 14-14 diff back 0 text "····"
+  11853.8 keyup box key Unidentified code - kc 229 comp yes
+  12515.4 keydown box key Unidentified code - kc 229 comp yes
+  12516 composition update box len 16
+  12516 beforeinput box insertCompositionText len 16 comp yes stopped no
+  12516.6 input box insertCompositionText len 16 comp yes "\u00a0················" caret 17-17 diff back 0 text "···"
+  12517.6 keyup box key Unidentified code - kc 229 comp yes
+  12518.4 keydown box key Unidentified code - kc 229 comp yes
+  12518.6 composition update box len 20
+  12518.6 beforeinput box insertCompositionText len 20 comp yes stopped no
+  12519.1 input box insertCompositionText len 20 comp yes "\u00a0····················" caret 21-21 diff back 0 text "····"
+  12520 keyup box key Unidentified code - kc 229 comp yes
+  13220.9 keydown box key Unidentified code - kc 229 comp yes
+  13221.4 composition update box len 22
+  13221.4 beforeinput box insertCompositionText len 22 comp yes stopped no
+  13222.4 input box insertCompositionText len 22 comp yes "\u00a0······················" caret 23-23 diff back 0 text "··"
+  13224.2 keyup box key Unidentified code - kc 229 comp yes
+  13236.1 keydown box key Unidentified code - kc 229 comp yes
+  13236.8 composition update box len 23
+  13236.9 beforeinput box insertCompositionText len 23 comp yes stopped no
+  13237.6 input box insertCompositionText len 23 comp yes "\u00a0·······················" caret 24-24 diff back 0 text "·"
+  13238.6 keyup box key Unidentified code - kc 229 comp yes
+  15855 keydown box key Unidentified code - kc 229 comp yes
+  15855.3 composition update box len 26
+  15855.4 beforeinput box insertCompositionText len 26 comp yes stopped no
+  15856 input box insertCompositionText len 26 comp yes "\u00a0··························" caret 27-27 diff back 10 text "·············"
+  15856.1 composition end box len 26
+  15856.3 keyup box key Unidentified code - kc 229 comp no
+  16776.1 done "\u00a0··························"
+Lhold live, held Backspace: rebuilt exactly yes (the PC gets what was asked)
+  1.9 set start "\u00a0"
+  2.4 keyboard open
+  6981.7 keydown box key Backspace code - kc 8 comp no sent Backspace
+  6982.1 keyup box key Backspace code - kc 8 comp no
+  7388.5 keydown box key Backspace code - kc 8 comp no sent Backspace
+  7388.9 keyup box key Backspace code - kc 8 comp no
+  7443.1 keydown box key Backspace code - kc 8 comp no sent Backspace
+  7443.4 keyup box key Backspace code - kc 8 comp no
+  7497 keydown box key Backspace code - kc 8 comp no sent Backspace
+  7497.3 keyup box key Backspace code - kc 8 comp no
+  7551.8 keydown box key Backspace code - kc 8 comp no sent Backspace
+  7552 keyup box key Backspace code - kc 8 comp no
+  7606.8 keydown box key Backspace code - kc 8 comp no sent Backspace
+  7607.9 keyup box key Backspace code - kc 8 comp no
+  7662.3 keydown box key Backspace code - kc 8 comp no sent Backspace
+  7662.5 keyup box key Backspace code - kc 8 comp no
+  7716 keydown box key Backspace code - kc 8 comp no sent Backspace
+  7716.2 keyup box key Backspace code - kc 8 comp no
+  7770.2 keydown box key Backspace code - kc 8 comp no sent Backspace
+  7770.4 keyup box key Backspace code - kc 8 comp no
+  7823.9 keydown box key Backspace code - kc 8 comp no sent Backspace
+  7824.1 keyup box key Backspace code - kc 8 comp no
+  7876.6 keydown box key Backspace code - kc 8 comp no sent Backspace
+  7876.8 keyup box key Backspace code - kc 8 comp no
+  7930.9 keydown box key Backspace code - kc 8 comp no sent Backspace
+  7931.2 keyup box key Backspace code - kc 8 comp no
+  7985.7 keydown box key Backspace code - kc 8 comp no sent Backspace
+  7985.9 keyup box key Backspace code - kc 8 comp no
+  8039.4 keydown box key Backspace code - kc 8 comp no sent Backspace
+  8039.6 keyup box key Backspace code - kc 8 comp no
+  8093.1 keydown box key Backspace code - kc 8 comp no sent Backspace
+  8093.3 keyup box key Backspace code - kc 8 comp no
+  8148.9 keydown box key Backspace code - kc 8 comp no sent Backspace
+  8149 keyup box key Backspace code - kc 8 comp no
+  8204.7 keydown box key Backspace code - kc 8 comp no sent Backspace
+  8205.1 keyup box key Backspace code - kc 8 comp no
+  8258.6 keydown box key Backspace code - kc 8 comp no sent Backspace
+  8259 keyup box key Backspace code - kc 8 comp no
+  8313.5 keydown box key Backspace code - kc 8 comp no sent Backspace
+  8313.7 keyup box key Backspace code - kc 8 comp no
+  8367.3 keydown box key Backspace code - kc 8 comp no sent Backspace
+  8367.5 keyup box key Backspace code - kc 8 comp no
+  8423.6 keydown box key Backspace code - kc 8 comp no sent Backspace
+  8423.8 keyup box key Backspace code - kc 8 comp no
+  8476.6 keydown box key Backspace code - kc 8 comp no sent Backspace
+  8477.3 keyup box key Backspace code - kc 8 comp no
+  8532.9 keydown box key Backspace code - kc 8 comp no sent Backspace
+  8533.2 keyup box key Backspace code - kc 8 comp no
+  8583.5 keydown box key Backspace code - kc 8 comp no sent Backspace
+  8583.8 keyup box key Backspace code - kc 8 comp no
+  8637.8 keydown box key Backspace code - kc 8 comp no sent Backspace
+  8638.5 keyup box key Backspace code - kc 8 comp no
+  8693.5 keydown box key Backspace code - kc 8 comp no sent Backspace
+  8693.7 keyup box key Backspace code - kc 8 comp no
+  8748.4 keydown box key Backspace code - kc 8 comp no sent Backspace
+  8748.5 keyup box key Backspace code - kc 8 comp no
+  8804.4 keydown box key Backspace code - kc 8 comp no sent Backspace
+  8805 keyup box key Backspace code - kc 8 comp no
+  8858.6 keydown box key Backspace code - kc 8 comp no sent Backspace
+  8858.8 keyup box key Backspace code - kc 8 comp no
+  8912.1 keydown box key Backspace code - kc 8 comp no sent Backspace
+  8912.5 keyup box key Backspace code - kc 8 comp no
+  9927.6 done "\u00a0"
+Lcaret live, space-bar caret swipe: rebuilt exactly no (the text is not the phrase)
+  0.2 set start "\u00a0"
+  1 keyboard open
+  6119.4 keydown box key Unidentified code - kc 229 comp no
+  6119.9 composition start box len 0
+  6119.9 composition update box len 1
+  6119.9 beforeinput box insertCompositionText len 1 comp yes stopped no
+  6120.8 input box insertCompositionText len 1 comp yes "\u00a0h" caret 2-2 diff back 0 text "h"
+  6121.5 keyup box key Unidentified code - kc 229 comp yes
+  6253.9 keydown box key Unidentified code - kc 229 comp yes
+  6254.9 composition update box len 2
+  6255.2 beforeinput box insertCompositionText len 2 comp yes stopped no
+  6255.7 input box insertCompositionText len 2 comp yes "\u00a0he" caret 3-3 diff back 0 text "e"
+  6256.8 keyup box key Unidentified code - kc 229 comp yes
+  6452.5 keydown box key Unidentified code - kc 229 comp yes
+  6453.6 composition update box len 3
+  6453.7 beforeinput box insertCompositionText len 3 comp yes stopped no
+  6454.2 input box insertCompositionText len 3 comp yes "\u00a0hel" caret 4-4 diff back 0 text "l"
+  6455.5 keyup box key Unidentified code - kc 229 comp yes
+  6609.7 keydown box key Unidentified code - kc 229 comp yes
+  6611.4 composition update box len 4
+  6611.5 beforeinput box insertCompositionText len 4 comp yes stopped no
+  6612.7 input box insertCompositionText len 4 comp yes "\u00a0hell" caret 5-5 diff back 0 text "l"
+  6613.5 keyup box key Unidentified code - kc 229 comp yes
+  6859.3 keydown box key Unidentified code - kc 229 comp yes
+  6860.8 composition update box len 5
+  6860.9 beforeinput box insertCompositionText len 5 comp yes stopped no
+  6861.8 input box insertCompositionText len 5 comp yes "\u00a0hello" caret 6-6 diff back 0 text "o"
+  6863.5 keyup box key Unidentified code - kc 229 comp yes
+  7528.9 composition end box len 5
+  7537.4 keydown box key Unidentified code - kc 229 comp no
+  7537.8 beforeinput box insertText len 1 comp no stopped no
+  7538.8 input box insertText len 1 comp no "\u00a0hello·" caret 7-7 diff back 0 text "·"
+  7539.6 keyup box key Unidentified code - kc 229 comp no
+  8848.9 keydown box key Backspace code - kc 8 comp no sent Backspace
+  8849.1 keyup box key Backspace code - kc 8 comp no
+  9512.6 keydown box key Unidentified code - kc 229 comp no
+  9513 beforeinput box insertText len 1 comp no stopped no
+  9514.3 input box insertText len 1 comp no "\u00a0hello··" caret 8-8 diff back 0 text "·"
+  9514.9 keyup box key Unidentified code - kc 229 comp no
+  10502.2 keydown box key Backspace code - kc 8 comp no sent Backspace
+  10502.4 keyup box key Backspace code - kc 8 comp no
+  10819.6 keydown box key Backspace code - kc 8 comp no sent Backspace
+  10819.8 keyup box key Backspace code - kc 8 comp no
+  12484.6 done "\u00a0hello··"
+Lmid live, box set mid-word: rebuilt exactly no (the PC would get something else)
+  1.3 set start "\u00a0"
+  1.6 keyboard open
+  3407.2 keydown box key Unidentified code - kc 229 comp no
+  3407.5 beforeinput box insertText len 1 comp no stopped no
+  3408.6 input box insertText len 1 comp no "\u00a0h" caret 2-2 diff back 0 text "h"
+  3409 keyup box key Unidentified code - kc 229 comp no
+  3611.5 keydown box key Unidentified code - kc 229 comp no
+  3611.9 beforeinput box insertText len 1 comp no stopped no
+  3613.9 input box insertText len 1 comp no "\u00a0he" caret 3-3 diff back 0 text "e"
+  3614.4 keyup box key Unidentified code - kc 229 comp no
+  3854.1 keydown box key Unidentified code - kc 229 comp no
+  3854.6 beforeinput box insertText len 1 comp no stopped no
+  3855.9 input box insertText len 1 comp no "\u00a0hel" caret 4-4 diff back 0 text "l"
+  3856.4 keyup box key Unidentified code - kc 229 comp no
+  22177.7 keydown box key Unidentified code - kc 229 comp no
+  22178 beforeinput box insertText len 1 comp no stopped no
+  22181.2 input box insertText len 1 comp no "\u00a0hel·" caret 5-5 diff back 0 text "·"
+  22181.9 keyup box key Unidentified code - kc 229 comp no
+  22725.2 keydown box key Unidentified code - kc 229 comp no
+  22725.6 composition start box len 0
+  22725.7 composition update box len 1
+  22725.7 beforeinput box insertCompositionText len 1 comp yes stopped no
+  22726.9 input box insertCompositionText len 1 comp yes "\u00a0hel··" caret 6-6 diff back 0 text "·"
+  22728 keyup box key Unidentified code - kc 229 comp yes
+  23009 keydown box key Unidentified code - kc 229 comp yes
+  23010.1 composition update box len 2
+  23010.1 beforeinput box insertCompositionText len 2 comp yes stopped no
+  23011.1 input box insertCompositionText len 2 comp yes "\u00a0hel···" caret 7-7 diff back 0 text "·"
+  23011.9 keyup box key Unidentified code - kc 229 comp yes
+  23300.6 keydown box key Unidentified code - kc 229 comp yes
+  23301.9 composition update box len 3
+  23301.9 beforeinput box insertCompositionText len 3 comp yes stopped no
+  23302.9 input box insertCompositionText len 3 comp yes "\u00a0hel····" caret 8-8 diff back 0 text "·"
+  23304.1 keyup box key Unidentified code - kc 229 comp yes
+  23431.8 keydown box key Unidentified code - kc 229 comp yes
+  23432.6 composition update box len 4
+  23432.7 beforeinput box insertCompositionText len 4 comp yes stopped no
+  23433.7 input box insertCompositionText len 4 comp yes "\u00a0hel·····" caret 9-9 diff back 0 text "·"
+  23434.6 keyup box key Unidentified code - kc 229 comp yes
+  23706.7 keydown box key Unidentified code - kc 229 comp yes
+  23707.8 composition update box len 5
+  23707.9 beforeinput box insertCompositionText len 5 comp yes stopped no
+  23709 input box insertCompositionText len 5 comp yes "\u00a0hel······" caret 10-10 diff back 0 text "·"
+  23711.5 keyup box key Unidentified code - kc 229 comp yes
+  25956.8 composition end box len 5
+  25959.6 keydown box key Unidentified code - kc 229 comp no
+  25963.1 beforeinput box insertText len 1 comp no stopped no
+  25964 input box insertText len 1 comp no "\u00a0hel·······" caret 11-11 diff back 0 text "·"
+  25964.5 keyup box key Unidentified code - kc 229 comp no
+  26536.4 keydown box key Unidentified code - kc 229 comp no
+  26536.8 composition start box len 0
+  26536.9 composition update box len 1
+  26536.9 beforeinput box insertCompositionText len 1 comp yes stopped no
+  26538 input box insertCompositionText len 1 comp yes "\u00a0hel········" caret 12-12 diff back 0 text "·"
+  26539.4 keyup box key Unidentified code - kc 229 comp yes
+  27078.3 keydown box key Unidentified code - kc 229 comp yes
+  27079.7 composition update box len 2
+  27079.7 beforeinput box insertCompositionText len 2 comp yes stopped no
+  27080.6 input box insertCompositionText len 2 comp yes "\u00a0hel·········" caret 13-13 diff back 0 text "·"
+  27081.7 keyup box key Unidentified code - kc 229 comp yes
+  29407.4 done "\u00a0hel·········"
+Ltap live, tap on the picture: rebuilt exactly yes (the keyboard stayed open)
+  1.6 set start "\u00a0"
+  2 keyboard open
+  9098.7 tap picture, keyboard open
+  13146 tap picture, keyboard open
+  14090.1 tap empty, keyboard open
+  14090.1 set empty "\u00a0"
+  14884.1 tap picture, keyboard open
+  15963.1 done "\u00a0"
+Lview live, keyboard and screen: rebuilt exactly - (nothing to rebuild)
+  0.1 set start "\u00a0"
+  1.1 keyboard open
+  8054.9 tap keyboard, keyboard open
+  9971.4 tap fullscreen, keyboard open
+  10029.4 full screen on
+  10030.5 turn lock any ok
+  12373.9 turned portrait-secondary 90
+  12376.7 keyboard closed
+  12376.8 set closed "\u00a0"
+  12386.2 turned landscape-primary 90
+  12491.6 keyboard open
+  20436.6 turned landscape-primary 0
+  20453 keyboard closed
+  20453 set closed "\u00a0"
+  20458.1 turned portrait-primary 0
+  20598 keyboard open
+  22087.8 done "\u00a0"
+C1 compose, phrase 1 typed: rebuilt exactly yes (the PC gets what was asked)
+  0.2 set start "\u00a0"
+  0.2 set start ""
+  3 keyboard open
+  8.7 full screen off
+  21845.3 blur box
+  21845.6 focus line
+  29988.6 keydown line key Unidentified code - kc 229 comp no
+  29989.4 composition start line len 0
+  29989.4 composition update line len 1
+  29989.5 beforeinput line insertCompositionText len 1 comp yes stopped no
+  29990.7 input line insertCompositionText len 1 comp yes "t" caret 1-1
+  29991.3 keyup line key Unidentified code - kc 229 comp yes
+  30210.9 keydown line key Unidentified code - kc 229 comp yes
+  30212.1 composition update line len 2
+  30212.1 beforeinput line insertCompositionText len 2 comp yes stopped no
+  30212.7 input line insertCompositionText len 2 comp yes "th" caret 2-2
+  30214.1 keyup line key Unidentified code - kc 229 comp yes
+  30426.7 keydown line key Unidentified code - kc 229 comp yes
+  30428.1 composition update line len 3
+  30428.1 beforeinput line insertCompositionText len 3 comp yes stopped no
+  30429.4 input line insertCompositionText len 3 comp yes "th·" caret 3-3
+  30431.2 keyup line key Unidentified code - kc 229 comp yes
+  30552 keydown line key Unidentified code - kc 229 comp yes
+  30553.2 composition update line len 4
+  30553.3 beforeinput line insertCompositionText len 4 comp yes stopped no
+  30554.2 input line insertCompositionText len 4 comp yes "th··" caret 4-4
+  30554.8 keyup line key Unidentified code - kc 229 comp yes
+  30695.9 composition end line len 4
+  30696.2 keydown line key Unidentified code - kc 229 comp no
+  30696.3 beforeinput line insertText len 1 comp no stopped no
+  30698 input line insertText len 1 comp no "th···" caret 5-5
+  30698.5 keyup line key Unidentified code - kc 229 comp no
+  30915.3 keydown line key Unidentified code - kc 229 comp no
+  30915.8 composition start line len 0
+  30915.8 composition update line len 1
+  30915.8 beforeinput line insertCompositionText len 1 comp yes stopped no
+  30916.3 input line insertCompositionText len 1 comp yes "th····" caret 6-6
+  30916.7 keyup line key Unidentified code - kc 229 comp yes
+  31211.4 keydown line key Unidentified code - kc 229 comp yes
+  31212.1 composition update line len 2
+  31212.2 beforeinput line insertCompositionText len 2 comp yes stopped no
+  31213 input line insertCompositionText len 2 comp yes "th·····" caret 7-7
+  31216.1 keyup line key Unidentified code - kc 229 comp yes
+  31343.3 keydown line key Unidentified code - kc 229 comp yes
+  31345.1 composition update line len 3
+  31345.2 beforeinput line insertCompositionText len 3 comp yes stopped no
+  31346.1 input line insertCompositionText len 3 comp yes "th······" caret 8-8
+  31349 keyup line key Unidentified code - kc 229 comp yes
+  31545.3 composition end line len 3
+  31545.9 keydown line key Unidentified code - kc 229 comp no
+  31549.2 beforeinput line insertText len 1 comp no stopped no
+  31550.1 input line insertText len 1 comp no "th·······" caret 9-9
+  31550.9 keyup line key Unidentified code - kc 229 comp no
+  31923.3 keydown line key Backspace code - kc 8 comp no
+  31923.7 beforeinput line deleteContentBackward len - comp no stopped no
+  31926.3 input line deleteContentBackward len - comp no "th······" caret 8-8
+  31927.1 keyup line key Backspace code - kc 8 comp no
+  32327.8 keydown line key Backspace code - kc 8 comp no
+  32328 beforeinput line deleteContentBackward len - comp no stopped no
+  32330.9 input line deleteContentBackward len - comp no "th·····" caret 7-7
+  32331.5 keyup line key Backspace code - kc 8 comp no
+  32383.1 keydown line key Backspace code - kc 8 comp no
+  32383.2 beforeinput line deleteContentBackward len - comp no stopped no
+  32384.7 input line deleteContentBackward len - comp no "th····" caret 6-6
+  32385 keyup line key Backspace code - kc 8 comp no
+  32438.5 keydown line key Backspace code - kc 8 comp no
+  32438.6 beforeinput line deleteContentBackward len - comp no stopped no
+  32440.5 input line deleteContentBackward len - comp no "th···" caret 5-5
+  32441.4 keyup line key Backspace code - kc 8 comp no
+  32494.2 keydown line key Backspace code - kc 8 comp no
+  32494.3 beforeinput line deleteContentBackward len - comp no stopped no
+  32495.6 input line deleteContentBackward len - comp no "th··" caret 4-4
+  32496 keyup line key Backspace code - kc 8 comp no
+  32548.8 keydown line key Backspace code - kc 8 comp no
+  32549 beforeinput line deleteContentBackward len - comp no stopped no
+  32550.3 input line deleteContentBackward len - comp no "th·" caret 3-3
+  32550.6 keyup line key Backspace code - kc 8 comp no
+  32603.9 keydown line key Backspace code - kc 8 comp no
+  32604 beforeinput line deleteContentBackward len - comp no stopped no
+  32605.6 input line deleteContentBackward len - comp no "th" caret 2-2
+  32605.9 keyup line key Backspace code - kc 8 comp no
+  32660.3 keydown line key Backspace code - kc 8 comp no
+  32660.4 beforeinput line deleteContentBackward len - comp no stopped no
+  32661.7 input line deleteContentBackward len - comp no "t" caret 1-1
+  32662.2 keyup line key Backspace code - kc 8 comp no
+  32714.2 keydown line key Backspace code - kc 8 comp no
+  32714.6 beforeinput line deleteContentBackward len - comp no stopped no
+  32716.8 input line deleteContentBackward len - comp no "" caret 0-0
+  32717 keyup line key Backspace code - kc 8 comp no
+  32767.3 keydown line key Backspace code - kc 8 comp no
+  32767.5 beforeinput line deleteContentBackward len - comp no stopped no
+  32767.9 keyup line key Backspace code - kc 8 comp no
+  32821.8 keydown line key Backspace code - kc 8 comp no
+  32821.9 beforeinput line deleteContentBackward len - comp no stopped no
+  32822.4 keyup line key Backspace code - kc 8 comp no
+  32875.8 keydown line key Backspace code - kc 8 comp no
+  32875.9 beforeinput line deleteContentBackward len - comp no stopped no
+  32876.9 keyup line key Backspace code - kc 8 comp no
+  33723.1 keydown line key Unidentified code - kc 229 comp no
+  33724 composition start line len 0
+  33724 composition update line len 1
+  33724.1 beforeinput line insertCompositionText len 1 comp yes stopped no
+  33725.4 input line insertCompositionText len 1 comp yes "T" caret 1-1
+  33725.8 keyup line key Unidentified code - kc 229 comp yes
+  33938 keydown line key Unidentified code - kc 229 comp yes
+  33940.1 composition update line len 2
+  33940.1 beforeinput line insertCompositionText len 2 comp yes stopped no
+  33941 input line insertCompositionText len 2 comp yes "Th" caret 2-2
+  33941.5 keyup line key Unidentified code - kc 229 comp yes
+  34039 keydown line key Unidentified code - kc 229 comp yes
+  34040.2 composition update line len 3
+  34040.4 beforeinput line insertCompositionText len 3 comp yes stopped no
+  34042.1 input line insertCompositionText len 3 comp yes "The" caret 3-3
+  34042.9 keyup line key Unidentified code - kc 229 comp yes
+  34198.7 composition end line len 3
+  34200.5 keydown line key Unidentified code - kc 229 comp no
+  34200.7 beforeinput line insertText len 1 comp no stopped no
+  34201.7 input line insertText len 1 comp no "The " caret 4-4
+  34202.1 keyup line key Unidentified code - kc 229 comp no
+  34480.2 keydown line key Unidentified code - kc 229 comp no
+  34480.6 composition start line len 0
+  34480.6 composition update line len 1
+  34480.6 beforeinput line insertCompositionText len 1 comp yes stopped no
+  34481.6 input line insertCompositionText len 1 comp yes "The q" caret 5-5
+  34482.1 keyup line key Unidentified code - kc 229 comp yes
+  34630.3 keydown line key Unidentified code - kc 229 comp yes
+  34631.7 composition update line len 2
+  34631.7 beforeinput line insertCompositionText len 2 comp yes stopped no
+  34632.6 input line insertCompositionText len 2 comp yes "The qu" caret 6-6
+  34633 keyup line key Unidentified code - kc 229 comp yes
+  34828.2 keydown line key Unidentified code - kc 229 comp yes
+  34828.7 composition update line len 3
+  34828.8 beforeinput line insertCompositionText len 3 comp yes stopped no
+  34829.5 input line insertCompositionText len 3 comp yes "The qui" caret 7-7
+  34830 keyup line key Unidentified code - kc 229 comp yes
+  34955.5 keydown line key Unidentified code - kc 229 comp yes
+  34956.9 composition update line len 4
+  34957.1 beforeinput line insertCompositionText len 4 comp yes stopped no
+  34958.1 input line insertCompositionText len 4 comp yes "The quic" caret 8-8
+  34958.8 keyup line key Unidentified code - kc 229 comp yes
+  35054.3 keydown line key Unidentified code - kc 229 comp yes
+  35055.6 composition update line len 5
+  35055.6 beforeinput line insertCompositionText len 5 comp yes stopped no
+  35056.7 input line insertCompositionText len 5 comp yes "The quick" caret 9-9
+  35057.3 keyup line key Unidentified code - kc 229 comp yes
+  35307.6 composition end line len 5
+  35308 keydown line key Unidentified code - kc 229 comp no
+  35308.3 beforeinput line insertText len 1 comp no stopped no
+  35309.4 input line insertText len 1 comp no "The quick " caret 10-10
+  35309.7 keyup line key Unidentified code - kc 229 comp no
+  35703.1 keydown line key Unidentified code - kc 229 comp no
+  35703.5 composition start line len 0
+  35703.5 composition update line len 1
+  35703.6 beforeinput line insertCompositionText len 1 comp yes stopped no
+  35705.1 input line insertCompositionText len 1 comp yes "The quick b" caret 11-11
+  35706.2 keyup line key Unidentified code - kc 229 comp yes
+  35804.3 keydown line key Unidentified code - kc 229 comp yes
+  35805.3 composition update line len 2
+  35805.4 beforeinput line insertCompositionText len 2 comp yes stopped no
+  35806.4 input line insertCompositionText len 2 comp yes "The quick br" caret 12-12
+  35807.1 keyup line key Unidentified code - kc 229 comp yes
+  35985.8 keydown line key Unidentified code - kc 229 comp yes
+  35986.7 composition update line len 3
+  35986.7 beforeinput line insertCompositionText len 3 comp yes stopped no
+  35988 input line insertCompositionText len 3 comp yes "The quick bro" caret 13-13
+  35988.8 keyup line key Unidentified code - kc 229 comp yes
+  36103.5 keydown line key Unidentified code - kc 229 comp yes
+  36105.5 composition update line len 4
+  36105.6 beforeinput line insertCompositionText len 4 comp yes stopped no
+  36106.6 input line insertCompositionText len 4 comp yes "The quick brow" caret 14-14
+  36109.3 keyup line key Unidentified code - kc 229 comp yes
+  36269.7 keydown line key Unidentified code - kc 229 comp yes
+  36270.3 composition update line len 5
+  36270.4 beforeinput line insertCompositionText len 5 comp yes stopped no
+  36271.1 input line insertCompositionText len 5 comp yes "The quick brown" caret 15-15
+  36272 keyup line key Unidentified code - kc 229 comp yes
+  36506.7 composition end line len 5
+  36507.9 keydown line key Unidentified code - kc 229 comp no
+  36508.3 beforeinput line insertText len 1 comp no stopped no
+  36509.5 input line insertText len 1 comp no "The quick brown " caret 16-16
+  36510.4 keyup line key Unidentified code - kc 229 comp no
+  36593.9 keydown line key Unidentified code - kc 229 comp no
+  36594.4 composition start line len 0
+  36594.4 composition update line len 1
+  36594.5 beforeinput line insertCompositionText len 1 comp yes stopped no
+  36595.6 input line insertCompositionText len 1 comp yes "The quick brown f" caret 17-17
+  36596.1 keyup line key Unidentified code - kc 229 comp yes
+  36768.7 keydown line key Unidentified code - kc 229 comp yes
+  36769.8 composition update line len 2
+  36769.8 beforeinput line insertCompositionText len 2 comp yes stopped no
+  36771.9 input line insertCompositionText len 2 comp yes "The quick brown fo" caret 18-18
+  36773.2 keyup line key Unidentified code - kc 229 comp yes
+  36950.1 keydown line key Unidentified code - kc 229 comp yes
+  36952.5 composition update line len 3
+  36952.6 beforeinput line insertCompositionText len 3 comp yes stopped no
+  36953.2 input line insertCompositionText len 3 comp yes "The quick brown fox" caret 19-19
+  36953.7 keyup line key Unidentified code - kc 229 comp yes
+  37138 composition end line len 3
+  37139.6 keydown line key Unidentified code - kc 229 comp no
+  37140.4 beforeinput line insertText len 1 comp no stopped no
+  37141.3 input line insertText len 1 comp no "The quick brown fox " caret 20-20
+  37141.5 keyup line key Unidentified code - kc 229 comp no
+  37651.9 keydown line key Unidentified code - kc 229 comp no
+  37652.2 beforeinput line insertText len 1 comp no stopped no
+  37654.7 input line insertText len 1 comp no "The quick brown fox 1" caret 21-21
+  37654.9 keyup line key Unidentified code - kc 229 comp no
+  37919 keydown line key Unidentified code - kc 229 comp no
+  37919.2 beforeinput line insertText len 1 comp no stopped no
+  37921 input line insertText len 1 comp no "The quick brown fox 12" caret 22-22
+  37921.1 keyup line key Unidentified code - kc 229 comp no
+  38134.2 keydown line key Unidentified code - kc 229 comp no
+  38134.4 beforeinput line insertText len 1 comp no stopped no
+  38136 input line insertText len 1 comp no "The quick brown fox 123" caret 23-23
+  38136.6 keyup line key Unidentified code - kc 229 comp no
+  38650.4 keydown line key Unidentified code - kc 229 comp no
+  38651.2 beforeinput line insertText len 1 comp no stopped no
+  38654.2 input line insertText len 1 comp no "The quick brown fox 123 " caret 24-24
+  38654.8 keyup line key Unidentified code - kc 229 comp no
+  41364.5 keydown line key Unidentified code - kc 229 comp no
+  41365.2 beforeinput line insertText len 1 comp no stopped no
+  41366.7 input line insertText len 1 comp no "The quick brown fox 123 !" caret 25-25
+  41366.8 keyup line key Unidentified code - kc 229 comp no
+  41697 keydown line key Unidentified code - kc 229 comp no
+  41698 beforeinput line insertText len 1 comp no stopped no
+  41699.1 input line insertText len 1 comp no "The quick brown fox 123 !?" caret 26-26
+  41699.2 keyup line key Unidentified code - kc 229 comp no
+  42047.4 keydown line key Unidentified code - kc 229 comp no
+  42048.3 beforeinput line insertText len 1 comp no stopped no
+  42050.4 input line insertText len 1 comp no "The quick brown fox 123 !? " caret 27-27
+  42050.8 keyup line key Unidentified code - kc 229 comp no
+  45082.1 send "The quick brown fox 123 !? "
+  45082.3 set empty ""
+  46223.3 send with Enter ""
+  46223.4 set empty ""
+  47123.1 done ""
+C2 compose, phrase 2 autocorrect: rebuilt exactly yes (the PC gets what was asked)
+  0.1 set start "\u00a0"
+  0.1 set start ""
+  1 keyboard open
+  2021.4 keydown line key Unidentified code - kc 229 comp no
+  2022.5 composition start line len 0
+  2022.6 composition update line len 1
+  2022.7 beforeinput line insertCompositionText len 1 comp yes stopped no
+  2023.9 input line insertCompositionText len 1 comp yes "t" caret 1-1
+  2026.1 keyup line key Unidentified code - kc 229 comp yes
+  2203.6 keydown line key Unidentified code - kc 229 comp yes
+  2204.3 composition update line len 2
+  2204.9 beforeinput line insertCompositionText len 2 comp yes stopped no
+  2205.5 input line insertCompositionText len 2 comp yes "te" caret 2-2
+  2205.7 keyup line key Unidentified code - kc 229 comp yes
+  2403.2 keydown line key Unidentified code - kc 229 comp yes
+  2405 composition update line len 3
+  2405 beforeinput line insertCompositionText len 3 comp yes stopped no
+  2405.8 input line insertCompositionText len 3 comp yes "teh" caret 3-3
+  2406.6 keyup line key Unidentified code - kc 229 comp yes
+  3537 composition end line len 3
+  3537.6 keydown line key Unidentified code - kc 229 comp no
+  3537.8 beforeinput line insertText len 1 comp no stopped no
+  3538.8 input line insertText len 1 comp no "teh " caret 4-4
+  3538.9 keyup line key Unidentified code - kc 229 comp no
+  6340.4 keydown line key Backspace code - kc 8 comp no
+  6340.5 beforeinput line deleteContentBackward len - comp no stopped no
+  6341.3 input line deleteContentBackward len - comp no "teh" caret 3-3
+  6342.6 keyup line key Backspace code - kc 8 comp no
+  7561.2 keydown line key Unidentified code - kc 229 comp no
+  7562.9 beforeinput line deleteContentBackward len - comp no stopped no
+  7564.2 input line deleteContentBackward len - comp no "" caret 0-0
+  7564.7 keyup line key Unidentified code - kc 229 comp no
+  7565 keydown line key Unidentified code - kc 229 comp no
+  7565 beforeinput line insertText len 3 comp no stopped no
+  7566 input line insertText len 3 comp no "the" caret 3-3
+  7566.2 keyup line key Unidentified code - kc 229 comp no
+  7566.3 keydown line key Unidentified code - kc 229 comp no
+  7566.4 beforeinput line insertText len 1 comp no stopped no
+  7567 input line insertText len 1 comp no "the " caret 4-4
+  7567.1 keyup line key Unidentified code - kc 229 comp no
+  16827.8 send "the "
+  16828 set empty ""
+  18683.5 done ""
+C3 compose, phrase 3 swiped: rebuilt exactly yes (the PC gets what was asked)
+  0.1 set start "\u00a0"
+  0.1 set start ""
+  0.8 keyboard open
+  2680.2 keydown line key Unidentified code - kc 229 comp no
+  2680.5 composition start line len 0
+  2680.7 composition update line len 1
+  2681 beforeinput line insertCompositionText len 1 comp yes stopped no
+  2682.3 input line insertCompositionText len 1 comp yes "h" caret 1-1
+  2683.9 keyup line key Unidentified code - kc 229 comp yes
+  2814.4 keydown line key Unidentified code - kc 229 comp yes
+  2816.1 composition update line len 2
+  2816.1 beforeinput line insertCompositionText len 2 comp yes stopped no
+  2817.4 input line insertCompositionText len 2 comp yes "he" caret 2-2
+  2819.7 keyup line key Unidentified code - kc 229 comp yes
+  3030.4 keydown line key Unidentified code - kc 229 comp yes
+  3030.9 composition update line len 3
+  3030.9 beforeinput line insertCompositionText len 3 comp yes stopped no
+  3031.6 input line insertCompositionText len 3 comp yes "hel" caret 3-3
+  3031.9 keyup line key Unidentified code - kc 229 comp yes
+  3197.1 keydown line key Unidentified code - kc 229 comp yes
+  3198.3 composition update line len 4
+  3198.3 beforeinput line insertCompositionText len 4 comp yes stopped no
+  3199.1 input line insertCompositionText len 4 comp yes "hell" caret 4-4
+  3199.9 keyup line key Unidentified code - kc 229 comp yes
+  3420.9 keydown line key Unidentified code - kc 229 comp yes
+  3422.6 composition update line len 5
+  3422.6 beforeinput line insertCompositionText len 5 comp yes stopped no
+  3423.7 input line insertCompositionText len 5 comp yes "hello" caret 5-5
+  3424.4 keyup line key Unidentified code - kc 229 comp yes
+  4315.2 composition end line len 5
+  4315.6 keydown line key Unidentified code - kc 229 comp no
+  4315.7 beforeinput line insertText len 1 comp no stopped no
+  4316.7 input line insertText len 1 comp no "hello " caret 6-6
+  4316.9 keyup line key Unidentified code - kc 229 comp no
+  4482.4 keydown line key Unidentified code - kc 229 comp no
+  4482.6 composition start line len 0
+  4482.6 composition update line len 1
+  4482.6 beforeinput line insertCompositionText len 1 comp yes stopped no
+  4483 input line insertCompositionText len 1 comp yes "hello w" caret 7-7
+  4483.2 keyup line key Unidentified code - kc 229 comp yes
+  4665.8 keydown line key Unidentified code - kc 229 comp yes
+  4666.3 composition update line len 2
+  4666.4 beforeinput line insertCompositionText len 2 comp yes stopped no
+  4667 input line insertCompositionText len 2 comp yes "hello wo" caret 8-8
+  4668.3 keyup line key Unidentified code - kc 229 comp yes
+  4818.2 keydown line key Unidentified code - kc 229 comp yes
+  4820.2 composition update line len 3
+  4820.3 beforeinput line insertCompositionText len 3 comp yes stopped no
+  4821.2 input line insertCompositionText len 3 comp yes "hello wor" caret 9-9
+  4823.9 keyup line key Unidentified code - kc 229 comp yes
+  4960.6 keydown line key Unidentified code - kc 229 comp yes
+  4961.7 composition update line len 4
+  4961.8 beforeinput line insertCompositionText len 4 comp yes stopped no
+  4962.7 input line insertCompositionText len 4 comp yes "hello worl" caret 10-10
+  4963.3 keyup line key Unidentified code - kc 229 comp yes
+  5077 keydown line key Unidentified code - kc 229 comp yes
+  5077.8 composition update line len 5
+  5077.9 beforeinput line insertCompositionText len 5 comp yes stopped no
+  5078.6 input line insertCompositionText len 5 comp yes "hello world" caret 11-11
+  5079.4 keyup line key Unidentified code - kc 229 comp yes
+  5252.4 composition end line len 5
+  5253.7 keydown line key Unidentified code - kc 229 comp no
+  5254.4 beforeinput line insertText len 1 comp no stopped no
+  5257 input line insertText len 1 comp no "hello world " caret 12-12
+  5257.1 keyup line key Unidentified code - kc 229 comp no
+  9396.3 send "hello world "
+  9396.5 set empty ""
+  9969.6 done ""
+C4 compose, phrase 4 five backspaces: rebuilt exactly yes (the PC gets what was asked)
+  0.1 set start "\u00a0"
+  0.1 set start ""
+  0.6 keyboard open
+  3482 keydown line key Backspace code - kc 8 comp no
+  3482.1 beforeinput line deleteContentBackward len - comp no stopped no
+  3483.5 keyup line key Backspace code - kc 8 comp no
+  3818.3 keydown line key Backspace code - kc 8 comp no
+  3818.6 beforeinput line deleteContentBackward len - comp no stopped no
+  3820 keyup line key Backspace code - kc 8 comp no
+  4176.9 keydown line key Backspace code - kc 8 comp no
+  4177.1 beforeinput line deleteContentBackward len - comp no stopped no
+  4177.4 keyup line key Backspace code - kc 8 comp no
+  4569.7 keydown line key Backspace code - kc 8 comp no
+  4569.8 beforeinput line deleteContentBackward len - comp no stopped no
+  4570.5 keyup line key Backspace code - kc 8 comp no
+  4985.2 keydown line key Backspace code - kc 8 comp no
+  4985.3 beforeinput line deleteContentBackward len - comp no stopped no
+  4985.7 keyup line key Backspace code - kc 8 comp no
+  6383.1 send ""
+  6383.1 set empty ""
+  7342.3 done ""
+C5 compose, phrase 5 enter: rebuilt exactly yes (the PC gets what was asked)
+  0 set start "\u00a0"
+  0 set start ""
+  0.6 keyboard open
+  3720 keydown line key Enter code - kc 13 comp no sent Enter
+  3720 send with Enter ""
+  3720.1 set empty ""
+  3721.1 keyup line key Enter code - kc 13 comp no
+  4442.1 done ""
+C6 compose, phrase 6 emoji: rebuilt exactly yes (the PC gets what was asked)
+  0.1 set start "\u00a0"
+  0.1 set start ""
+  0.7 keyboard open
+  1467.7 keydown line key Unidentified code - kc 0 comp no
+  1468.1 keyup line key Unidentified code - kc 0 comp no
+  2787.2 keydown line key Unidentified code - kc 229 comp no
+  2787.6 beforeinput line insertText len 1 comp no stopped no
+  2792 input line insertText len 1 comp no "·" caret 2-2
+  2792.8 keyup line key Unidentified code - kc 229 comp no
+  8373.3 send "·"
+  8373.4 set empty ""
+  9190.5 done ""
+C7 compose, phrase 7 dictated: rebuilt exactly no (the text is not the phrase)
+  0.1 set start "\u00a0"
+  0.1 set start ""
+  0.8 keyboard open
+  7350.1 keydown line key Unidentified code - kc 229 comp no
+  7351 composition start line len 0
+  7351.1 composition update line len 4
+  7351.1 beforeinput line insertCompositionText len 4 comp yes stopped no
+  7352.3 input line insertCompositionText len 4 comp yes "open" caret 4-4
+  7353.2 keyup line key Unidentified code - kc 229 comp yes
+  7363.3 keydown line key Unidentified code - kc 229 comp yes
+  7363.7 composition update line len 8
+  7363.7 beforeinput line insertCompositionText len 8 comp yes stopped no
+  7365.1 input line insertCompositionText len 8 comp yes "open the" caret 8-8
+  7365.6 keyup line key Unidentified code - kc 229 comp yes
+  7995.2 keydown line key Unidentified code - kc 229 comp yes
+  7995.7 composition update line len 11
+  7995.7 beforeinput line insertCompositionText len 11 comp yes stopped no
+  7996.9 input line insertCompositionText len 11 comp yes "open the po" caret 11-11
+  7997.6 keyup line key Unidentified code - kc 229 comp yes
+  8002 keydown line key Unidentified code - kc 229 comp yes
+  8002.5 composition update line len 12
+  8002.5 beforeinput line insertCompositionText len 12 comp yes stopped no
+  8003.1 input line insertCompositionText len 12 comp yes "open the pod" caret 12-12
+  8003.7 keyup line key Unidentified code - kc 229 comp yes
+  8623.4 keydown line key Unidentified code - kc 229 comp yes
+  8623.9 composition update line len 15
+  8623.9 beforeinput line insertCompositionText len 15 comp yes stopped no
+  8624.9 input line insertCompositionText len 15 comp yes "open the pod ba" caret 15-15
+  8625.7 keyup line key Unidentified code - kc 229 comp yes
+  8638.2 keydown line key Unidentified code - kc 229 comp yes
+  8638.9 composition update line len 21
+  8638.9 beforeinput line insertCompositionText len 21 comp yes stopped no
+  8640.4 input line insertCompositionText len 21 comp yes "open the pod bay door" caret 21-21
+  8642.8 keyup line key Unidentified code - kc 229 comp yes
+  9273.7 keydown line key Unidentified code - kc 229 comp yes
+  9274.8 composition update line len 22
+  9275.4 beforeinput line insertCompositionText len 22 comp yes stopped no
+  9277.2 input line insertCompositionText len 22 comp yes "open the pod bay doors" caret 22-22
+  9279.5 keyup line key Unidentified code - kc 229 comp yes
+  10764.6 keydown line key Unidentified code - kc 229 comp yes
+  10765.2 composition update line len 25
+  10765.2 beforeinput line insertCompositionText len 25 comp yes stopped no
+  10765.9 input line insertCompositionText len 25 comp yes "open the pod·············" caret 25-25
+  10765.9 composition end line len 25
+  10766 keyup line key Unidentified code - kc 229 comp no
+  12516.3 send "open the pod·············"
+  12516.4 set empty ""
+  13190.6 done ""
+Cfocus compose, focus moved between the boxes: rebuilt exactly yes (the keyboard stayed open)
+  0.1 set start "\u00a0"
+  0.1 set start ""
+  1.5 keyboard open
+  9305 tap focus, keyboard open
+  9305.1 blur line
+  9305.6 focus box
+  9836.8 tap focus, keyboard open
+  9836.9 blur box
+  9837.2 focus line
+  11419 done ""

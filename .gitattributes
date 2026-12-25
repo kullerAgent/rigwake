@@ -1,0 +1,4 @@
+# Plain line endings in every checkout, on Windows too. Some tests read files as they are.
+* text=auto eol=lf
+*.png binary
+*.woff2 binary

@@ -1,0 +1,30 @@
+/* The H.264 check page: plain, dark, readable. */
+:root { color-scheme: dark; }
+
+body {
+  margin: 0 auto;
+  max-width: 60rem;
+  padding: 1.5rem;
+  background: #161514;
+  color: #ece8df;
+  font: 0.875rem/1.5 ui-monospace, 'Cascadia Mono', monospace;
+}
+
+h1 { margin: 0 0 0.25rem; font-size: 1.25rem; }
+p { margin: 0 0 1rem; color: #b4aea2; }
+
+pre {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid #47443f;
+  border-radius: 0.5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #47443f;
+}

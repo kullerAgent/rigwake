@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en" data-state="loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0f0d0a">
+  <title>RigWake Screen</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="preload" href="fonts/doto.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="screen.css">
+  <script type="module" src="screen.js"></script>
+</head>
+<body>
+  <div class="glow" aria-hidden="true">
+    <span class="g g-ember"></span>
+    <span class="g g-red"></span>
+  </div>
+
+  <main id="card" class="screen card" hidden>
+    <header class="top">
+      <a id="brand" class="brand" href="./" aria-label="RigWake Screen. Back to the wake screen.">RigWake<span class="brand-page">Screen</span></a>
+      <p id="pageBuild" class="build"></p>
+    </header>
+
+    <div class="status">
+      <h1 id="title" class="title"></h1>
+      <p id="words" class="lead" hidden></p>
+      <p id="bondCode" class="bond-code" hidden></p>
+      <p id="detail" class="detail" hidden></p>
+    </div>
+
+    <div class="middle">
+      <ol id="steps" class="steps" hidden>
+        <li><span>On the PC, open RigWake Setup.</span></li>
+        <li><span>In <b>Screen</b>, press <b>Pair screen…</b></span></li>
+        <li><span>Scan the code it shows.</span></li>
+      </ol>
+      <div id="dial" class="dial" hidden>
+        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="track" cx="50" cy="50" r="47"></circle>
+        </svg>
+        <button id="view" class="power" type="button">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.25" y="4.75" width="17.5" height="11.5" rx="1.75"></rect>
+            <path d="M12 16.25v3.5"></path>
+            <path d="M8.5 19.75h7"></path>
+          </svg>
+          <span class="power-label">View screen</span>
+        </button>
+      </div>
+      <p id="pairMsg" class="detail msg" role="alert"></p>
+    </div>
+
+    <div class="actions">
+      <button id="mainButton" class="cta" type="button" hidden></button>
+      <button id="scanButton" class="ghost" type="button" hidden>Scan code</button>
+      <a id="wakeLink" class="ghost" href="./" hidden>Open the wake screen</a>
+      <div id="bond" class="bond-buttons" hidden>
+        <button id="bondYes" class="cta" type="button" hidden>Yes, finish</button>
+        <button id="bondNo" class="ghost" type="button" hidden>No</button>
+        <button id="bondCancel" class="ghost" type="button" hidden>Cancel</button>
+      </div>
+    </div>
+  </main>
+
+  <section id="stage" class="stage" hidden>
+    <div id="picture" class="picture">
+      <video id="video" class="pc-video" aria-label="The PC's screen" autoplay muted playsinline disablepictureinpicture disableremoteplayback></video>
+      <canvas id="pointer" class="pointer" aria-hidden="true" hidden></canvas>
+    </div>
+    <div id="note" class="note" hidden>
+      <span class="note-light" aria-hidden="true"></span>
+      <p id="stageWords" class="stage-words"></p>
+      <button id="unlock" class="cta unlock" type="button" hidden>Unlock</button>
+    </div>
+    <button id="pill" class="tool pill" type="button" hidden>
+      <span class="pill-face"><span class="sr">Picture details: </span><span id="pillText" class="pill-text"></span></span>
+    </button>
+    <p id="hdrNote" class="tool hdr-note" hidden>HDR is on at the PC. Colours may look washed out.</p>
+    <p id="deskLabel" class="desk-label" hidden></p>
+    <button id="close" class="tool close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6.5 6.5l11 11"></path>
+        <path d="M17.5 6.5l-11 11"></path>
+      </svg>
+    </button>
+    <button id="control" class="tool ctl-tool" type="button" hidden>
+      <svg class="lock-mark" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect>
+        <path d="M8 10.5V7a4 4 0 0 1 7.63-1.69"></path>
+      </svg>
+      Control <span class="sr lock-words">This PC won't lock when you leave</span>
+    </button>
+    <div id="topTools" class="top-tools" hidden>
+      <button id="dockControl" class="ctl-chip" type="button" aria-pressed="true">
+        <span class="chip-light" aria-hidden="true"></span>
+        <svg class="lock-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect>
+          <path d="M8 10.5V7a4 4 0 0 1 7.63-1.69"></path>
+        </svg>
+        Control <span class="sr lock-words">This PC won't lock when you leave</span>
+      </button>
+      <button id="dockClose" class="close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6.5 6.5l11 11"></path>
+          <path d="M17.5 6.5l-11 11"></path>
+        </svg>
+      </button>
+    </div>
+    <div id="ctlFrame" class="ctl-frame" aria-hidden="true" hidden></div>
+    <div id="holdRing" class="hold-ring" aria-hidden="true" hidden>
+      <svg class="hold-dim" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" pathLength="12"></circle></svg>
+      <svg class="hold-lit" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" pathLength="12"></circle></svg>
+      <span class="hold-wave"></span>
+      <span class="hold-spot"></span>
+    </div>
+    <div id="noteStack" class="note-stack">
+      <p id="endLockNote" class="ctl-note" role="status" data-tone="warn"></p>
+      <p id="ctlNote" class="ctl-note" role="status"></p>
+    </div>
+    <div id="keypad" class="keypad" role="group" aria-labelledby="keypadWords" hidden>
+      <p id="keypadWords" class="keypad-words">Type your away code</p>
+      <p id="keypadDots" class="keypad-dots" aria-hidden="true"></p>
+      <p id="keypadNote" class="keypad-note" role="status"></p>
+      <div id="keypadKeys" class="keypad-keys"></div>
+    </div>
+    <textarea id="typed" class="typed" aria-label="Keyboard" autocapitalize="none" autocomplete="off" spellcheck="false" enterkeyhint="enter" rows="1"></textarea>
+    <input id="secret" class="typed" type="password" aria-label="Password or PIN for Windows" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="enter">
+    <div id="keyRow" class="key-row" hidden>
+      <button id="keyQuick" class="key key-quick" type="button" aria-label="Quick keys" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M13 3.5L5.5 13.5H11l-1 7 7.5-10H12z"></path>
+        </svg>
+      </button>
+      <div class="key-keys">
+        <button id="keyEsc" class="key" type="button">Esc</button>
+        <button id="keyTab" class="key" type="button">Tab</button>
+        <button id="keyCtrl" class="key key-mod" type="button" aria-pressed="false">Ctrl</button>
+        <button id="keyAlt" class="key key-mod" type="button" aria-pressed="false">Alt</button>
+        <button id="keyShift" class="key key-mod" type="button" aria-pressed="false" aria-label="Shift">⇧</button>
+        <button id="keyWin" class="key key-mod" type="button" aria-pressed="false">Win</button>
+        <button id="keyLeft" class="key" type="button" aria-label="Left">←</button>
+        <button id="keyUp" class="key" type="button" aria-label="Up">↑</button>
+        <button id="keyDown" class="key" type="button" aria-label="Down">↓</button>
+        <button id="keyRight" class="key" type="button" aria-label="Right">→</button>
+      </div>
+      <button id="keyMore" class="key key-more" type="button" aria-label="More keys" aria-pressed="false">⋯</button>
+    </div>
+    <div id="more" class="more" role="group" aria-label="More keys" hidden>
+      <div class="more-group" role="group" aria-label="Shortcuts">
+        <p class="more-label" aria-hidden="true">Shortcuts</p>
+        <div class="more-row">
+          <button id="chipWinTab" class="more-chip" type="button">Win+Tab</button>
+          <button id="chipWinShiftS" class="more-chip" type="button">Win+Shift+S</button>
+          <button id="chipTask" class="more-chip" type="button">Task Manager</button>
+        </div>
+      </div>
+      <div class="more-group" role="group" aria-label="Keys">
+        <p class="more-label" aria-hidden="true">Keys</p>
+        <div class="more-keys">
+          <button id="moreHome" class="key" type="button">Home</button>
+          <button id="moreEnd" class="key" type="button">End</button>
+          <button id="morePgUp" class="key" type="button">PgUp</button>
+          <button id="morePgDn" class="key" type="button">PgDn</button>
+          <button id="moreIns" class="key" type="button">Ins</button>
+          <button id="moreDel" class="key" type="button">Del</button>
+          <button id="moreFn" class="key more-fn" type="button" aria-expanded="false" aria-controls="moreFnKeys">F keys</button>
+        </div>
+        <div id="moreFnKeys" class="more-keys more-fn-keys" hidden>
+          <button id="moreF1" class="key" type="button">F1</button>
+          <button id="moreF2" class="key" type="button">F2</button>
+          <button id="moreF3" class="key" type="button">F3</button>
+          <button id="moreF4" class="key" type="button">F4</button>
+          <button id="moreF5" class="key" type="button">F5</button>
+          <button id="moreF6" class="key" type="button">F6</button>
+          <button id="moreF7" class="key" type="button">F7</button>
+          <button id="moreF8" class="key" type="button">F8</button>
+          <button id="moreF9" class="key" type="button">F9</button>
+          <button id="moreF10" class="key" type="button">F10</button>
+          <button id="moreF11" class="key" type="button">F11</button>
+          <button id="moreF12" class="key" type="button">F12</button>
+        </div>
+      </div>
+      <div class="more-group" role="group" aria-label="Typing">
+        <p class="more-label" aria-hidden="true">Typing</p>
+        <div class="more-row">
+          <div class="more-switch" role="group" aria-label="Live or Compose">
+            <button id="typingLive" class="more-mode" type="button" aria-pressed="true">Live</button>
+            <button id="typingCompose" class="more-mode" type="button" aria-pressed="false">Compose</button>
+          </div>
+          <button id="morePaste" class="more-chip" type="button">Paste from phone</button>
+        </div>
+      </div>
+      <div class="more-group" role="group" aria-label="PC">
+        <p class="more-label" aria-hidden="true">PC</p>
+        <div class="more-row">
+          <button id="moreLock" class="more-chip" type="button">Lock PC</button>
+          <button id="moreCad" class="more-chip" type="button" aria-disabled="true">Ctrl+Alt+Del</button>
+        </div>
+      </div>
+    </div>
+    <div id="quick" class="quick" role="group" aria-label="Quick keys" hidden>
+      <button id="chipCopy" class="quick-chip" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="8.5" y="8.5" width="11" height="11" rx="2.5"></rect>
+          <path d="M15.5 8.5V7A2.5 2.5 0 0 0 13 4.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"></path>
+        </svg>
+        <span>Copy</span>
+      </button>
+      <button id="chipPaste" class="quick-chip" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 5H8a2.5 2.5 0 0 0-2.5 2.5v10A2.5 2.5 0 0 0 8 20h8a2.5 2.5 0 0 0 2.5-2.5v-10A2.5 2.5 0 0 0 16 5h-1"></path>
+          <rect x="9" y="3" width="6" height="4" rx="1.5"></rect>
+        </svg>
+        <span>Paste</span>
+      </button>
+      <button id="chipUndo" class="quick-chip" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8.5 5l-4 4 4 4"></path>
+          <path d="M4.5 9h9a5.5 5.5 0 0 1 0 11H10"></path>
+        </svg>
+        <span>Undo</span>
+      </button>
+      <button id="chipWinD" class="quick-chip" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.25" y="4.75" width="17.5" height="11.5" rx="1.75"></rect>
+          <path d="M12 16.25v3.5"></path>
+          <path d="M8.5 19.75h7"></path>
+        </svg>
+        <span>Desktop</span>
+      </button>
+    </div>
+    <div id="composeBar" class="compose-bar" hidden>
+      <textarea id="composeLine" class="compose-line" aria-label="Compose" placeholder="Type here, then Enter" enterkeyhint="send" rows="1"></textarea>
+      <button id="composeSend" class="compose-send" type="button">Send</button>
+      <button id="composeEnter" class="compose-send" type="button">Send ⏎</button>
+    </div>
+    <div id="dock" class="dock" hidden>
+      <button id="dockKeys" class="dock-icon dock-keys" type="button" aria-label="Keyboard">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="6.5" width="18" height="11" rx="2"></rect>
+          <path d="M6.5 10h1M9.5 10h1M12.5 10h1M15.5 10h1M8 14h8"></path>
+        </svg>
+      </button>
+      <div class="dock-modes">
+        <button id="modePad" class="dock-mode" type="button" aria-pressed="true">Pad</button>
+        <button id="modeTouch" class="dock-mode" type="button" aria-pressed="false">Touch</button>
+      </div>
+      <button id="dockQuick" class="dock-icon" type="button" aria-label="Quick keys" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M13 3.5L5.5 13.5H11l-1 7 7.5-10H12z"></path>
+        </svg>
+      </button>
+      <button id="dockZoom" class="dock-icon" type="button" aria-label="Zoom in">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14 5h5v5M19 5l-5.5 5.5M10 19H5v-5M5 19l5.5-5.5"></path>
+        </svg>
+      </button>
+      <button id="dockMore" class="dock-icon dock-more" type="button" aria-label="More keys" aria-pressed="false">⋯</button>
+    </div>
+  </section>
+
+  <section id="scanner" class="screen scanner" hidden>
+    <video id="scanVideo" class="scan-video" playsinline muted></video>
+    <div class="frame" aria-hidden="true"></div>
+    <p id="scanMsg" class="scan-msg" aria-live="polite"></p>
+    <button id="scanCancel" class="ghost" type="button">Cancel</button>
+  </section>
+
+  <dialog id="sheet" class="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-body">
+      <div class="sheet-top">
+        <h2 id="sheetTitle" class="brand">Picture</h2>
+        <p id="sheetBuild" class="build"></p>
+      </div>
+      <dl id="sheetRows" class="facts"></dl>
+      <div id="awayModes" class="more-row sheet-modes" hidden>
+        <div class="more-switch" role="group" aria-label="Picture quality">
+          <button id="modeSaver" class="more-mode" type="button" aria-pressed="false">Saver</button>
+          <button id="modeNormal" class="more-mode" type="button" aria-pressed="false">Normal</button>
+          <button id="modeFull" class="more-mode" type="button" aria-pressed="false">Full</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="sheetClose" class="cta" type="button">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="ask" class="ask" aria-labelledby="askWords">
+    <p id="askWords" class="ask-words"></p>
+    <div class="ask-buttons">
+      <button id="askNo" class="ghost" type="button">Cancel</button>
+      <button id="askYes" class="cta" type="button"></button>
+    </div>
+  </dialog>
+
+  <details id="panel" class="panel" hidden>
+    <summary>Test</summary>
+    <div class="panel-keys">
+      <button type="button" data-test="drop 5">drop 5</button>
+      <button type="button" data-test="drop 19">drop 19</button>
+      <button type="button" data-test="drop 25">drop 25</button>
+      <button type="button" data-test="lock on">lock on</button>
+      <button type="button" data-test="lock off">lock off</button>
+      <button type="button" data-test="stop">stop</button>
+      <button type="button" data-test="quit">quit</button>
+    </div>
+    <div id="panelControl" class="panel-keys">
+      <button type="button" data-command="allow on">allow on</button>
+      <button type="button" data-command="allow off">allow off</button>
+      <button type="button" data-command="control stop">control stop</button>
+      <button type="button" data-command="hotkey taken">hotkey taken</button>
+      <button type="button" data-command="hotkey free">hotkey free</button>
+      <button type="button" data-command="secure on">secure on</button>
+      <button type="button" data-command="secure off">secure off</button>
+      <button type="button" data-command="front normal">front normal</button>
+      <button type="button" data-command="front admin">front admin</button>
+      <button type="button" data-command="front none">front none</button>
+      <button type="button" data-command="chaos 10 10 10">chaos 10 10 10</button>
+      <button type="button" data-command="chaos off">chaos off</button>
+      <button type="button" data-command="bond reset">bond reset</button>
+      <button type="button" data-command="bond matches">bond matches</button>
+      <button type="button" data-command="bond no">bond no</button>
+      <button type="button" data-command="desktop prompt">desktop prompt</button>
+      <button type="button" data-command="desktop lock">desktop lock</button>
+      <button type="button" data-command="desktop signin">desktop signin</button>
+      <button type="button" data-command="desktop normal">desktop normal</button>
+      <button type="button" data-command="ask yes">ask yes</button>
+      <button type="button" data-command="ask no">ask no</button>
+      <button type="button" data-command="face gone">face gone</button>
+      <button type="button" data-command="face sleep">face sleep</button>
+      <button type="button" data-command="wake now">wake now</button>
+      <button type="button" data-command="reach normal">reach normal</button>
+      <button type="button" data-command="reach full">reach full</button>
+      <button type="button" data-command="pause old">pause old</button>
+      <button type="button" data-command="pause new">pause new</button>
+      <button type="button" data-command="move fail input">move fail input</button>
+      <button type="button" data-command="move fail capture">move fail capture</button>
+      <button type="button" data-command="move ok">move ok</button>
+      <button type="button" data-command="stopkey secure none">stopkey secure none</button>
+      <button type="button" data-command="stopkey secure ok">stopkey secure ok</button>
+      <button type="button" data-command="stopkey heard">stopkey heard</button>
+      <button type="button" data-command="face close">face close</button>
+    </div>
+  </details>
+
+  <p id="announce" class="sr" aria-live="polite"></p>
+</body>
+</html>

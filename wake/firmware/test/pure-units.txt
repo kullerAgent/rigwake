@@ -1,0 +1,22 @@
+# Pure units from wake/firmware/rigwake/src, one .cpp per line.
+# wake/tools/test-fw.ps1 compiles these into the PC tests.
+Text.cpp
+Types.cpp
+Signer.cpp
+Json.cpp
+CommandParser.cpp
+NonceCache.cpp
+CommandGate.cpp
+StatusMessage.cpp
+ProbeVerdict.cpp
+Budget.cpp
+Controller.cpp
+PairingCode.cpp
+NtfyEvent.cpp
+Parse.cpp
+NtfyWire.cpp
+LineReader.cpp
+Backoff.cpp
+ProbePlan.cpp
+ConsoleCommand.cpp
+SelfTest.cpp

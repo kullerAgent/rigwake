@@ -1,0 +1,113 @@
+show live | translate(0px, 0px) scale(1) | at 0px 0px 800px 360px | glide no | quiet no | captures 0 | stopped 0
+video 1280 by 720 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 0 | stopped 0
+3000 ms on | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet yes | captures 0 | stopped 0
+pointerdown 1 400,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet yes | captures 1 | stopped 0
+pointerup 1 400,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 1 | stopped 0
+pointerdown 1 402,181 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 2 | stopped 0
+pointerup 1 402,181 | translate(-322px, -181px) scale(2) | at 80px 0px 640px 360px | glide yes | quiet no | captures 2 | stopped 0
+transitionend opacity | translate(-322px, -181px) scale(2) | at 80px 0px 640px 360px | glide yes | quiet no | captures 2 | stopped 0
+transitionend transform | translate(-322px, -181px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 2 | stopped 0
+pointerdown 1 300,100 | translate(-322px, -181px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 3 | stopped 0
+pointerup 1 300,100 | translate(-322px, -181px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 3 | stopped 0
+pointerdown 1 300,100 | translate(-322px, -181px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 4 | stopped 0
+pointerup 1 300,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide yes | quiet no | captures 4 | stopped 0
+pointerdown 1 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 5 | stopped 0
+pointerup 1 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 5 | stopped 0
+pointerdown 1 160,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 6 | stopped 0
+pointerup 1 160,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 6 | stopped 0
+pointerdown 1 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 7 | stopped 0
+pointerup 1 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 7 | stopped 0
+pointerdown 1 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 8 | stopped 0
+pointerup 1 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 8 | stopped 0
+3000 ms on | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet yes | captures 8 | stopped 0
+pointerdown 1 400,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet yes | captures 9 | stopped 0
+pointermove 1 500,250 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet yes | captures 9 | stopped 0
+pointerup 1 500,250 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet yes | captures 9 | stopped 0
+pointerdown 1 400,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet yes | captures 10 | stopped 0
+pointerup 1 400,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 10 | stopped 0
+pointerdown 1 402,181 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 11 | stopped 0
+pointerup 1 402,181 | translate(-322px, -181px) scale(2) | at 80px 0px 640px 360px | glide yes | quiet no | captures 11 | stopped 0
+pointerdown 1 400,180 | translate(-322px, -181px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 12 | stopped 0
+pointermove 1 404,180 | translate(-322px, -181px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 12 | stopped 0
+pointermove 1 430,180 | translate(-296px, -181px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 12 | stopped 0
+pointermove 1 430,150 | translate(-296px, -211px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 12 | stopped 0
+pointermove 1 2000,150 | translate(-80px, -211px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 12 | stopped 0
+pointermove 1 2000,-2000 | translate(-80px, -360px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 12 | stopped 0
+pointerup 1 2000,-2000 | translate(-80px, -360px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 12 | stopped 0
+pointerdown 1 2000,-2000 | translate(-80px, -360px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 13 | stopped 0
+pointerup 1 2000,-2000 | translate(-80px, -360px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 13 | stopped 0
+pointerdown 1 400,180 | translate(-80px, -360px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 14 | stopped 0
+pointermove 1 409,180 | translate(-80px, -360px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 14 | stopped 0
+pointerup 1 409,180 | translate(-80px, -360px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 14 | stopped 0
+pointerdown 1 400,180 | translate(-80px, -360px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 15 | stopped 0
+pointermove 1 409,180 | translate(-80px, -360px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 15 | stopped 0
+pointerup 1 409,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide yes | quiet no | captures 15 | stopped 0
+pointerdown 1 400,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 16 | stopped 0
+pointermove 1 411,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 16 | stopped 0
+pointerup 1 411,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 16 | stopped 0
+pointerdown 1 400,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 17 | stopped 0
+pointermove 1 411,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 17 | stopped 0
+pointerup 1 411,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 17 | stopped 0
+pointerdown 1 400,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 18 | stopped 0
+pointerup 1 400,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 18 | stopped 0
+pointerdown 1 400,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 19 | stopped 0
+pointerup 1 400,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 19 | stopped 0
+pointerdown 1 350,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 20 | stopped 0
+pointerdown 2 450,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 21 | stopped 0
+pointermove 1 300,180 | translate(-185px, -90px) scale(1.5) | at 80px 0px 640px 360px | glide no | quiet no | captures 21 | stopped 0
+pointermove 2 500,180 | translate(-320px, -180px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 21 | stopped 0
+pointerup 1 300,180 | translate(-320px, -180px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 21 | stopped 0
+pointerup 2 500,180 | translate(-320px, -180px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 21 | stopped 0
+pointerdown 1 500,180 | translate(-320px, -180px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 22 | stopped 0
+pointerup 1 500,180 | translate(-320px, -180px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 22 | stopped 0
+pointerdown 1 390,180 | translate(-320px, -180px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 23 | stopped 0
+pointerdown 2 410,180 | translate(-320px, -180px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 24 | stopped 0
+pointermove 1 0,180 | translate(-1155px, -540px) scale(4) | at 80px 0px 640px 360px | glide no | quiet no | captures 24 | stopped 0
+pointermove 2 800,180 | translate(-960px, -540px) scale(4) | at 80px 0px 640px 360px | glide no | quiet no | captures 24 | stopped 0
+pointermove 1 390,180 | translate(-141px, -189px) scale(2.05) | at 80px 0px 640px 360px | glide no | quiet no | captures 24 | stopped 0
+pointermove 2 410,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 24 | stopped 0
+pointerup 1 390,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 24 | stopped 0
+pointerup 2 410,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 24 | stopped 0
+pointerdown 1 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 25 | stopped 0
+pointerup 1 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 25 | stopped 0
+pointerdown 1 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 26 | stopped 0
+pointercancel 1 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 26 | stopped 0
+pointerdown 1 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 27 | stopped 0
+pointerup 1 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 27 | stopped 0
+pointerdown 1 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 28 | stopped 0
+pointerup 1 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 28 | stopped 0
+pointerdown 1 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 29 | stopped 0
+lostpointercapture 1 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 29 | stopped 0
+pointerdown 1 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 30 | stopped 0
+pointerup 1 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 30 | stopped 0
+3000 ms on | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet yes | captures 30 | stopped 0
+pointerdown 1 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet yes | captures 31 | stopped 0
+pointercancel 1 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet yes | captures 31 | stopped 0
+pointercancel 7 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet yes | captures 31 | stopped 0
+pointerup 7 100,100 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet yes | captures 31 | stopped 0
+pointerdown 1 780,20 on close | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet yes | captures 31 | stopped 0
+pointerup 1 780,20 on close | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet yes | captures 31 | stopped 0
+pointerdown 1 780,20 on close | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet yes | captures 31 | stopped 0
+pointerup 1 780,20 on close | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet yes | captures 31 | stopped 0
+pointerdown 1 400,180 mouse 2 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet yes | captures 31 | stopped 0
+pointerup 1 400,180 mouse 2 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet yes | captures 31 | stopped 0
+pointerdown 1 400,180 mouse 0 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet yes | captures 32 | stopped 0
+pointerup 1 400,180 mouse 0 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 32 | stopped 0
+contextmenu | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 32 | stopped 1
+wheel -346.57359 | translate(-320px, -180px) scale(2) | at 80px 0px 640px 360px | glide no | quiet no | captures 32 | stopped 2
+wheel 69.314718 ctrl | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 32 | stopped 3
+show locked | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 32 | stopped 3
+pointerdown 1 400,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 33 | stopped 3
+pointerup 1 400,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 33 | stopped 3
+pointerdown 1 400,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 34 | stopped 3
+pointerup 1 400,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 34 | stopped 3
+pointerdown 1 350,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 35 | stopped 3
+pointerdown 2 450,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 36 | stopped 3
+pointermove 1 300,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 36 | stopped 3
+pointermove 2 500,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 36 | stopped 3
+pointerup 1 300,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 36 | stopped 3
+pointerup 2 500,180 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 36 | stopped 3
+wheel -346.57359 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 36 | stopped 4
+show asking | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 36 | stopped 4
+wheel -346.57359 | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 36 | stopped 5
+3000 ms on | translate(0px, 0px) scale(1) | at 80px 0px 640px 360px | glide no | quiet no | captures 36 | stopped 5

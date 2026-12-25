@@ -1,0 +1,1890 @@
+/* RigWake Screen: the Screen view, in the app's "Pilot Light" look. A warm graphite instrument
+   with one light whose colour is the state; the picture itself sits edge to edge on black.
+   It carries its own copy of the app's colour, type and easing tokens for now.
+   Motion moves only transform and opacity. */
+
+@font-face {
+  font-family: 'Doto';
+  src: url('fonts/doto.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Martian Mono';
+  src: url('fonts/martian-mono.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  --bg: oklch(0.16 0.006 75);
+  --surface: oklch(0.22 0.008 75);
+  --surface-hi: oklch(0.28 0.009 75);
+  --line: oklch(0.32 0.008 75);
+  --ink: oklch(0.94 0.012 85);
+  --ink-dim: oklch(0.72 0.012 80);
+
+  --phosphor: oklch(0.86 0.16 145);
+  --amber: oklch(0.82 0.14 75);
+  --moon: oklch(0.78 0.05 250);
+  --graphite: oklch(0.62 0.01 75);
+  --ember: oklch(0.72 0.15 45);
+  --signal: oklch(0.66 0.2 28);
+
+  /* The state's light; set per state below. */
+  --c: var(--graphite);
+  --title: var(--ink);
+
+  /* The ground under anything that lies over the picture: dark, and a little see-through. */
+  --ground: oklch(0.14 0.006 75 / 0.74);
+  --ground-line: oklch(0.98 0.01 85 / 0.14);
+
+  /* Our own damped spring (about 9% overshoot); use over 550-700 ms. */
+  --spring: linear(0, 0.060 4.2%, 0.204 8.3%, 0.384 12.5%, 0.568 16.7%, 0.734 20.8%, 0.870 25%, 0.970 29.2%, 1.038 33.3%, 1.077 37.5%, 1.093 41.7%, 1.093 45.8%, 1.083 50%, 1.067 54.2%, 1.049 58.3%, 1.032 62.5%, 1.018 66.7%, 1.007 70.8%, 0.999 75%, 0.994 79.2%, 0.992 83.3%, 0.991 87.5%, 0.992 91.7%, 0.993 95.8%, 1);
+  --out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  --display: 'Doto', ui-monospace, monospace;
+  --mono: 'Martian Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+  color-scheme: dark;
+}
+
+/* data-state on <html> is the view's name. Not paired and Ready keep the graphite. */
+[data-state='live'] { --c: var(--phosphor); --title: var(--phosphor); }
+[data-state='asking'],
+[data-state='linking'],
+[data-state='stalled'],
+[data-state='resuming'],
+[data-state='pairing'],
+[data-state='code'] { --c: var(--amber); --title: var(--amber); }
+[data-state='locked'],
+[data-state='nosignal'] { --c: var(--moon); --title: var(--moon); }
+[data-state='ended'] { --c: var(--ember); --title: var(--ember); }
+[data-state='error'] { --c: var(--signal); --title: var(--signal); }
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+/* The page never scrolls or zooms by itself: the picture has its own gestures, and a card that
+   is too tall for the phone scrolls inside itself. pan-y leaves the browser no pinch. */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: pan-y;
+}
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Ambient glow behind a card: one layer per light, crossfaded by opacity ---- */
+
+.glow {
+  position: fixed;
+  inset: -12%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.g {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 140vmax;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, color-mix(in oklch, var(--x) 22%, transparent), transparent 72%);
+  opacity: 0;
+  transition: opacity 1.4s var(--out-quart);
+}
+
+.g-ember { --x: var(--ember); }
+.g-red { --x: var(--signal); }
+
+[data-state='ended'] .g-ember,
+[data-state='error'] .g-red { opacity: 1; }
+
+/* ---- Shared bits ---- */
+
+.screen {
+  padding:
+    max(env(safe-area-inset-top), 1.25rem)
+    max(env(safe-area-inset-right), 1.5rem)
+    max(env(safe-area-inset-bottom), 1.5rem)
+    max(env(safe-area-inset-left), 1.5rem);
+}
+
+.brand {
+  margin: 0;
+  padding: 0.75rem 0;
+  color: var(--ink-dim);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  color: var(--title);
+  font-family: var(--display);
+  font-size: clamp(3.5rem, 19vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.title.long { font-size: clamp(2.25rem, 11vw, 3.25rem); }
+
+.lead {
+  max-width: 34ch;
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  text-wrap: pretty;
+}
+
+.detail {
+  max-width: 44ch;
+  margin: 0.875rem 0 0;
+  color: var(--ink-dim);
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  text-wrap: pretty;
+}
+
+.cta,
+.ghost {
+  min-height: 3.5rem;
+  padding: 0 1.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: scale 600ms var(--spring);
+}
+
+.cta {
+  border: 0;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.ghost {
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+a.ghost {
+  display: grid;
+  place-items: center;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.cta:active,
+.ghost:active {
+  scale: 0.97;
+  transition: scale 90ms var(--out-quart);
+}
+
+.actions {
+  display: grid;
+  gap: 0.625rem;
+}
+
+/* ---- The card: Not paired, Ready, Ended, Error ---- */
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas: 'top' 'status' 'middle' 'actions';
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.top { grid-area: top; }
+
+/* The page's build, small and quiet, at the end of the card's first line and of the sheet's. On a
+   phone 360 px wide it just fits beside the brand; on a narrower one it goes under it. */
+.top,
+.sheet-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 0.5rem;
+}
+
+.build {
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: 0.625rem;
+}
+
+/* The brand line is the way back to the wake screen. */
+a.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+/* The pilot light: a small dot that always shows the state's colour. */
+a.brand::before {
+  content: '';
+  width: 0.4375rem;
+  height: 0.4375rem;
+  margin-right: 0.75rem;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 10px var(--c);
+}
+
+.brand-page::before {
+  content: '/';
+  margin: 0 0.75em;
+  opacity: 0.5;
+}
+
+.status {
+  grid-area: status;
+  margin-top: clamp(1.5rem, 6vh, 3.5rem);
+}
+
+.middle {
+  grid-area: middle;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 1.5rem;
+}
+
+.actions { grid-area: actions; }
+
+/* What went wrong with a scan, right above the buttons. It takes no room while it is empty. */
+.msg {
+  max-width: none;
+  margin: 0;
+  color: var(--ink);
+}
+
+.msg:not(:empty) { margin-bottom: 0.875rem; }
+
+.steps {
+  margin: 1.5rem 0 1rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  color: var(--ink-dim);
+  font-size: 0.8125rem;
+}
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  padding: 0.5rem 0;
+  border-top: 1px solid color-mix(in oklch, var(--line) 60%, transparent);
+}
+
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  color: var(--amber);
+}
+
+.steps b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Finishing a pairing (stage 2): the code to compare with the PC's, in large digits between the
+   two lines of its step, and the bond's own buttons, one column at the card's foot. Cancel has
+   the last row alone until the phone's question. At the question No has that same row, and Yes,
+   finish a row of its own above it: Yes, finish never comes up where Cancel was, so a tap meant
+   for Cancel that lands as the question appears says No, and No stores nothing. */
+.bond-code {
+  margin: 1rem 0 0;
+  color: var(--ink);
+  font-size: clamp(2.5rem, 13vw, 3.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.bond-buttons {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem;
+}
+
+/* Ready: one big button, matte graphite and lit from above, inside a ring that breathes. */
+.dial {
+  --size: min(64vw, 16.5rem, 38dvh);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  aspect-ratio: 1;
+  margin: auto;
+}
+
+/* The ring is only drawn: it lies over the button's square and must never take its taps. */
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.track {
+  fill: none;
+  stroke: color-mix(in oklch, var(--ink-dim) 45%, var(--line));
+  stroke-width: 1.1;
+}
+
+.power {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  width: 68%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(130% 120% at 50% 0%, var(--surface-hi), var(--surface) 55%, oklch(0.19 0.007 75));
+  box-shadow:
+    inset 0 1px 0 oklch(0.98 0.01 85 / 0.14),
+    inset 0 -16px 30px oklch(0.1 0.006 75 / 0.55),
+    0 0 0 1px oklch(0.98 0.01 85 / 0.05),
+    0 28px 50px -18px oklch(0.06 0.005 75 / 0.95);
+  touch-action: manipulation;
+  transition: scale 650ms var(--spring);
+}
+
+.power:active {
+  scale: 0.94;
+  transition: scale 90ms var(--out-quart);
+}
+
+.glyph {
+  width: 2.5rem;
+  height: 2.5rem;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.power-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* A phone on its side: the words on the left, what to press on the right. */
+@media (orientation: landscape) and (max-height: 34rem) {
+  .card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: 'top middle' 'status middle' 'status actions';
+    column-gap: 2.5rem;
+  }
+
+  .status { margin-top: 0.5rem; }
+  .title { font-size: clamp(2.75rem, 18vh, 4.5rem); }
+  .title.long { font-size: clamp(2rem, 12vh, 2.75rem); }
+  .steps { margin-top: 0; }
+  .dial { --size: min(40vw, 16.5rem, 62dvh); }
+}
+
+/* ---- The stage: the picture, edge to edge on black ---- */
+
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: #000;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* The state's light, pooled behind the words while there is no picture to see. */
+.stage::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 130vmin;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, color-mix(in oklch, var(--c) 15%, transparent), transparent 72%);
+  pointer-events: none;
+  transition: opacity 700ms var(--out-quart);
+}
+
+.stage.seen::before { opacity: 0; }
+
+/* The picture element carries the fit box and the zoom; the video and the pointer layer are
+   both inside it, so the pointer moves and scales with the zoom by itself.
+   Unseen, it is one step short of clear (at most 1 of 255 on black) and not at 0. Chrome
+   leaves a fully clear layer out of its drawing, and whether it still reports that layer's
+   frames as shown hasn't been tried: this way the video is drawn from the first frame on. */
+.picture {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+  opacity: 0.004;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 300ms var(--out-quart);
+}
+
+.stage.seen .picture { opacity: 1; }
+
+/* A double-tap eases to its zoom; a pinch or a drag follows the fingers with no easing. */
+.picture.glide {
+  transition:
+    opacity 300ms var(--out-quart),
+    transform 320ms var(--out-expo);
+}
+
+/* Stalled and Resuming: the last frame, dimmed but still recognisable. */
+.stage.seen.dim .picture { opacity: 0.38; }
+
+.pc-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  background: #000;
+}
+
+.pointer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+/* The words over the stage, in the middle, under the state's light. */
+.note {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.125rem;
+  padding:
+    max(env(safe-area-inset-top), 4rem)
+    max(env(safe-area-inset-right), 1.5rem)
+    max(env(safe-area-inset-bottom), 4rem)
+    max(env(safe-area-inset-left), 1.5rem);
+  text-align: center;
+  pointer-events: none;
+}
+
+.note-light {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 14px var(--c);
+}
+
+.stage-words {
+  max-width: 20ch;
+  margin: 0;
+  color: var(--title);
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 7vmin, 2.75rem);
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 1px 14px oklch(0 0 0 / 0.9);
+  text-wrap: balance;
+}
+
+.stage-words.long {
+  max-width: 26ch;
+  font-size: clamp(1.25rem, 5vmin, 1.75rem);
+  line-height: 1.1;
+}
+
+/* Unlock, under the Locked view's words: the card's main button. The words' layer takes no touches,
+   so the button takes its own. Greyed while the PC is asked. */
+.unlock {
+  min-width: 11rem;
+  margin-top: 0.75rem;
+  pointer-events: auto;
+}
+
+.unlock:disabled { opacity: 0.4; cursor: default; }
+
+/* The pill and the close button: quiet, small, readable over any picture, clear of the cut-outs. */
+.tool {
+  position: absolute;
+  z-index: 2;
+  top: max(env(safe-area-inset-top), 0.5rem);
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  transition: opacity 400ms var(--out-quart);
+}
+
+.tool:focus-visible {
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px oklch(0.1 0.005 75 / 0.85);
+}
+
+/* Over a live picture they fade after 3 s, and a faded one takes no tap: the tap brings them
+   back instead. One that the keyboard has reached stays in sight. */
+.stage.quiet .tool {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage.quiet .tool:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pill {
+  left: max(env(safe-area-inset-left), 0.75rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  /* It stops short of the close button on a narrow phone. */
+  max-width: calc(100% - 3.5rem - max(env(safe-area-inset-left), 0.75rem) - max(env(safe-area-inset-right), 0.75rem));
+  border-radius: 999px;
+}
+
+/* The pill tells of the picture. Where there is none to see (locked, no signal), it isn't drawn. */
+.stage:not(.seen) .pill { display: none; }
+
+.pill-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pill-face {
+  display: flex;
+  align-items: center;
+  height: 2rem;
+  padding: 0 0.875rem 0 0.75rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1px var(--ground-line);
+  font-size: 0.6875rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* The pilot light again: live is phosphor, a stall is amber. */
+.pill-face::before {
+  content: '';
+  flex: none;
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-right: 0.625rem;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+}
+
+/* The HDR note: one small line under the pill, in the pill's colours, for a PC whose monitor is
+   in HDR mode, with the note line's dim light in front. It starts below the row of the pill and the
+   close button, so it is never under either, on a narrow phone and on one on its side; a line too
+   long for the phone wraps. Its type stays smaller than the note line's: at two lines it must end
+   above the label below. It is read, not pressed: a touch on it goes through to the picture. */
+.hdr-note {
+  top: calc(max(env(safe-area-inset-top), 0.5rem) + 2.75rem);
+  left: max(env(safe-area-inset-left), 0.75rem);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  height: auto;
+  max-width: calc(100% - max(env(safe-area-inset-left), 0.75rem) - max(env(safe-area-inset-right), 0.75rem));
+  margin: 0;
+  padding: 0.3125rem 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1px var(--ground-line);
+  font-size: 0.625rem;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  text-align: left;
+  pointer-events: none;
+}
+
+.hdr-note::before { background: var(--ink-dim); }
+
+/* Like the pill it tells of the picture: where there is none to see, it isn't drawn. */
+.stage:not(.seen) .hdr-note { display: none; }
+
+/* Full access: the label of Windows' own screens (a permission prompt, the lock screen, the sign-in
+   screen), in the middle below the row of the pill and the close button. It stays while that screen
+   shows and doesn't fade with the tools. It is read, not pressed: a touch goes to the picture. */
+.desk-label {
+  position: absolute;
+  z-index: 2;
+  top: calc(max(env(safe-area-inset-top), 0.5rem) + 2.75rem);
+  left: 50%;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: 0.375rem 0.875rem;
+  border-radius: 0.875rem;
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1px var(--ground-line);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  text-align: center;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+/* With the HDR note there, one line further down: the two never overlap. */
+.hdr-note:not([hidden]) ~ .desk-label { top: calc(max(env(safe-area-inset-top), 0.5rem) + 5.25rem); }
+
+.close {
+  right: max(env(safe-area-inset-right), 0.75rem);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  border-radius: 50%;
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1px var(--ground-line);
+}
+
+.close:focus-visible { box-shadow: inset 0 0 0 1px var(--ground-line), 0 0 0 5px oklch(0.1 0.005 75 / 0.85); }
+
+.close svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+
+.close:active { scale: 0.94; }
+
+/* ---- Control (stage 2): the tool, the frame, the dots, the note line and the dock ---- */
+
+/* The Control tool: one of stage 1's tools, left of the close button, fading and waking with
+   them. Shown whenever a picture is seen; greyed where a tap can't ask. */
+.ctl-tool {
+  right: calc(max(env(safe-area-inset-right), 0.75rem) + 3.25rem);
+  min-width: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1px var(--ground-line);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.stage:not(.seen) .ctl-tool { display: none; }
+
+.ctl-tool[aria-disabled='true'] { color: var(--ink-dim); opacity: 0.55; }
+
+.ctl-tool.asking { color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber); }
+
+/* While the PC is asked, the tool stays in sight: it shows the wait, and a tap gives it up. */
+.stage.quiet .ctl-tool.asking {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ctl-tool:active { scale: 0.96; }
+
+/* The pill stops short of the Control tool too. */
+.stage:has(.ctl-tool:not([hidden])) .pill {
+  max-width: calc(100% - 3.5rem - 7rem - max(env(safe-area-inset-left), 0.75rem) - max(env(safe-area-inset-right), 0.75rem));
+}
+
+/* With control on or held: the lit chip and the ✕, where the Control tool and the close button were.
+   They don't fade, and nothing covers them: over the dock too, down the right edge on its side. */
+.top-tools {
+  position: absolute;
+  z-index: 4;
+  top: max(env(safe-area-inset-top), 0.5rem);
+  right: max(env(safe-area-inset-right), 0.75rem);
+  display: flex;
+  gap: 0.5rem;
+  touch-action: none;
+}
+
+.top-tools button {
+  height: 2.75rem;
+  border: 0;
+}
+
+.top-tools .close { padding: 0; }
+
+.ctl-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1px var(--amber);
+  color: var(--amber);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.ctl-chip:active { scale: 0.96; }
+
+.chip-light {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber);
+}
+
+/* The chip is wider than the tool by its light: the pill stops short of it. */
+.stage:has(.top-tools:not([hidden])) .pill {
+  max-width: calc(100% - 3.5rem - 8rem - max(env(safe-area-inset-left), 0.75rem) - max(env(safe-area-inset-right), 0.75rem));
+}
+
+/* An away session that won't end with a lock: an open padlock at Control, for as long as that holds
+   (the stage's stays-open). In the lit chip it takes the light's place. A mark, not a button. */
+.lock-mark {
+  display: none;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lock-words { display: none; }
+
+.stage.stays-open .lock-mark,
+.stage.stays-open .lock-words { display: block; }
+
+.stage.stays-open .chip-light { display: none; }
+
+/* Only where a picture is seen: elsewhere the tool isn't drawn. */
+.stage.seen.stays-open .ctl-tool {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+/* The tool is wider by the padlock. The chip has room for it. */
+.stage.stays-open:has(.ctl-tool:not([hidden])) .pill {
+  max-width: calc(100% - 3.5rem - 8.375rem - max(env(safe-area-inset-left), 0.75rem) - max(env(safe-area-inset-right), 0.75rem));
+}
+
+/* The frame: 3 px at the stage's edge, over the picture and under the dock. Amber while input
+   goes to the PC, grey while it is held. It takes no touches. */
+.ctl-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  box-shadow: inset 0 0 0 3px var(--amber);
+  pointer-events: none;
+}
+
+.ctl-frame.held { box-shadow: inset 0 0 0 3px var(--graphite); }
+
+/* The long press's dots: twelve round the pointer or the finger, a dim set and a lit one that shows
+   dot by dot, clockwise from the top. The page sets where, the wait and the time they take, on the
+   element; its parts inherit the two times. Outside an animation every part is unseen. */
+@property --hold-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.hold-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -1.125rem 0 0 -1.125rem;
+  forced-color-adjust: none;
+  pointer-events: none;
+}
+
+/* Round a finger, larger: the fingertip would hide the small one. */
+.hold-ring.at-finger {
+  width: 3rem;
+  height: 3rem;
+  margin: -1.5rem 0 0 -1.5rem;
+}
+
+.hold-ring > * {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.hold-ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* A dash of no length with round ends is a dot: one for each of the circle's twelve units. */
+.hold-ring circle {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 4;
+  stroke-dasharray: 0 1;
+  stroke-linecap: round;
+  rotate: -90deg;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 0 2px oklch(0 0 0 / 0.8));
+}
+
+.hold-ring.drawing .hold-dim {
+  animation-name: hold-dim;
+  animation-delay: inherit;
+  animation-duration: inherit;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+/* The mask opens a twelfth at a time, from halfway before the first dot. */
+.hold-ring.drawing .hold-lit {
+  mask: conic-gradient(from -15deg, #000 var(--hold-angle), transparent 0);
+  animation-name: hold-light;
+  animation-delay: inherit;
+  animation-duration: inherit;
+  animation-timing-function: steps(12);
+  animation-fill-mode: both;
+}
+
+.hold-wave {
+  border: 1.5px solid var(--amber);
+  border-radius: 50%;
+  box-shadow: 0 0 3px oklch(0 0 0 / 0.6);
+}
+
+.hold-ring .hold-spot {
+  inset: calc(50% - 0.3125rem);
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 3px oklch(0 0 0 / 0.8);
+}
+
+/* The hold took: the dots pull in, a thin ring grows, a filled dot pops, and all of it fades. The
+   page takes the element away after the same 400 ms. */
+.hold-ring.taken .hold-lit { animation: hold-pull 400ms var(--out-quart) both; }
+
+.hold-ring.taken .hold-wave { animation: hold-wave 400ms var(--out-quart) both; }
+
+.hold-ring.taken .hold-spot { animation: hold-pop 400ms var(--out-quart) both; }
+
+/* The notes: one slim line across the phone, above whatever is at the bottom, and the lock line in a
+   line of its own above it. The page lifts the two together. */
+.note-stack {
+  position: absolute;
+  z-index: 2;
+  left: max(env(safe-area-inset-left), 0.75rem);
+  right: max(env(safe-area-inset-right), 0.75rem);
+  bottom: max(env(safe-area-inset-bottom), 0.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  max-width: 32rem;
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+/* A line: a small light, then the words, which wrap beside it. Read out by a screen reader. The type
+   is set a little tight, so the longest note is three lines on a phone 360 px wide. */
+.ctl-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0.375rem 0.625rem;
+  border-radius: 0.875rem;
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1px var(--ground-line);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-align: left;
+  pointer-events: none;
+}
+
+/* An empty line stays in the page for the screen reader, unseen and out of the stack's flow. */
+.ctl-note:empty {
+  position: absolute;
+  opacity: 0;
+}
+
+/* The light, level with the middle of the first line. Amber for a fault, a refusal or a warning; dim
+   for plain information. */
+.ctl-note::before,
+.hdr-note::before {
+  content: '';
+  flex: none;
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-top: calc((1lh - 0.375rem) / 2);
+  border-radius: 50%;
+}
+
+.ctl-note::before {
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber);
+}
+
+.ctl-note[data-tone='info']::before {
+  background: var(--ink-dim);
+  box-shadow: none;
+}
+
+/* Stage 3: the away code's keypad, in the middle of the stage. Ten keys and a delete, three a row. */
+.keypad {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  padding:
+    max(env(safe-area-inset-top), 3.5rem)
+    max(env(safe-area-inset-right), 1rem)
+    max(env(safe-area-inset-bottom), 1rem)
+    max(env(safe-area-inset-left), 1rem);
+  text-align: center;
+}
+
+.keypad[hidden] { display: none; }
+
+.keypad-words {
+  margin: 0;
+  color: var(--title);
+  font-family: var(--display);
+  font-size: clamp(1.125rem, 4.5vmin, 1.5rem);
+  font-weight: 800;
+}
+
+.keypad-dots {
+  margin: 0;
+  color: var(--amber);
+  font-size: 1.25rem;
+  letter-spacing: 0.5rem;
+}
+
+.keypad-note {
+  min-height: 1.2em;
+  margin: 0;
+  color: var(--signal);
+  font-size: 0.8125rem;
+}
+
+.keypad-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 4rem);
+  gap: 0.5rem;
+}
+
+.keypad-key {
+  height: min(3.5rem, 9dvh);
+  border: 0;
+  border-radius: 0.875rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.375rem;
+  touch-action: manipulation;
+}
+
+.keypad-key:active { background: var(--surface-hi); scale: 0.94; }
+
+.keypad-key:disabled { opacity: 0.4; }
+
+/* 0 sits under 8, with delete beside it. */
+.keypad-key[data-digit='0'] { grid-column: 2; }
+
+/* The dock, with control on or held: along the bottom in portrait, down the right edge in
+   landscape with the keyboard's button lowest. 56 px. */
+.dock {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 0.25rem;
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1px var(--ground-line);
+  touch-action: none;
+}
+
+.dock button {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background: none;
+  font-size: 0.6875rem;
+}
+
+.dock button:active { scale: 0.94; }
+
+.dock button:disabled { opacity: 0.35; cursor: default; }
+
+.dock-icon svg,
+.key-quick svg,
+.quick-chip svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dock-modes {
+  display: flex;
+  padding: 0.1875rem;
+  border-radius: 1rem;
+  box-shadow: inset 0 0 0 1px var(--ground-line);
+}
+
+.dock-mode[aria-pressed='true'] { background: var(--surface-hi); color: var(--amber); }
+
+/* Quick and ⋯ while their own is open: lit as the switch's mode is. */
+.dock-icon[aria-pressed='true'],
+.key[aria-pressed='true']:not(.key-mod) { background: var(--surface-hi); color: var(--amber); }
+
+.dock-icon[aria-pressed='true'] svg,
+.key-quick[aria-pressed='true'] svg { stroke: var(--amber); }
+
+.dock .dock-more { font-size: 1.125rem; }
+
+@media (orientation: portrait) {
+  .dock {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(3.5rem + env(safe-area-inset-bottom));
+    padding: 0 max(env(safe-area-inset-right), 0.5rem) env(safe-area-inset-bottom) max(env(safe-area-inset-left), 0.5rem);
+  }
+
+  .stage:has(.dock:not([hidden])) .note-stack { bottom: calc(3.5rem + env(safe-area-inset-bottom) + 0.5rem); }
+}
+
+@media (orientation: landscape) {
+  .dock {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: calc(3.5rem + env(safe-area-inset-right));
+    flex-direction: column-reverse;
+    /* The ✕ lies over its top end: the dock's own buttons start below it. */
+    padding: calc(max(env(safe-area-inset-top), 0.5rem) + 3rem) env(safe-area-inset-right) max(env(safe-area-inset-bottom), 0.5rem) 0;
+  }
+
+  .dock-modes { flex-direction: column; }
+
+  .dock button { padding: 0; }
+
+  /* The notes end short of the dock. */
+  .stage:has(.dock:not([hidden])) .note-stack { right: calc(3.5rem + env(safe-area-inset-right) + 0.75rem); }
+}
+
+/* On its side and too low for the five buttons under the ✕ (Chrome's own bar is there): the chip and
+   the ✕ move left of the dock, and the dock has its whole height again. */
+@media (orientation: landscape) and (max-height: 22rem) {
+  .top-tools { right: calc(3.5rem + env(safe-area-inset-right) + 0.5rem); }
+
+  .dock { padding-top: max(env(safe-area-inset-top), 0.5rem); }
+
+  .stage:has(.top-tools:not([hidden])) .pill {
+    max-width: calc(100% - 3.5rem - 11.5rem - max(env(safe-area-inset-left), 0.75rem) - env(safe-area-inset-right));
+  }
+}
+
+/* The hidden box the phone's keyboard types into: 1 x 1 px at the stage's top left, so Chrome has
+   no reason to slide the page up to show it, and clear. 16 px type, so Chrome doesn't zoom in. */
+.typed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  color: transparent;
+  background: transparent;
+  caret-color: transparent;
+  font-size: 16px;
+  resize: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The key row, with the keyboard or the ⋯ panel open: 44 px, keys at least 36 px wide. The keys
+   scroll sideways when they don't fit; Quick stays pinned at the start and ⋯ at the end. With the
+   keyboard open the page sets its bottom on the keyboard. */
+.key-row {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  height: 2.75rem;
+  padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1px var(--ground-line);
+  touch-action: none;
+}
+
+.key-keys {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+.key {
+  flex: 1 0 2.25rem;
+  min-width: 2.25rem;
+  margin: 0.25rem 0.125rem;
+  padding: 0 0.375rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: none;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.key:active { background: var(--surface-hi); scale: 0.94; }
+
+/* The two pinned ones are 44 px each way. */
+.key-more,
+.key-quick {
+  flex: 0 0 2.75rem;
+  margin: 0;
+}
+
+.key-quick {
+  display: grid;
+  place-items: center;
+}
+
+/* A modifier armed for one use is outlined; a locked one is filled. */
+.key-mod.armed { color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber); }
+
+.key-mod.locked { color: var(--bg); background: var(--amber); }
+
+@media (orientation: portrait) {
+  /* Above the dock; the note line above both. */
+  .stage:has(.dock:not([hidden])) .key-row { bottom: calc(3.5rem + env(safe-area-inset-bottom)); }
+
+  .stage:has(.dock:not([hidden])):has(.key-row:not([hidden])) .note-stack {
+    bottom: calc(3.5rem + env(safe-area-inset-bottom) + 2.75rem + 0.5rem);
+  }
+
+  /* While the dock shows, its Quick and ⋯ are a row away: the key row doesn't repeat them. Not on its
+     side: there the keyboard covers the dock's Quick, and the row's own is the one in reach. */
+  .stage:has(.dock:not([hidden])) .key-quick,
+  .stage:has(.dock:not([hidden])) .key-more { display: none; }
+
+  /* With those two gone the row's ten keys share it: no scrolling on a 360 px phone. */
+  .stage:has(.dock:not([hidden])) .key-keys .key {
+    flex-basis: 2rem;
+    min-width: 2rem;
+    margin-inline: 0.0625rem;
+    padding-inline: 0.125rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (orientation: landscape) {
+  /* Short of the dock down the right edge. */
+  .stage:has(.dock:not([hidden])) .key-row { right: calc(3.5rem + env(safe-area-inset-right)); }
+
+  .stage:has(.key-row:not([hidden])) .note-stack { bottom: calc(2.75rem + 0.5rem); }
+}
+
+/* The ⋯ panel: a sheet above the key row, not a modal (a modal would take the keyboard away).
+   What lies under it is the keyboard and the Compose bar, whose heights the page sets on it, the
+   dock while the phone is upright, and the key row's 44 px. The note line rises above it. Its top
+   stays 8 px below Control and Close, which lie over it and would take its taps. Too tall for the
+   room, it scrolls inside itself. */
+.more {
+  --dock: 0px;
+  --under: calc(var(--keyboard, 0px) + var(--compose, 0px) + var(--dock) + 2.75rem);
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: var(--under);
+  display: grid;
+  gap: 0.625rem;
+  max-height: min(22rem, 45dvh, calc(100% - var(--under) - max(env(safe-area-inset-top), 0.5rem) - 2.75rem - 0.5rem));
+  padding: 0.5rem max(env(safe-area-inset-right), 0.5rem) 0.5rem max(env(safe-area-inset-left), 0.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 1rem 1rem 0 0;
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1px var(--ground-line);
+  touch-action: pan-y;
+}
+
+/* Four groups, each under its small dim label. Their keys are filled tiles with no outline. */
+.more-label {
+  margin: 0 0 0.25rem;
+  color: var(--ink-dim);
+  font-size: 0.625rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+/* Upright the six keys and F keys, twice as wide, are two full rows of four, and F1 to F12 two of
+   six. On its side each is one row. */
+.more-keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.more-fn { grid-column: span 2; }
+
+.more-fn-keys {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: 0.25rem;
+}
+
+.more-keys .key {
+  min-width: 0;
+  min-height: 2.75rem;
+  margin: 0;
+  background: var(--surface);
+}
+
+.more-keys .key:active { background: var(--surface-hi); }
+
+.more-keys .more-fn[aria-expanded='true'] { background: var(--surface-hi); color: var(--amber); }
+
+.more-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.more-chip {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background: var(--surface);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.more-chip:active { background: var(--surface-hi); scale: 0.96; }
+
+.more-chip[aria-disabled='true'] { color: var(--ink-dim); opacity: 0.55; cursor: default; }
+
+.more-switch {
+  display: flex;
+  padding: 0.1875rem;
+  border-radius: 1rem;
+  box-shadow: inset 0 0 0 1px var(--ground-line);
+}
+
+.more-mode {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 0.8125rem;
+  background: none;
+  font-size: 0.75rem;
+}
+
+.more-mode[aria-pressed='true'] { background: var(--surface-hi); color: var(--amber); }
+
+/* Quick: Copy, Paste, Undo and Desktop, an icon over its word each, with no box round it. A row
+   above the dock, or above the key row while the keyboard is open, where the page sets its bottom. */
+.quick {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 2.75rem;
+  display: flex;
+  height: 3.5rem;
+  padding: 0 max(env(safe-area-inset-right), 0.5rem) 0 max(env(safe-area-inset-left), 0.5rem);
+  border-radius: 1rem 1rem 0 0;
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1px var(--ground-line);
+  touch-action: none;
+}
+
+.quick-chip {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1875rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.875rem;
+  background: none;
+  font-size: 0.625rem;
+  line-height: 1.2;
+}
+
+.quick-chip:active { background: var(--surface-hi); scale: 0.94; }
+
+/* The Compose bar: between the key row and the keyboard, where the key row would be; the page
+   lifts the key row, the panel and the note line by its height. The line is a visible box with
+   the keyboard's usual autocorrect, and grows to three lines. 16 px type, so Chrome doesn't zoom. */
+.compose-bar {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.375rem;
+  padding: 0.375rem max(env(safe-area-inset-right), 0.5rem) 0.375rem max(env(safe-area-inset-left), 0.5rem);
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1px var(--ground-line);
+}
+
+.compose-line {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  max-height: calc(3lh + 1rem + 2px);
+  field-sizing: content;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--ground-line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  resize: none;
+}
+
+.compose-send {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--surface-hi);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.compose-send:active { scale: 0.96; }
+
+/* The skirt: with the keyboard open the page puts the bars 24 px higher than the phone says the
+   keyboard ends (KEYBOARD_SKIRT in screen-input.js, the same number). The lowest bar goes on down
+   that far in its own ground, so no strip of the picture shows there. It takes no room, and it is a
+   part of the bar: a press on it goes to the bar, never to the picture and so to the PC. */
+.stage.on-keyboard .compose-bar::after,
+.stage.on-keyboard:has(.compose-bar[hidden]) .key-row::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background: var(--ground);
+}
+
+@media (orientation: portrait) {
+  /* Above the key row and the dock. */
+  .stage:has(.dock:not([hidden])) .more { --dock: calc(3.5rem + env(safe-area-inset-bottom)); }
+
+  .stage:has(.dock:not([hidden])) .compose-bar,
+  .stage:has(.dock:not([hidden])) .quick { bottom: calc(3.5rem + env(safe-area-inset-bottom)); }
+}
+
+@media (orientation: landscape) {
+  .more-keys { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+
+  .more-fn-keys { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+
+  /* Short of the dock down the right edge. */
+  .stage:has(.dock:not([hidden])) .more,
+  .stage:has(.dock:not([hidden])) .quick,
+  .stage:has(.dock:not([hidden])) .compose-bar { right: calc(3.5rem + env(safe-area-inset-right)); }
+
+  /* With the keyboard shut Quick is a column just left of the dock, from the bottom up, so it stays
+     clear of Control at the top. With it open there is no height for one: it is the row again. */
+  .stage:has(.key-row[hidden]) .quick {
+    left: auto;
+    bottom: max(env(safe-area-inset-bottom), 0.5rem);
+    flex-direction: column;
+    width: 3.5rem;
+    height: 14rem;
+    padding: 0;
+    border-radius: 1rem 0 0 1rem;
+  }
+
+  .stage:has(.key-row[hidden]) .quick-chip {
+    flex: 1 0 auto;
+    font-size: 0.5625rem;
+  }
+
+  /* The notes end short of the column too. */
+  .stage:has(.key-row[hidden]):has(.quick:not([hidden])) .note-stack {
+    right: calc(3.5rem + env(safe-area-inset-right) + 3.5rem + 0.75rem);
+  }
+}
+
+/* ---- Scanner ---- */
+
+.scanner {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  justify-items: center;
+  gap: 1.25rem;
+  background: oklch(0.1 0.005 75);
+  touch-action: none;
+}
+
+.scan-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.frame {
+  position: relative;
+  align-self: center;
+  width: min(68vw, 18rem, 48dvh);
+  aspect-ratio: 1;
+  border: 1.5px solid color-mix(in oklch, var(--ink) 70%, transparent);
+  border-radius: 1.75rem;
+  box-shadow: 0 0 0 100vmax oklch(0.1 0.005 75 / 0.6);
+}
+
+.scan-msg {
+  position: relative;
+  margin: 0;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+.scanner .ghost {
+  position: relative;
+  width: min(100%, 20rem);
+  background: oklch(0.16 0.006 75 / 0.7);
+}
+
+/* ---- The detail sheet ---- */
+
+.sheet {
+  width: 100%;
+  max-width: 30rem;
+  max-height: 100dvh;
+  margin: auto auto 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 1.75rem 1.75rem 0 0;
+  background: var(--surface);
+  color: var(--ink);
+  translate: 0 0;
+}
+
+/* The padding is the body's, so a tap that lands on the dialog itself is a tap on its backdrop. */
+.sheet-body {
+  padding:
+    1.25rem
+    max(env(safe-area-inset-right), 1.5rem)
+    max(env(safe-area-inset-bottom), 1.5rem)
+    max(env(safe-area-inset-left), 1.5rem);
+}
+
+.sheet::backdrop {
+  background: oklch(0.08 0.005 75 / 0.6);
+}
+
+.facts {
+  margin: 0.5rem 0 1.5rem;
+}
+
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.facts dt { color: var(--ink-dim); }
+
+.facts dd {
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Stage 3: the away modes, in the sheet so a session with control off reaches them too. */
+.sheet-modes {
+  margin: 0 0 1.5rem;
+}
+
+/* Wide and low, as a phone on its side: the rows go two abreast so the sheet stays short. */
+@media (min-width: 40rem) {
+  .sheet { max-width: 46rem; }
+
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .facts div { padding: 0.5rem 0; }
+}
+
+/* ---- The question (stage 2) ----
+   A small dialog with two buttons. It is modal, so it takes the focus and closes the keyboard. */
+
+.ask {
+  width: min(22rem, calc(100% - 2rem));
+  margin: auto;
+  padding: 1.25rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.ask::backdrop {
+  background: oklch(0.08 0.005 75 / 0.6);
+}
+
+.ask-words {
+  margin: 0 0 1.25rem;
+  text-wrap: pretty;
+}
+
+.ask-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+}
+
+.ask .cta,
+.ask .ghost {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+}
+
+/* ---- The test panel (development mode only) ---- */
+
+.panel {
+  position: fixed;
+  z-index: 3;
+  left: max(env(safe-area-inset-left), 0.5rem);
+  bottom: max(env(safe-area-inset-bottom), 0.5rem);
+  max-width: calc(100% - 1rem);
+  color: var(--ink-dim);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+}
+
+.panel summary {
+  display: inline-flex;
+  align-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border-radius: 999px;
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1px var(--ground-line);
+  list-style: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.panel summary::-webkit-details-marker { display: none; }
+
+.panel[open] summary { color: var(--amber); }
+
+.panel-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+.panel-keys button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1px var(--ground-line);
+}
+
+.panel-keys button:active { scale: 0.96; }
+
+/* While the panel is shown, the card's buttons keep clear of it. */
+body:has(.panel:not([hidden])) .card { padding-bottom: 7rem; }
+
+/* While the dock shows, the panel keeps clear of it, by the dock's own size: above it when it
+   runs along the bottom, short of it when it runs down the right edge. */
+@media (orientation: portrait) {
+  body:has(.dock:not([hidden])) .panel { bottom: calc(3.5rem + env(safe-area-inset-bottom) + 0.5rem); }
+
+  body:has(.dock:not([hidden])):has(.key-row:not([hidden])) .panel {
+    bottom: calc(3.5rem + env(safe-area-inset-bottom) + 2.75rem + 0.5rem);
+  }
+
+  body:has(.dock:not([hidden])):has(.quick:not([hidden])) .panel {
+    bottom: calc(3.5rem + env(safe-area-inset-bottom) + 3.5rem + 0.5rem);
+  }
+}
+
+@media (orientation: landscape) {
+  body:has(.dock:not([hidden])) .panel { max-width: calc(100% - 1rem - (3.5rem + env(safe-area-inset-right))); }
+}
+
+/* ---- Motion ---- */
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-state='ready'] .ring { animation: breathe 2.8s ease-in-out infinite alternate; }
+
+  [data-state='asking'] .note-light,
+  [data-state='linking'] .note-light,
+  [data-state='stalled'] .note-light,
+  [data-state='resuming'] .note-light { animation: pulse 900ms ease-in-out infinite alternate; }
+
+  .stage-words.rise { animation: rise 460ms var(--out-expo); }
+
+  .ctl-tool.asking { animation: pulse 900ms ease-in-out infinite alternate; }
+
+  .glow { animation: drift 22s ease-in-out infinite alternate; }
+
+  .frame { animation: frame 2.4s ease-in-out infinite alternate; }
+
+  /* The stage comes up out of the dark instead of cutting in. */
+  .stage { transition: opacity 260ms var(--out-quart); }
+
+  @starting-style {
+    .stage { opacity: 0; }
+  }
+
+  .sheet {
+    transition:
+      translate 500ms var(--out-expo),
+      display 500ms allow-discrete,
+      overlay 500ms allow-discrete;
+  }
+
+  .sheet:not([open]) { translate: 0 100%; }
+
+  @starting-style {
+    .sheet[open] { translate: 0 100%; }
+  }
+}
+
+@keyframes breathe {
+  from { opacity: 0.55; scale: 1; }
+  to { opacity: 1; scale: 1.025; }
+}
+
+@keyframes pulse {
+  from { opacity: 0.4; scale: 0.8; }
+  to { opacity: 1; scale: 1.15; }
+}
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 8px; }
+}
+
+@keyframes drift {
+  from { translate: -2% -1.5%; }
+  to { translate: 2% 1.5%; }
+}
+
+@keyframes frame {
+  to { scale: 1.025; }
+}
+
+/* The long press's dots. The first keyframe also holds through the wait, so it shows nothing; the
+   sets come up right after it. The last dot lights as the long press comes due. */
+@keyframes hold-dim {
+  0% { opacity: 0; }
+  0.01%, 100% { opacity: 0.35; }
+}
+
+@keyframes hold-light {
+  0% { opacity: 0; --hold-angle: 0deg; }
+  0.01% { opacity: 1; --hold-angle: 0deg; }
+  100% { opacity: 1; --hold-angle: 360deg; }
+}
+
+@keyframes hold-all {
+  0% { opacity: 0; }
+  0.01%, 100% { opacity: 1; }
+}
+
+@keyframes hold-pull {
+  from { opacity: 1; scale: 1; }
+  to { opacity: 0; scale: 0.35; }
+}
+
+@keyframes hold-wave {
+  from { opacity: 0.9; scale: 0.6; }
+  to { opacity: 0; scale: 1.5; }
+}
+
+@keyframes hold-pop {
+  0% { opacity: 0; scale: 0.3; }
+  35% { opacity: 1; scale: 1.2; }
+  100% { opacity: 0; scale: 0.8; }
+}
+
+@keyframes hold-fade {
+  0%, 40% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after { transition: none !important; }
+
+  /* With reduced motion the twelve dots light all at once at the start, and when the long press takes
+     only the filled dot shows and fades: nothing grows or shrinks. */
+  .hold-ring.drawing .hold-lit { mask: none; animation-name: hold-all; }
+
+  .hold-ring.taken .hold-lit,
+  .hold-ring.taken .hold-wave { animation: none; }
+
+  .hold-ring.taken .hold-spot { animation-name: hold-fade; }
+}
+
+/* ---- Forced colors (Windows high contrast): keep the ring and the tools visible ---- */
+
+@media (forced-colors: active) {
+  .track { stroke: CanvasText; }
+  .glow,
+  .stage::before { display: none; }
+  .pill-face,
+  .hdr-note,
+  .desk-label,
+  .close,
+  .ctl-tool,
+  .ctl-note,
+  .dock,
+  .key-row,
+  .top-tools button,
+  .quick,
+  .more,
+  .more-chip,
+  .more-keys .key,
+  .compose-bar,
+  .compose-send,
+  .ask,
+  .keypad-key,
+  .power { border: 1px solid CanvasText; }
+
+  .dock-icon[aria-pressed='true'],
+  .key[aria-pressed='true']:not(.key-mod),
+  .key-mod.armed { border: 1px solid Highlight; }
+  .key-mod.locked { forced-color-adjust: none; color: HighlightText; background: Highlight; }
+
+  .ctl-frame { box-shadow: inset 0 0 0 3px Highlight; }
+  .ctl-frame.held { box-shadow: inset 0 0 0 3px GrayText; }
+}
