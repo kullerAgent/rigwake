@@ -6,16 +6,21 @@
 // Run alone: node --test tests/wake/screen-page/one-tap.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   TEST_D, TEST_U, advance, browser, clock, fakeIndexedDB, fakeLocalStorage, fakeSessionStorage, load, makeBonded, makeCode,
   pageHide, pageShow, plan, realWait, reload, seen, settle, state, unhide, until,
 } from './harness.mjs';
-import { HELLO_CTL, OFFER_SDP, PICTURE, assertOver, byeText, event, player, stateText } from './play.mjs';
+import { HELLO_CTL, OFFER_SDP, PICTURE, assertOver as sessionOver, byeText, event, player, stateText } from './play.mjs';
 import { readInp } from '../../../wake/app/screen-input.js';
 
 const phone = { hostname: 'phone.test', search: '' };
 const idb = fakeIndexedDB();
-browser({ ...phone, indexedDB: idb, localStorage: fakeLocalStorage() });
+/** The wake app's own record of its box: this phone has one, but for the tests that take it away. */
+const BOX_KEY = 'rigwake.pairing';
+const storage = fakeLocalStorage();
+storage.items.set(BOX_KEY, '{"code":"made-up"}');
+browser({ ...phone, indexedDB: idb, localStorage: storage });
 const page = await load();
 const { els, logic } = page;
 const keys = await makeBonded(logic, idb);
@@ -35,10 +40,21 @@ function holding(record) {
 async function loadWith(mark) {
   globalThis.sessionStorage = fakeSessionStorage();
   if (mark !== null) globalThis.sessionStorage.setItem(MARK, String(mark));
+  delete els.root.dataset.homeward; // The load has a document of its own.
   const driver = await reload();
   await realWait(20);
   await settle();
   return driver;
+}
+
+/** The page is on its way home: nothing of it shows but its ground. */
+const homeward = () => els.root.dataset.homeward !== undefined;
+
+/** The session is over, and the step home, if there was one, has taken the page away. */
+async function assertOver(r) {
+  await advance(1100);
+  pageHide();
+  await sessionOver(r);
 }
 
 /** The page loads right after the tap in the wake app, and its session's stream is there. */
@@ -48,7 +64,7 @@ async function byMark() {
   assert.equal(seen.sources.length, sources + 1, 'the page started a session by itself');
 }
 
-/** Loads with `mark`, and asserts that nothing began: the card shows as `name`. */
+/** Loads with `mark`, and asserts that nothing began: the page is at `name`. */
 async function startsNone(mark, name, why) {
   const before = { sources: seen.sources.length, fetches: seen.fetches.length, asked: seen.fullScreen.asked };
   await loadWith(mark);
@@ -109,28 +125,31 @@ test("the session a mark starts sends the PC what a tap's session sends", async 
   assert.deepEqual(sent(marked), sent(tapped));
 });
 
-test('an old, a future, a broken or a missing mark starts none, and is taken away', async () => {
+test('an old, a future, a broken or a missing mark starts none, is taken away, and leads home', async () => {
   await p.fresh();
-  await startsNone(clock.wall - 10_001, 'ready', 'old');
-  await startsNone(clock.wall + 1_001, 'ready', 'in the future');
-  await startsNone('soon', 'ready', 'broken');
-  await startsNone(null, 'ready', 'missing');
+  for (const [mark, why] of [
+    [clock.wall - 60_001, 'old'], [clock.wall + 1_001, 'in the future'], ['soon', 'broken'], [null, 'missing'],
+  ]) {
+    const home = seen.replaced.length;
+    await startsNone(mark, 'ready', why);
+    assert.deepEqual(seen.replaced.slice(home), ['./'], `${why}: the homepage takes the page's place`);
+    assert.equal(homeward(), true, `${why}: the card with the round button never shows`);
+  }
 });
 
-test("a load that took 20 s starts by a mark that was fresh when the load began, and by no older one", async () => {
+test('a slow load starts, and so does one on a phone that has slept: timeOrigin is hours behind there', async () => {
   await loadWith(null);
   await p.fresh();
-  // The other tests' browser has no timeOrigin: the mark is judged at the reading then.
-  globalThis.performance.timeOrigin = clock.wall - 20_000 + 0.4;
+  globalThis.performance.timeOrigin = clock.wall - 8 * 3_600_000;
   try {
-    await startsNone(clock.wall - 31_000, 'ready', '11 s before the start');
     const sources = seen.sources.length;
     await loadWith(clock.wall - 24_000);
-    assert.equal(seen.sources.length, sources + 1, '4 s before the start');
+    assert.equal(seen.sources.length, sources + 1);
   } finally {
     delete globalThis.performance.timeOrigin;
   }
   assert.equal(state(), 'asking');
+  assert.equal(homeward(), false);
   els.close.fire('click');
   await assertOver({ source: seen.sources.at(-1) });
 });
@@ -150,7 +169,7 @@ test('a tab storage that throws starts none, and the page opens as ever', async 
   assert.equal(seen.sources.length, sources);
 });
 
-test('a second load finds no mark and shows the card', async () => {
+test('a second load finds no mark and goes home', async () => {
   await p.fresh();
   const r = await p.toReply(byMark);
   els.close.fire('click');
@@ -168,6 +187,7 @@ test('a record that needs its bond starts none: its card offers Finish pairing',
   globalThis.indexedDB = holding({ ...scannedKeys, u: TEST_U, d: TEST_D, scanned: clock.wall - 5_000 });
   await startsNone(clock.wall, 'ready', 'needs its bond');
   assert.equal(els.mainButton.textContent, 'Finish pairing');
+  assert.equal(homeward(), false, 'its card stays');
   globalThis.indexedDB = idb;
 });
 
@@ -202,6 +222,8 @@ test('a hidden page starts none, and none later when it comes into sight', async
   await settle();
   assert.equal(state(), 'ready');
   assert.equal(seen.sources.length, sources);
+  assert.equal(homeward(), true);
+  await assertOver();
 });
 
 test('a start that is refused shows the card of a refused tap', async () => {
@@ -235,6 +257,8 @@ test('a key store that answers late starts none: the card is up by then', async 
   await settle();
   assert.equal(state(), 'ready', 'the late record is taken up');
   assert.equal(seen.sources.length, sources);
+  assert.equal(homeward(), true);
+  await assertOver();
   globalThis.indexedDB = idb;
 });
 
@@ -259,7 +283,26 @@ test('Close after a marked load goes one step back, once full screen is left', a
   plan.onBack = null;
   assert.equal(seen.backs, backs + 1, 'one step');
   assert.deepEqual(then, [{ full: null, left: left + 1, link: true }], 'out of full screen and the link closed first');
-  assert.equal(state(), 'ready', 'where there is nothing to go back to, the card shows');
+});
+
+test('the card with the round button never shows from Close on, and the page goes home where the history does not', async () => {
+  const r = await markedLive();
+  const { backs } = seen;
+  const home = seen.replaced.length;
+  let at = null;
+  plan.onBack = () => { at ??= clock.steady; };
+  assert.equal(homeward(), false);
+  els.close.fire('click');
+  assert.equal(homeward(), true, 'at once');
+  await advance(1100);
+  plan.onBack = null;
+  assert.equal(seen.backs, backs + 1);
+  await advance(at + 5999 - clock.steady);
+  assert.equal(seen.replaced.length, home, 'the step back gets its time');
+  await advance(1);
+  assert.deepEqual(seen.replaced.slice(home), ['./']);
+  assert.equal(homeward(), true);
+  await assertOver(r);
 });
 
 test('the step back waits for the bye to leave, and no longer than the link does', async () => {
@@ -286,15 +329,44 @@ test('Close before the picture goes back too', async () => {
   assert.equal(seen.backs, backs + 1);
 });
 
-test('Close without a mark shows the card', async () => {
+test('Close without a mark goes home too, by the address', async () => {
   await loadWith(null);
   await p.fresh();
   const backs = seen.backs;
   const r = await p.toLive();
+  assert.equal(homeward(), false);
+  const home = seen.replaced.length;
   els.close.fire('click');
   await assertOver(r);
   assert.equal(seen.backs, backs);
-  assert.equal(state(), 'ready');
+  assert.deepEqual(seen.replaced.slice(home), ['./']);
+  assert.equal(homeward(), true);
+});
+
+test('a phone with no wake box keeps the card: its homepage has no View screen', async () => {
+  assert.match(readFileSync(new URL('../../../wake/app/app.js', import.meta.url), 'utf8'), new RegExp(`pairing: '${BOX_KEY}'`));
+  const box = storage.items.get(BOX_KEY);
+  const { backs } = seen;
+  const home = seen.replaced.length;
+  try {
+    for (const kept of [null, 'null', '{}', 'not JSON']) {
+      if (kept === null) storage.items.delete(BOX_KEY);
+      else storage.items.set(BOX_KEY, kept);
+      await loadWith(null);
+      assert.equal(state(), 'ready');
+      assert.equal(homeward(), false, 'opened by its address');
+      await p.fresh();
+      const r = await p.toLive(); // By the card's button.
+      els.close.fire('click');
+      await assertOver(r);
+      assert.equal(state(), 'ready');
+      assert.equal(homeward(), false, 'after Close');
+    }
+  } finally {
+    storage.items.set(BOX_KEY, box);
+  }
+  assert.equal(seen.backs, backs);
+  assert.equal(seen.replaced.length, home);
 });
 
 test('an ending with words shows its card, with a mark and without one', async () => {
@@ -314,6 +386,7 @@ test('an ending with words shows its card, with a mark and without one', async (
     await assertOver(r);
     assert.notEqual(state(), 'ready');
     assert.notEqual(els.words.textContent, '');
+    assert.equal(homeward(), false, 'its words are seen');
   }
   assert.equal(seen.backs, backs);
 });
@@ -395,7 +468,7 @@ test('Close, View screen in that moment and Close again: one step back', async (
   assert.equal(seen.backs, backs + 1);
 });
 
-test('after the step back the card starts nothing until the page is shown again', async () => {
+test('after the step back the page starts nothing', async () => {
   const r = await markedLive();
   const backs = seen.backs;
   els.close.fire('click');
@@ -410,33 +483,6 @@ test('after the step back the card starts nothing until the page is shown again'
   els.close.fire('click');
   await assertOver(r);
   assert.equal(seen.backs, backs + 1, 'no second step');
-  pageHide();
-  pageShow();
-  p.tap();
-  assert.equal(state(), 'asking', 'an ordinary page again');
-  els.close.fire('click');
-  await assertOver({ source: seen.sources.at(-1) });
-  assert.equal(seen.backs, backs + 2, 'and a later Close goes back again');
-});
-
-test('with nothing to go back to the card works again 3 s after the step', async () => {
-  const r = await markedLive();
-  const backs = seen.backs;
-  let at = null;
-  plan.onBack = () => { at ??= clock.steady; };
-  els.close.fire('click');
-  await assertOver(r);
-  plan.onBack = null;
-  assert.equal(seen.backs, backs + 1);
-  await advance(at + 2999 - clock.steady);
-  p.tap();
-  assert.equal(state(), 'ready');
-  await advance(1);
-  p.tap();
-  assert.equal(state(), 'asking');
-  els.close.fire('click');
-  await assertOver({ source: seen.sources.at(-1) });
-  assert.equal(seen.backs, backs + 2);
 });
 
 test('a request for full screen that Chrome never answers holds the step back 1 s at most', async () => {
@@ -502,15 +548,46 @@ test('a session begun before the step cancels it for good, also once that sessio
   assert.equal(seen.backs, backs, 'its card stays');
 });
 
-test('a page that goes away before the step takes none when it is shown again', async () => {
+test('a page that goes away before the step takes it only when it is shown again', async () => {
   const r = await markedLive();
   const backs = seen.backs;
   r.ctl.bufferedAmount = 40;
   els.close.fire('click');
   pageHide();
-  pageShow();
-  await assertOver(r);
+  await advance(1100);
   assert.equal(seen.backs, backs);
+  assert.equal(homeward(), true, 'no card flashes up as it is shown again');
+  pageShow(); // Every load of this file hears it, so the steps are not counted.
+  assert.ok(seen.backs > backs);
+  await assertOver(r);
+});
+
+// ---- An app that runs in full screen itself ----
+
+test("in an app that runs in full screen nothing asks Chrome for it, so its message never comes, and the view still turns", async () => {
+  const { display } = JSON.parse(readFileSync(new URL('../../../wake/app/manifest.webmanifest', import.meta.url), 'utf8'));
+  assert.equal(display, 'fullscreen');
+  await loadWith(null);
+  await p.fresh();
+  globalThis.window.matchMedia = (query) => ({ matches: query === '(display-mode: fullscreen)' });
+  try {
+    for (const begin of [byMark, undefined]) {
+      const was = { ...seen.fullScreen };
+      const r = await p.toLive(begin);
+      assert.equal(seen.fullScreen.locked, was.locked + 1, 'it turns from the start, with no touch');
+      assert.equal(seen.orientations.at(-1), 'any');
+      firstTouch();
+      await settle();
+      els.close.fire('click');
+      await assertOver(r);
+      assert.equal(seen.fullScreen.asked, was.asked);
+      assert.ok(seen.fullScreen.unlocked > was.unlocked, 'upright again');
+      await loadWith(null);
+      await p.fresh();
+    }
+  } finally {
+    delete globalThis.window.matchMedia;
+  }
 });
 
 // ---- The first touch that is not on the picture ----

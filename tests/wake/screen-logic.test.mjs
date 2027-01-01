@@ -1918,11 +1918,11 @@ test('the mark has the same name on both pages', async () => {
   assert.equal(logic.VIEW_MARK_KEY, MARK_KEY);
 });
 
-test('a mark up to 10 s old is good, and every mark is taken away as it is read', () => {
+test('a mark up to 60 s old is good, and every mark is taken away as it is read', () => {
   const { takeViewMark } = logic;
   for (const [text, good] of [
-    [String(WALL), true], [String(WALL - 1), true], [String(WALL - 10_000), true],
-    [String(WALL - 10_001), false], ['0', false], // old
+    [String(WALL), true], [String(WALL - 1), true], [String(WALL - 60_000), true],
+    [String(WALL - 60_001), false], ['0', false], // old
     [String(WALL + 1), true], [String(WALL + 1_000), true], // the clock was set in between
     [String(WALL + 1_001), false], [String(WALL + 60_000), false], // in the future
     ['', false], ['yes', false], ['NaN', false], ['null', false], [`${WALL}.5`, false], [`-${WALL}`, false],
@@ -1930,44 +1930,25 @@ test('a mark up to 10 s old is good, and every mark is taken away as it is read'
     [null, false], // no mark
   ]) {
     const storage = marked(text);
-    assert.equal(takeViewMark(() => storage, WALL, WALL), good, String(text));
+    assert.equal(takeViewMark(() => storage, WALL), good, String(text));
     assert.deepEqual([...storage.items], [['other', 'stays']], `${text}: the mark is gone, and nothing else`);
-    assert.equal(takeViewMark(() => storage, WALL, WALL), false, `${text}: a second look finds none`);
-  }
-});
-
-test("the mark's age counts to the start of the load, however long the load took", () => {
-  // [the mark, the load's start, the reading], in ms from WALL.
-  for (const [what, at, began, read, good] of [
-    ['4 s before a load that took 20 s', -24_000, -20_000, 0, true],
-    ['10 s before the start', -30_000, -20_000, 0, true],
-    ['11 s before the start', -31_000, -20_000, 0, false],
-    ['11 s before the start, read at once', -11_000, 0, 0, false],
-    ['1 s after the start', -19_000, -20_000, 0, true],
-    ['2 s after the start', -18_000, -20_000, 0, false],
-    ['60 s old at the reading', -60_000, -59_500, 0, true],
-    ['61 s old at the reading', -61_000, -60_500, 0, false],
-  ]) {
-    const storage = marked(String(WALL + at));
-    assert.equal(logic.takeViewMark(() => storage, WALL + began, WALL + read), good, what);
-    assert.deepEqual([...storage.items], [['other', 'stays']], `${what}: the mark is gone`);
+    assert.equal(takeViewMark(() => storage, WALL), false, `${text}: a second look finds none`);
   }
 });
 
 test('a clock that gives no whole number makes no mark good', () => {
   for (const odd of [NaN, Infinity, WALL + 0.5, undefined]) {
-    assert.equal(logic.takeViewMark(() => marked(String(WALL)), odd, WALL), false, `the start ${odd}`);
-    assert.equal(logic.takeViewMark(() => marked(String(WALL)), WALL, odd), false, `the reading ${odd}`);
+    assert.equal(logic.takeViewMark(() => marked(String(WALL)), odd), false, String(odd));
   }
 });
 
 test('a storage that throws gives no mark', () => {
   const { takeViewMark } = logic;
   const refuse = () => { throw new Error('storage is off'); };
-  assert.equal(takeViewMark(refuse, WALL, WALL), false, 'asking for the storage throws');
-  assert.equal(takeViewMark(() => ({ getItem: refuse, removeItem() {} }), WALL, WALL), false, 'reading throws');
+  assert.equal(takeViewMark(refuse, WALL), false, 'asking for the storage throws');
+  assert.equal(takeViewMark(() => ({ getItem: refuse, removeItem() {} }), WALL), false, 'reading throws');
   // A mark that can't be taken away would start a view at every reload.
-  assert.equal(takeViewMark(() => ({ ...marked(String(WALL)), removeItem: refuse }), WALL, WALL), false, 'removing throws');
+  assert.equal(takeViewMark(() => ({ ...marked(String(WALL)), removeItem: refuse }), WALL), false, 'removing throws');
 });
 
 test('a_record_with_away_1_still_loads', () => {

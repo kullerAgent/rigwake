@@ -2341,13 +2341,28 @@ export function playStep(step) {
   else if (step.type === 'wheel') onWheel({ ...e, deltaX: step.dx, deltaY: step.dy, deltaMode: 0, ctrlKey: false });
 }
 
+/** On its way home the page shows its plain ground alone: no card, and no stage (screen.css). */
+export function setHomeward(on) {
+  if (on) els.root.dataset.homeward = '';
+  else delete els.root.dataset.homeward;
+}
+
 // ---- Full screen ----
 
 /** The leaveFullScreen that is still on its way, or null. */
 let leaving = null;
 
 /**
- * Asks for full screen, then for the orientation "any", so the view follows the phone as it is
+ * The installed app itself runs in full screen (the manifest's "display"). The page then asks for
+ * none: each request brings up Chrome's message on how to leave, which no page can switch off.
+ * The same query also holds while this page has full screen of its own, which is not meant here.
+ * An app installed before the manifest said so is false until Chrome has renewed it.
+ */
+export const appIsFull = () =>
+  !document.fullscreenElement && Boolean(window.matchMedia?.('(display-mode: fullscreen)').matches);
+
+/**
+ * Asks for full screen, unless the app runs in it, then for the orientation "any", so the view follows the phone as it is
  * held. Letting go alone would return to the manifest's portrait, hence "any" and not unlock().
  * Call it straight from the tap, before any await: Chrome grants full screen only there. The
  * promise is kept whatever Chrome says; where either is refused or isn't there, the page carries
@@ -2360,7 +2375,7 @@ export async function enterFullScreen() {
   // waited for first. It is over well inside the time Chrome lets a tap ask for full screen.
   if (leaving) await leaving;
   try {
-    if (!document.fullscreenElement) await els.root.requestFullscreen({ navigationUI: 'hide' });
+    if (!document.fullscreenElement && !appIsFull()) await els.root.requestFullscreen({ navigationUI: 'hide' });
   } catch {
     // Refused: the page stays as it is.
   }

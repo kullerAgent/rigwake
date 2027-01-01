@@ -37,6 +37,12 @@ import {
   setScanMessage, setShape, setSheet, show, showAsk, showPanel, showScanner, wire,
   answeredNo,
 } from './screen-ui.js';
+import * as ui from './screen-ui.js';
+
+// Right after a deploy a slow network can bring this file with the kept screen-ui.js of before (sw.js
+// decides file by file). A name missing there, imported by name, would leave the page empty.
+const appIsFull = () => ui.appIsFull?.() ?? false;
+const setHomeward = (on) => ui.setHomeward?.(on);
 
 const query = new URLSearchParams(location.search);
 /**
@@ -75,17 +81,13 @@ const RECORD_MOST = 5_000;
 const PLAY_MOST = 10_000;
 const PLAY_WAIT_MOST = 60_000;
 
-/** The wall time this load began, in whole ms; now, where the browser doesn't say. */
-const loadBegan = () => {
-  const began = Math.round(performance.timeOrigin);
-  return Number.isFinite(began) ? began : Date.now();
-};
 /**
  * This load came from a tap on "View screen" in the wake app, just before it began: the tap's mark
  * was there and good. Read once, as the page loads, and taken away (see view-link.js). The page
- * then starts the view by itself.
+ * then starts the view by itself. The time is given twice for a kept screen-logic.js of before, which
+ * took the load's start first.
  */
-const FROM_WAKE = takeViewMark(() => sessionStorage, loadBegan(), Date.now());
+const FROM_WAKE = takeViewMark(() => sessionStorage, Date.now(), Date.now());
 
 /** The key store: an IndexedDB database with one object store and one record in it. */
 const DB_NAME = 'rigwake-screen';
@@ -642,7 +644,7 @@ async function loadPairing() {
 function takeLate(found) {
   const wanted = storeIsLate && !pairing && !scanStarting && !camera;
   storeIsLate = false;
-  if (wanted) takeUp(found);
+  if (wanted && takeUp(found)) homeIfReady();
 }
 
 /**
@@ -668,7 +670,7 @@ function takeUp(found) {
  * Not while the page has a pairing, a session or a scan of its own.
  */
 function takeOther(found) {
-  if (found && !pairing && !session && !scanStarting && !camera) takeUp(found);
+  if (found && !pairing && !session && !scanStarting && !camera && takeUp(found)) homeIfReady();
 }
 
 /**
@@ -1105,7 +1107,7 @@ function startBond() {
  * waits `wait` ms for its turn before its stream opens. It asks for no full screen: it is in no
  * tap, and the one before it kept the page in full screen. `owed` is a session begun by the tap in
  * the wake app: a tap's session in all but full screen, which Chrome grants only inside a touch on
- * this page, so the first one takes it (onFirstTouch).
+ * this page, so the first one takes it (onFirstTouch). An app that runs in full screen owes none.
  */
 function begin(bonding, retry = 0, wait = 0, owed = false) {
   if (session || !pairing) return;
@@ -1114,7 +1116,8 @@ function begin(bonding, retry = 0, wait = 0, owed = false) {
   // `asked` comes before every check: the reducer takes an ending only inside a session.
   // `unseen`: a try can begin while the app is away. Only the lock line waits for the return then.
   if (!dispatch({ type: 'asked', at, retry, wait: wait > 0, unseen: document.hidden })) return;
-  dropBack(); // The owner stays: a step back still waiting is never taken.
+  dropBack(); // The owner stays: a step home still waiting is never taken.
+  setHomeward(false);
   // A tap starts a new chain: the tap is a touch, and the 500 MB note may show again.
   if (retry === 0) {
     touchAt = at;
@@ -1124,8 +1127,9 @@ function begin(bonding, retry = 0, wait = 0, owed = false) {
   // Chrome grants full screen only inside the tap, so it is asked for here and not waited for.
   // A start that is refused before it spends anything stays as it is: its words are on a card.
   // So does the bond's session.
-  const s = newSession(at, refused || bonding || retry > 0 || owed ? Promise.resolve() : enterFullScreen());
-  s.refull = owed;
+  const later = owed && !appIsFull();
+  const s = newSession(at, refused || bonding || retry > 0 || later ? Promise.resolve() : enterFullScreen());
+  s.refull = later;
   s.retry = retry;
   s.tryAt = at + wait;
   if (bonding) s.bond = newBond();
@@ -2912,11 +2916,12 @@ export async function onBondAnswer(yes) {
       return;
     }
     // Any other ending: the write is not undone. The phone
-    // is paired, and says so unless something else has taken the page meanwhile. No bond_kept
+    // is paired, and goes home unless something else has taken the page meanwhile. No bond_kept
     // went, so Allow control stays unticked at the PC until the owner ticks it there.
     if (!pairing && !session && !camera && !scanStarting) {
       pairing = record;
       dispatch({ type: 'paired', kind: 'done' });
+      homeIfReady(s);
     }
     return;
   }
@@ -3159,54 +3164,99 @@ function endSession(given, sayBye = true, hold = false) {
     }
   }
   if (nextTry) begin(false, nextTry, Math.max(0, s.tryAt + TRY_EVERY_MS - now()));
+  else homeIfReady(s);
 }
 
+// ---- The way home ----
+//
+// The wake app is the homepage, and its "View screen" is the only one. This page has a card for
+// what needs words or a scan; Ready of a phone that can view has neither, so it is never shown:
+// the page goes home instead, on its plain ground until it is gone (setHomeward).
+// Without a wake box there is no such homepage: it shows Pair, with no way to the picture. This page,
+// opened by its own address, is then the whole app, and its card stays.
+
 /**
- * The step back to the wake app, one for the whole page: null for none, else { timer, askedAt }.
- * `askedAt` is null while it waits, then the time history.back() was called.
+ * The step home, one for the whole page: null for none, else { timer, askedAt }. `askedAt` is null
+ * while it waits, then the time it was taken.
  */
 let stepBack = null;
 /** The step is taken this long after the ✕ at the latest: Chrome may never answer for full screen. */
 const BACK_WAIT_MS = 1_000;
-/** Still here this long after history.back(), the page had nothing to go back to. */
-const BACK_HOLD_MS = 3_000;
+/**
+ * Still here this long after history.back(), the page goes home by the address. Well over the 3 s
+ * sw.js gives the network before it answers with the kept homepage.
+ */
+const BACK_HOLD_MS = 6_000;
 
 /** history.back() was called and the page is on its way out: its card starts nothing. */
-const goingBack = () => stepBack !== null && stepBack.askedAt !== null && now() - stepBack.askedAt < BACK_HOLD_MS;
+const goingBack = () => FROM_WAKE && stepBack !== null && stepBack.askedAt !== null && now() - stepBack.askedAt < BACK_HOLD_MS;
 
-/** Arms the step back after the close of `s`. One that waits, or was just asked, is enough. */
-function armBack(s) {
+const HOME = './';
+/** Where the wake app keeps its pairing (STORE.pairing in app.js). A test holds the two equal. */
+const BOX_KEY = 'rigwake.pairing';
+
+/** A wake box is paired on this phone, so the homepage has "View screen". Not readable counts as none. */
+function boxPaired() {
+  try {
+    return Boolean(JSON.parse(localStorage.getItem(BOX_KEY))?.code);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Goes home once the bye of `s` is out and full screen is left, or at once with no session before
+ * it. After a tap in the wake app that is one step back in the history, so the phone's Back from
+ * there still leaves the app; otherwise the wake app takes this page's place. One step that waits,
+ * or was just asked, is enough.
+ */
+function goHome(s) {
   if (stepBack?.askedAt === null || goingBack()) return;
+  setHomeward(true);
   const step = { timer: null, askedAt: null };
   stepBack = step;
   const take = () => {
     if (stepBack !== step || step.askedAt !== null) return;
     clearTimeout(step.timer);
     step.askedAt = now();
+    if (!FROM_WAKE) {
+      location.replace(HOME);
+      return;
+    }
+    step.timer = setTimeout(() => location.replace(HOME), BACK_HOLD_MS);
     history.back();
   };
+  if (!s) {
+    take();
+    return;
+  }
   step.timer = setTimeout(take, BACK_WAIT_MS);
   Promise.all([s.hungUp, s.leftFull]).then(take);
 }
 
-/** Forgets the step back: one that waits is never taken, and after one that was asked the card works again. */
+/**
+ * Goes home if all the page has to show is Ready with "View screen". Opened by its own address, the
+ * page keeps that card in development mode and on a phone with no wake box: the starts come from there.
+ */
+function homeIfReady(s = null) {
+  if (session || model.phase !== 'idle' || !model.paired || model.bond === 'needed') return;
+  if (!FROM_WAKE && (DEV || !boxPaired())) return;
+  goHome(s);
+}
+
+/** Forgets the step home: one that waits is never taken. */
 function dropBack() {
   clearTimeout(stepBack?.timer);
   stepBack = null;
 }
 
 /**
- * The ✕ on the stage: the owner's own close, with nothing to tell. In a load that began with the
- * tap in the wake app it goes back there, one step in the history. The bye gets its moment to
- * leave first (BYE_WAIT_MS at most) and full screen is left, as with any close, but for
- * BACK_WAIT_MS at most. The card is up meanwhile, and stays where there is nothing to go back to;
- * a session begun from it before the step cancels it (begin). Every other ending has words, and
- * its card stays.
+ * The ✕ on the stage: the owner's own close, with nothing to tell, so it leads home (homeIfReady).
+ * The bye gets its moment to leave first (BYE_WAIT_MS at most) and full screen is left, as with any
+ * close, but for BACK_WAIT_MS at most. Every other ending has words, and its card stays.
  */
 function onClose() {
-  const s = session;
   endSession({ type: 'close' });
-  if (s && FROM_WAKE) armBack(s);
 }
 
 // ---- Start ----
@@ -3301,18 +3351,23 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('pagehide', () => {
   stopScanner();
   endSession({ type: 'close' });
+  clearTimeout(stepBack?.timer);
   if (stepBack?.askedAt === null) dropBack();
 });
-// Shown again after the step back to the wake app: its card works at once.
-window.addEventListener('pageshow', () => {
-  if (goingBack()) dropBack();
+// Shown again out of the back-forward cache: with nothing to tell it leads home again.
+window.addEventListener('pageshow', (event) => {
+  if (!event.persisted) return;
+  dropBack();
+  homeIfReady();
 });
 
 // The page opens on what its key store holds: the record's kind decides what Ready offers.
-// After the tap in the wake app the view starts at once, as the tap on View screen here would. Not
-// on a hidden page, and not with a record that still needs its bond: the card shows then. A store
-// that answered late (takeLate) starts nothing either: the card has been up for seconds by then.
+// After the tap in the wake app the view starts at once. Not on a hidden page, and not with a record
+// that still needs its bond: its card shows then. A store that answered late (takeLate) starts
+// nothing either: a card has been up for seconds by then. A phone that can view and was not sent
+// here by that tap goes home.
 loadPairing().then((found) => {
   if (!takeUp(found)) draw();
   else if (FROM_WAKE && !document.hidden && pairing && recordKind(pairing) !== 'needed') begin(false, 0, 0, true);
+  else homeIfReady();
 });

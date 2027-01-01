@@ -363,6 +363,7 @@ export const seen = {
   cameras: [],      // every camera stream handed out: { stopped }
   storageTouched: 0,
   backs: 0,         // every step back in the history the page asked for
+  replaced: [],     // every address that was to take the page's place
 };
 /**
  * How the next fetch calls answer: 'ok' (the default), 'hold', 'fail', or { status, json }. And
@@ -584,7 +585,8 @@ export function browser({
   Object.defineProperty(globalThis, 'performance', { value: { now: () => clock.steady }, configurable: true });
   Date.now = () => clock.wall;
 
-  globalThis.location = { hostname, search };
+  // The way home by the address is only noted, and the page stays.
+  globalThis.location = { hostname, search, replace: (url) => { seen.replaced.push(url); } };
   globalThis.document = {
     documentElement: root,
     hidden: false,

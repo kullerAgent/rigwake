@@ -70,6 +70,9 @@
 
 [hidden] { display: none !important; }
 
+/* On its way to the homepage the page is its plain ground, which is the homepage's too. */
+[data-homeward] body > * { display: none !important; }
+
 /* The page never scrolls or zooms by itself: the picture has its own gestures, and a card that
    is too tall for the phone scrolls inside itself. pan-y leaves the browser no pinch. */
 html,

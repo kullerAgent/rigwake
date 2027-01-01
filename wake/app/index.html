@@ -145,7 +145,20 @@
         <button class="chip" type="button" data-min="30" aria-label="Sleep in 30 minutes">30 min</button>
         <button class="chip" type="button" data-min="60" aria-label="Sleep in 1 hour">1 h</button>
         <button class="chip" type="button" data-min="120" aria-label="Sleep in 2 hours">2 h</button>
+        <button id="onceOther" class="chip" type="button" aria-label="Sleep in another number of minutes">Other</button>
       </div>
+      <form id="oncePick" class="t-run" novalidate hidden>
+        <label class="t-pick">
+          <input id="onceMinutes" class="t-time t-minutes" type="text" inputmode="numeric" maxlength="4" placeholder="00" autocomplete="off" enterkeyhint="go" aria-label="Minutes until the PC sleeps" aria-describedby="onceLabel">
+          <span class="t-unit" aria-hidden="true">min</span>
+        </label>
+        <div class="t-run-actions">
+          <button id="onceStart" class="chip" type="button" aria-disabled="true">Start</button>
+          <button id="onceBack" class="chip chip-x" type="button" aria-label="Back to the quick choices">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg>
+          </button>
+        </div>
+      </form>
       <div id="onceRun" class="t-run" hidden>
         <button id="onceTime" class="t-time" type="button"><span>00</span><span class="t-c">:</span><span>00</span></button>
         <div class="t-run-actions">

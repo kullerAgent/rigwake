@@ -88,6 +88,8 @@ test('on a short phone the link slims and the dial gives way, so the page does n
     assert.ok(found, `${selector} in the short-screen rules`);
     return found[2];
   };
+  // The page's own height: see the note at `html` in app.css.
+  assert.match(rule('.screen'), /min-height:\s*100%;/, 'by percent, not by dvh');
   const height = inside('.view-screen').match(/min-height:\s*([\d.]+)rem\s*;/);
   assert.ok(height, 'a min-height in rem');
   assert.equal(Number(height[1]), 2.75, 'still a 44 px touch target');

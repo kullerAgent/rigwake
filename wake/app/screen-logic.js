@@ -15,7 +15,7 @@
  * day. Changed by hand before every deploy of the page. The page shows it, since one that was open
  * during a deploy goes on with the old code.
  */
-export const PAGE_BUILD = '2026-12-22.7';
+export const PAGE_BUILD = '2027-01-01.2';
 
 export const SCREEN_PREFIX = 'rigwake-screen:';
 /** A sealed body over this many bytes is refused by the sealer: a bug, not a runtime condition. */
@@ -426,23 +426,20 @@ export function startDelayMs(lastStartS, nowMs) {
 
 /** The mark's name, as view-link.js writes it (MARK_KEY there). A test holds the two equal. */
 export const VIEW_MARK_KEY = 'rigwake.viewScreen';
-/** A mark this much older than the start of the load is dead: its tap led nowhere. */
-export const VIEW_MARK_MS = 10_000;
-/** A mark may be this much younger than the start of the load: the phone's clock was set in between. */
+/** A mark this old as it is read is dead: its tap led nowhere. A load on a slow network takes less. */
+export const VIEW_MARK_MS = 60_000;
+/** A mark may be this far ahead of the reading: the phone's clock was set in between. */
 const VIEW_MARK_AHEAD_MS = 1_000;
-/** However slow the load was, a mark this old as it is read is dead. */
-const VIEW_MARK_MOST_MS = 60_000;
 
 /**
  * Reads the mark and takes it away, whatever it says. True for a good one: a whole number of ms,
- * at most VIEW_MARK_MS before `began`, the wall time this load began, and at most
- * VIEW_MARK_AHEAD_MS after it. On a slow network the page's scripts come late, so the age does not
- * count to the reading; but at `wall`, Date.now() as it is read, it is VIEW_MARK_MOST_MS at most.
- * `storageOf` gives the storage: a browser that refuses storage throws as it is asked for. A
+ * at most VIEW_MARK_MS before `wall`, Date.now() as it is read, and at most VIEW_MARK_AHEAD_MS
+ * after it. Both are wall times on purpose: performance.timeOrigin falls behind while the phone
+ * sleeps, and a good mark looked like one from the future then. `storageOf` gives the storage: a browser that refuses storage throws as it is asked for. A
  * storage that throws anywhere gives no mark, also one that keeps it, or every reload would start
  * a view.
  */
-export function takeViewMark(storageOf, began, wall) {
+export function takeViewMark(storageOf, wall) {
   let text;
   try {
     const storage = storageOf();
@@ -453,9 +450,9 @@ export function takeViewMark(storageOf, began, wall) {
   }
   if (typeof text !== 'string' || !/^\d+$/.test(text)) return false;
   const at = Number(text);
-  if (![at, began, wall].every(Number.isSafeInteger)) return false;
-  const age = began - at;
-  return age >= -VIEW_MARK_AHEAD_MS && age <= VIEW_MARK_MS && wall - at <= VIEW_MARK_MOST_MS;
+  if (![at, wall].every(Number.isSafeInteger)) return false;
+  const age = wall - at;
+  return age >= -VIEW_MARK_AHEAD_MS && age <= VIEW_MARK_MS;
 }
 
 // ---- The ctl messages -----------------------------------------------------

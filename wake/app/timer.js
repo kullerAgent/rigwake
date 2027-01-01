@@ -145,7 +145,15 @@ const ONCE_LEAST_S = 90;
 const ONCE_MOST_S = DAY_S - 60;
 const inReach = (s, nowS) => Math.min(Math.max(s, nowS + ONCE_LEAST_S), nowS + ONCE_MOST_S);
 
-export const onceIn = (minutes, nowS) => nowS + minutes * 60;
+/** The most minutes that can be typed for a sleep once. */
+export const MOST_MINUTES = Math.floor(ONCE_MOST_S / 60);
+/** One minute is too near for the PC once the message has travelled: it gets the soonest the PC takes. */
+export const onceIn = (minutes, nowS) => inReach(nowS + minutes * 60, nowS);
+/** Typed minutes as a number, 1 to MOST_MINUTES, or null. */
+export function typedMinutes(text) {
+  const minutes = /^\d{1,4}$/.test(text ?? '') ? Number(text) : 0;
+  return minutes >= 1 && minutes <= MOST_MINUTES ? minutes : null;
+}
 /** A quarter of an hour later. One that is over and waits counts from now. */
 export const oncePlus = (once, nowS) => inReach(Math.max(once, nowS) + 15 * 60, nowS);
 

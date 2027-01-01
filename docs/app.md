@@ -113,6 +113,8 @@ does not. Without it the app says "Can't check the PC" and never "On". To take t
 | **Pair phone…**, then **OK** | Open RigWake, tap **Scan code**, allow the camera, point at the code |
 
 - Good: the phone buzzes and shows the main screen. The box's blue light turns steady.
+- The installed app fills the whole screen and hides the clock and the battery. Swipe down from the
+  top to see them.
 - The pairing code is the key. **Don't photograph or share it.** Its window closes after 2
   minutes, and screenshots and recorders see it blank.
 - One phone at a time. A new pairing stops the old phone at once.
@@ -163,7 +165,7 @@ and wake by it has not been seen yet. Try it once while you are at home before y
 
 | In its sheet | Does |
 |---|---|
-| **Sleep in** | Once, in 30 minutes, 1 hour or 2. Tap the time to pick another, up to 24 hours ahead |
+| **Sleep in** | Once, in 30 minutes, 1 hour or 2. **Other** takes any number of minutes from 1 to 1439 (1 becomes 90 seconds). Tap the time to pick another, up to 24 hours ahead |
 | **Sleep at**, **Wake at** | Every week on the days you pick. Tap the time to change it |
 
 - The PC keeps the times itself. It needs the phone only when you change them.

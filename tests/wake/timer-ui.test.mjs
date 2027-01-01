@@ -280,6 +280,82 @@ test('one tap on "30 min" starts the sleep, and it goes out 1.2 s later', async 
   assert.equal(JSON.parse(pc.kept).n, 5);
 });
 
+/** Types `text` into the minutes, as the phone's keys do. */
+const typeMinutes = (text) => {
+  $('onceMinutes').value = text;
+  $('onceMinutes').fire('input');
+};
+
+test('"Other" takes any number of minutes, by Start or by the keyboard', async () => {
+  for (const go of [() => $('onceStart').click(), () => $('oncePick').fire('submit', { preventDefault() {} })]) {
+    page = pageOf(html);
+    await opened();
+    assert.equal($('oncePick').hidden, true);
+    $('onceOther').click();
+    assert.equal($('onceChips').hidden, true);
+    assert.equal($('oncePick').hidden, false);
+    assert.equal(focused, $('onceMinutes'), "the phone's keys open");
+    assert.equal($('onceStart').getAttribute('aria-disabled'), 'true', 'nothing typed yet');
+    go();
+    assert.equal($('onceRun').hidden, true);
+    typeMinutes('7');
+    assert.equal($('onceStart').getAttribute('aria-disabled'), 'false');
+    const at = nowS();
+    go();
+    assert.equal($('oncePick').hidden, true);
+    assert.equal($('onceRun').hidden, false);
+    assert.equal($('onceLabel').textContent, 'Sleeps in 7 min');
+    assert.equal(focused, $('onceTime'));
+    await wait(1400);
+    assert.equal(pc.sent.at(-1).once, at + 420);
+  }
+});
+
+test('minutes the PC would not take start nothing, and the label says which it takes', async () => {
+  await opened();
+  $('onceOther').click();
+  for (const text of ['0', '1440']) {
+    typeMinutes(text);
+    assert.equal($('onceLabel').textContent, '1 to 1439 minutes', text);
+    assert.equal($('onceMinutes').getAttribute('aria-invalid'), 'true');
+    $('onceStart').click();
+    assert.equal($('onceRun').hidden, true);
+  }
+  typeMinutes('4a5');
+  assert.equal($('onceMinutes').value, '45', 'digits only');
+  assert.equal($('onceLabel').textContent, 'Sleep in');
+  assert.equal($('onceMinutes').hasAttribute('aria-invalid'), false);
+  $('onceBack').click();
+  assert.equal($('onceChips').hidden, false);
+  assert.equal(focused, $('onceOther'));
+  await wait(1400);
+  assert.equal(pc.sent.length, 1, 'nothing went out');
+});
+
+test('a sheet that opens again shows the quick choices, and a locked one takes no minutes', async () => {
+  await opened();
+  $('onceOther').click();
+  typeMinutes('45');
+  pc.timer.pcState('asleep');
+  assert.equal($('onceStart').getAttribute('aria-disabled'), 'true');
+  $('onceStart').click();
+  assert.equal($('onceRun').hidden, true);
+  $('timerDone').click();
+  frame();
+  $('timer').click();
+  assert.equal($('onceChips').hidden, false);
+  assert.equal($('oncePick').hidden, true);
+  $('onceOther').click();
+  assert.equal($('oncePick').hidden, true, 'locked');
+  await settle();
+});
+
+test('a page of the app before "Other" still works: the pill stays away', () => {
+  page = pageOf(html.replace(/<form id="oncePick".*?<\/form>/s, ''));
+  start().pcState('on');
+  assert.equal($('timer').hidden, true);
+});
+
 test('+15 min moves it on, and the round button takes it away', async () => {
   await opened({ ...SET, once: MON + 1800 });
   $('oncePlus').click();
@@ -568,7 +644,7 @@ test('touch areas are 44 px, and with reduced motion nothing slides', () => {
   for (const name of ['.switch', '.day', '.chip', '.t-time']) assert.ok(reduced.includes(name), `${name} stands still`);
 });
 
-test('the app opens the Timer with its files kept for offline use, and says 1.2.0', () => {
+test('the app opens the Timer with its files kept for offline use, and says 1.2.1', () => {
   const shell = read('sw.js').match(/const SHELL = \[(.*?)\];/s)[1];
   for (const name of ['timer.js', 'timer-link.js', 'timer-ui.js']) {
     assert.ok(shell.includes(`'${name}'`), `${name} is in SHELL`);
@@ -582,5 +658,5 @@ test('the app opens the Timer with its files kept for offline use, and says 1.2.
   // A name that isn't there would be a tap that is never felt, and no error.
   const haptics = read('ui.js').match(/export const HAPTIC = \{(.*?)\};/s)[1];
   for (const [, name] of app.matchAll(/HAPTIC\.(\w+)/g)) assert.match(haptics, new RegExp(`\\b${name}:`), `HAPTIC.${name}`);
-  assert.match(read('logic.js'), /APP_VERSION = '1\.2\.0'/);
+  assert.match(read('logic.js'), /APP_VERSION = '1\.2\.1'/);
 });

@@ -2,7 +2,7 @@
 // Signing uses WebCrypto, which browsers and Node both have.
 // Tested with `node --test tests/wake` against wake/test-vectors.json.
 
-export const APP_VERSION = '1.2.0';
+export const APP_VERSION = '1.2.1';
 
 // ---- Bytes ----------------------------------------------------------------
 

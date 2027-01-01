@@ -96,18 +96,21 @@ Build and run RigWake Setup first ([app.md](app.md), part 3).
 | 3 | Phone | **Scan code**, allow the camera, point at the PC's code |
 | 4 | Phone | **Finish pairing**. It shows six digits |
 | 5 | PC | A small window shows six digits. The same? Click **Matches** |
-| 6 | Phone | **Yes, finish**. Then "Pairing is finished." |
+| 6 | Phone | **Yes, finish**. Then the app's main screen. Without a wake box: "Pairing is finished." |
 
 - **Don't photograph or share the code.** Click **Matches** only for your own phone, right now.
 - After this the phone can control the PC at home, and set the Timer from anywhere. To switch
   control off: right-click the tray icon and untick **Allow control**.
 - One phone at a time. A new pairing ends the old phone. **Unpair screen** in Setup ends it too.
+- Without a wake box, keep the `screen.html` address as a bookmark and don't install the app: the
+  installed app opens on the wake box's page.
 
 ## Use it
 
 | On the phone | Does |
 |---|---|
 | **View screen** | Starts the picture. Watching alone can't click or type |
+| **✕** | Ends the picture and goes back to where you started it |
 | **Control** | Lets the phone click and type. Only while **Allow control** is ticked at the PC |
 | **Pad** or **Touch** | The screen as a touchpad, or tap where you want to click |
 | **⋯**, then **Lock PC** | Locks Windows |

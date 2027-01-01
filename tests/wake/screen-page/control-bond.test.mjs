@@ -1170,10 +1170,15 @@ test('a session that ends while the bonded record is being written: the write is
   r.ctl.onmessage({ data: byeText('stopped') });
   await settle();
   assert.equal(words(), UNFINISHED);
+  const home = seen.replaced.length;
+  storage.items.set('rigwake.pairing', '{"code":"made-up"}'); // This phone has a wake box too.
   idb.answer(); // The write.
   await until(() => storedCount() === 1, 'the write');
   await until(() => state() === 'ready', 'Ready');
   assertView();
+  await until(() => seen.replaced.length > home, 'the way home, once the bye has had its time');
+  assert.deepEqual(seen.replaced.slice(home), ['./'], 'and goes home, as every paired phone with nothing to tell');
+  storage.items.delete('rigwake.pairing');
   assertBondedRecord();
   assert.deepEqual(kinds(r), ['bond_ask', 'bond_open'], 'no bond_kept goes on a session that is over');
   await assertOver(r);

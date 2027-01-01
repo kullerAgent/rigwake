@@ -58,11 +58,16 @@
 
 [hidden] { display: none !important; }
 
-html { background: var(--bg); }
+/* The page is as tall as its window by percent, not by dvh: in an installed app Chrome can count
+   its hidden address bar into dvh, and the page then is 56 px too tall and scrolls. */
+html {
+  height: 100%;
+  background: var(--bg);
+}
 
 body {
   margin: 0;
-  min-height: 100dvh;
+  height: 100%;
   color: var(--ink);
   font-family: var(--mono);
   font-size: 0.875rem;
@@ -128,7 +133,7 @@ button {
 /* ---- Shared bits ---- */
 
 .screen {
-  min-height: 100dvh;
+  min-height: 100%;
   padding:
     max(env(safe-area-inset-top), 1.25rem)
     1.5rem
@@ -914,10 +919,38 @@ button {
 
 .chips {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 0.5rem;
   margin-top: 0.875rem;
 }
+
+.chips .chip { padding: 0 0.25rem; }
+
+/* Any number of minutes: typed in the time's own face, on a line that says it can be written on. */
+.t-pick {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.t-minutes {
+  width: 4ch;
+  height: 3.25rem;
+  min-width: 0;
+  border-radius: 0;
+  box-shadow: 0 1px 0 var(--line);
+  caret-color: var(--k);
+}
+
+.t-minutes::placeholder { color: var(--line); opacity: 1; }
+.t-minutes:not(:placeholder-shown) { color: var(--k); }
+.t-minutes:focus { outline: none; box-shadow: 0 2px 0 var(--k); }
+.t-minutes[aria-invalid='true'] { color: var(--signal); box-shadow: 0 2px 0 var(--signal); }
+
+.t-unit { color: var(--ink-dim); font-size: 0.8125rem; }
+
+.chip[aria-disabled='true'] { opacity: 0.45; }
 
 .chip {
   min-height: 2.75rem;

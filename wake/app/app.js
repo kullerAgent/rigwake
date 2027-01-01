@@ -9,6 +9,7 @@ import {
 import { els, HAPTIC, buzz, show, showCheck, resetView, showOnly, wirePower, wireHold, wireCheck } from './ui.js';
 import { timerLink } from './timer-link.js';
 import { wireTimer } from './timer-ui.js';
+import './view-link.js'; // Before the page shows: a tap on View screen without it would only lead back here.
 
 const NTFY = 'https://ntfy.sh';
 /**

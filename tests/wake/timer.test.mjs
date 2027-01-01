@@ -8,7 +8,7 @@ import * as timer from '../../wake/app/timer.js';
 
 const {
   NO_TIMES, EVERY_DAY, askText, setText, parseAnswer, keptText, readKept, pcClock, nextOf, clockText, timeText,
-  leftText, sameTimes, onceIn, oncePlus, onceAt, flipRule, flipDay, setTime, pillView,
+  MOST_MINUTES, typedMinutes, leftText, sameTimes, onceIn, oncePlus, onceAt, flipRule, flipDay, setTime, pillView,
 } = timer;
 
 const H = 3600;
@@ -148,6 +148,16 @@ test('what is left is said in hours and minutes, and never less than one minute'
 
 test('a sleep in a while counts from the tap', () => {
   assert.equal(onceIn(30, MON), MON + 1800);
+  assert.equal(onceIn(7, MON), MON + 420);
+  assert.equal(onceIn(1, MON), MON + 90, 'the soonest the PC takes, with time for the way there');
+  assert.equal(onceIn(MOST_MINUTES, MON), MON + DAY - 60, 'the longest it takes');
+});
+
+test('any whole number of minutes can be typed, from 1 to a day', () => {
+  for (const [text, minutes] of [['1', 1], ['7', 7], ['07', 7], ['45', 45], ['1439', 1439]]) assert.equal(typedMinutes(text), minutes, text);
+  for (const text of ['', '0', '000', '1440', '9999', '12345', '-5', '1.5', ' 5', '5 min', null, undefined]) {
+    assert.equal(typedMinutes(text), null, String(text));
+  }
 });
 
 test('+15 min moves the sleep on, and never past what the PC takes', () => {

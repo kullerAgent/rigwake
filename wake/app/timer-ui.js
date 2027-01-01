@@ -6,6 +6,11 @@ import {
   askText, busy, flipDay, flipRule, initialTimer, keptText, minutesOf, onceAt, onceIn, oncePlus, parseAnswer, pcClock,
   phoneClock, pillView, readKept, setText, setTime, sheetView, stepTimer, timeText,
 } from './timer.js';
+import * as rulesNow from './timer.js';
+
+// New in 1.2.1. Imported by name they would stop the whole app where this file meets the kept timer.js
+// of before, once, on a slow network right after a deploy.
+const { MOST_MINUTES, typedMinutes } = rulesNow;
 
 /** The sheet's own clock: how often it asks whether a wait is over. */
 const TICK_MS = 200;
@@ -35,18 +40,21 @@ export function wireTimer(makeLink, { buzz = () => {}, goPair = () => location.a
   const $ = (id) => document.getElementById(id);
   const pill = $('timer');
   const sheet = $('timerSheet');
-  // On a slow network this script can meet the kept page of an older app, once. That page must work.
-  if (!pill || !sheet) return { pcState() {} };
+  // On a slow network this script can meet the kept files of an older app, once. That page must work.
+  if (!pill || !sheet || !$('oncePick') || !typedMinutes) return { pcState() {} };
   const picker = $('timerClock');
   /** The note's one button. */
   const act = $('timerAct');
   const chips = [...sheet.querySelectorAll('[data-min]')];
   const once = { block: $('onceBlock'), label: $('onceLabel'), chips: $('onceChips'), run: $('onceRun'), time: $('onceTime'), plus: $('oncePlus'), cancel: $('onceCancel') };
+  /** Any number of minutes, typed: the row that stands in for the quick choices. */
+  const typed = { open: $('onceOther'), row: $('oncePick'), box: $('onceMinutes'), start: $('onceStart'), back: $('onceBack') };
+  let typing = false;
   const rules = {
     sleep: { block: $('ruleSleep'), time: $('sleepTime'), toggle: $('sleepSwitch'), days: [...$('sleepDays').children] },
     wake: { block: $('ruleWake'), time: $('wakeTime'), toggle: $('wakeSwitch'), days: [...$('wakeDays').children] },
   };
-  const controls = [...chips, once.time, once.plus, once.cancel, ...Object.values(rules).flatMap((r) => [r.time, r.toggle, ...r.days])];
+  const controls = [...chips, typed.open, once.time, once.plus, once.cancel, ...Object.values(rules).flatMap((r) => [r.time, r.toggle, ...r.days])];
 
   const link = makeLink(heard);
   let model = initialTimer(readKept(link.kept()));
@@ -139,8 +147,13 @@ export function wireTimer(makeLink, { buzz = () => {}, goPair = () => location.a
     show(act, Boolean(view.note?.act));
     for (const control of controls) put(control, 'aria-disabled', String(view.locked));
     put(once.block, 'data-on', view.once.running && '');
-    say(once.label, view.once.label);
-    show(once.chips, !view.once.running);
+    const minutes = typedMinutes(typed.box.value);
+    const wrong = typing && !view.once.running && typed.box.value !== '' && minutes === null;
+    say(once.label, wrong ? `1 to ${MOST_MINUTES} minutes` : view.once.label);
+    put(typed.box, 'aria-invalid', wrong && 'true');
+    put(typed.start, 'aria-disabled', String(view.locked || minutes === null));
+    show(once.chips, !view.once.running && !typing);
+    show(typed.row, !view.once.running && typing);
     show(once.run, view.once.running);
     if (view.once.running) drawTime(once.time, view.once);
     drawRule(rules.sleep, view.sleep);
@@ -191,6 +204,38 @@ export function wireTimer(makeLink, { buzz = () => {}, goPair = () => location.a
       if (changeOnce(() => onceIn(Number(chip.dataset.min), nowS()))) once.time.focus();
     });
   }
+  function type(on) {
+    typing = on;
+    typed.box.value = '';
+    draw();
+  }
+  typed.open.addEventListener('click', () => {
+    if (locked()) return;
+    buzz();
+    type(true);
+    typed.box.focus(); // Inside the tap, so the phone opens its number keys.
+  });
+  typed.box.addEventListener('input', () => {
+    const digits = typed.box.value.replace(/\D/g, '');
+    if (digits !== typed.box.value) typed.box.value = digits;
+    draw();
+  });
+  function startTyped() {
+    const minutes = typedMinutes(typed.box.value);
+    if (minutes === null || !changeOnce(() => onceIn(minutes, nowS()))) return;
+    type(false);
+    once.time.focus({ focusVisible: false }); // After a text box the browser would draw its ring.
+  }
+  typed.start.addEventListener('click', startTyped);
+  // Go on the phone's keys. The page itself is never sent anywhere.
+  typed.row.addEventListener('submit', (e) => {
+    e.preventDefault();
+    startTyped();
+  });
+  typed.back.addEventListener('click', () => {
+    type(false);
+    typed.open.focus();
+  });
   once.plus.addEventListener('click', () => changeOnce((at) => oncePlus(at, nowS())));
   once.cancel.addEventListener('click', () => {
     if (changeOnce(() => null)) chips[0].focus();
@@ -206,6 +251,7 @@ export function wireTimer(makeLink, { buzz = () => {}, goPair = () => location.a
 
   pill.addEventListener('click', () => {
     buzz();
+    type(false); // Minutes typed and left the last time are gone.
     sheet.showModal();
     happen({ type: 'open' });
     readPairing();
